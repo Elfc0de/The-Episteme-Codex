@@ -1,0 +1,23 @@
+<<set $c1Flaw = "authority">>
+<div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Η Παγίδα της Αντι-Αυθεντίας</div>
+
+<div class="codex-box">
+Ο Cesare Cremonini σηκώνει το φρύδι του με επιδεικτική ηρεμία:
+
+//«Ώστε μου αντιπαραβάλλεις τον Κοπέρνικο και μερικούς μαθηματικούς απέναντι στον Αριστοτέλη; Με άλλα λόγια, δεν μου προσφέρεις απόδειξη — απλώς μου ζητάς να αλλάξω αυθεντία! Αν η αλήθεια κρινόταν από το ποιος φωνάζει πιο δυνατά ή ποιος έχει τους πιο εντυπωσιακούς τίτλους, τότε η φυσική φιλοσοφία δεν θα διέφερε καθόλου από μια δίκη μάγισσας...»//
+</div>
+
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border: 2px solid #8b6b2e; border-radius: 6px; margin: 14px 0;">
+  <iframe src="https://www.youtube-nocookie.com/embed/zrzMhU_4m-g" title="Monty Python - Witch Trial" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen></iframe>
+</div>
+
+<div class="codex-box" style="border-left: 3px solid #8b3a3a; background: rgba(107, 45, 44, 0.18);">
+<strong>🔍 Γνωστική Συνέπεια:</strong> Το να απορρίπτεις μια παλιά αυθεντία επικαλούμενος απλώς μια νεότερη αυθεντία είναι η ίδια λογική πλάνη (<em>Argumentum ad Verecundiam</em>). Η επιστήμη δεν κερδίζει με ονόματα, αλλά με ελεγχόμενη μέθοδο.
+</div>
+
+<<if $c1Calibrated>>
+  <div class="codex-btn">[[↩️ Αναθεώρηση: Παρουσίασε τη βαθμονόμηση του τηλεσκοπίου->Case1_Debate]]</div>
+<<else>>
+  <div class="codex-btn">[[🔭 Αναθεώρηση στρατηγικής: Πήγαινε στο Τραπέζι Πειραμάτων για να ελέγξεις τον φακό->Case1_Table]]</div>
+  <div style="margin-top: 10px;">[[↩️ Επιστροφή στη συζήτηση->Case1_Debate]]</div>
+<</if>>

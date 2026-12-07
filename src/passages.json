@@ -1,0 +1,107 @@
+[
+ {
+  "name": "Start",
+  "pid": "1",
+  "tags": "",
+  "position": "700,275",
+  "size": "100,100"
+ },
+ {
+  "name": "StoryInit",
+  "pid": "2",
+  "tags": "",
+  "position": "825,275",
+  "size": "100,100"
+ },
+ {
+  "name": "StoryCaption",
+  "pid": "3",
+  "tags": "",
+  "position": "700,400",
+  "size": "100,100"
+ },
+ {
+  "name": "Hub",
+  "pid": "4",
+  "tags": "",
+  "position": "825,400",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Desk",
+  "pid": "8",
+  "tags": "",
+  "position": "825,650",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Table",
+  "pid": "9",
+  "tags": "",
+  "position": "700,775",
+  "size": "100,100"
+ },
+ {
+  "name": "Library_Shelves",
+  "pid": "10",
+  "tags": "",
+  "position": "825,775",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Debate",
+  "pid": "11",
+  "tags": "",
+  "position": "950,775",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Naive",
+  "pid": "12",
+  "tags": "",
+  "position": "825,900",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Authority",
+  "pid": "13",
+  "tags": "",
+  "position": "950,900",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Calibrate",
+  "pid": "14",
+  "tags": "",
+  "position": "1075,900",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Modern",
+  "pid": "15",
+  "tags": "",
+  "position": "1075,1025",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Mod_Naive",
+  "pid": "16",
+  "tags": "",
+  "position": "950,1150",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Mod_Cynic",
+  "pid": "17",
+  "tags": "",
+  "position": "1075,1150",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_End",
+  "pid": "18",
+  "tags": "",
+  "position": "1200,1150",
+  "size": "100,100"
+ }
+]

@@ -1,0 +1,58 @@
+<<set $returnCase = "Case1_Desk">>
+<<nobr>>
+<div class="station-nav">
+  <div class="station-tabs">
+    <span class="station-active">📜 Γραφείο (Πάδοβα)</span>
+    [[🔭 Τραπέζι Πειραμάτων->Case1_Table]]
+    [[📚 Βιβλιοθήκη->Library_Shelves]]
+    [[🏛️ Hub->Hub]]
+  </div>
+  <div class="clue-badge">
+    Στοιχεία:
+    <<print ($c1LetterRead ? 1 : 0) + ($c1Calibrated ? 1 : 0) + ($c1TheoryRead ? 1 : 0)>> / 3
+  </div>
+</div>
+
+<div class="scene-stage">
+  <img src="images/case1_desk.jpg" alt="Γραφείο Γαλιλαίου">
+
+  <div @class="'pin' + ($c1LetterRead ? ' done' : '')" style="top: 72%; left: 21%;">
+    <span class="pin-label">Επιστολή C. Cremonini</span>
+    <<link "✉️">>
+      <<set $c1LetterRead = true>>
+      <<run
+        Dialog.setup("Σφραγισμένη Επιστολή — Cesare Cremonini (1610)", "codex-dialog");
+        Dialog.wiki(`
+          <h3>Προς τον Ερευνητή της Πάδοβας</h3>
+          <p><em>«Αρνούμαι να συμμετάσχω σε θεάματα με μεταλλικούς σωλήνες. Ξέρεις καλά ότι ένα ίσιο ραβδί φαίνεται σπασμένο στο νερό και οι γυάλινοι φακοί παραμορφώνουν το φως.</em></p>
+          <p><em>Πώς μπορείς να μου εγγυηθείς ότι αυτά τα τέσσερα “φωτάκια” γύρω από τον Δία δεν είναι οφθαλμαπάτες του γυαλιού, αφού κανείς δεν μπορεί να ανέβει στον ουρανό να τα αγγίξει; Μέχρι να μου αποδείξεις ότι το ίδιο το όργανο είναι αξιόπιστο, μένω στο αριστοτελικό σύστημα.»</em></p>
+          <p><strong>— Cesare Cremonini, Καθηγητής Φυσικής Φιλοσοφίας</strong></p>
+        `);
+        $(document).one(':dialogclosed', function () { Engine.show(); });
+        Dialog.open();
+      >>
+    <</link>>
+  </div>
+
+  <div @class="'pin' + ($c1NotesRead ? ' done' : '')" style="top: 74%; left: 49%;">
+    <span class="pin-label">Σημειωματάριο Παρατηρήσεων</span>
+    <<link "📖">>
+      <<set $c1NotesRead = true>>
+      <<run
+        Dialog.setup("Σημειωματάριο Γαλιλαίου — Sidereus Nuncius", "codex-dialog");
+        Dialog.wiki(`
+          <h3>Καταγραφή Δορυφόρων του Δία (Ιανουάριος 1610)</h3>
+          <p>Επί επτά συνεχόμενες νύχτες, τέσσερα μικρά σώματα αλλάζουν θέση σε ευθεία γραμμή γύρω από τον Δία — κάτι που, σύμφωνα με την αριστοτελική κοσμολογία (όπου τα πάντα περιστρέφονται γύρω από τη Γη), θεωρείται αδύνατο.</p>
+          <p><strong>Σημείωση ερευνητή:</strong> Αν απλώς πω στον Cremonini «κοίτα με τα μάτια σου», θα με παγιδεύσει. Πρέπει να πάω στο <strong>Τραπέζι Πειραμάτων</strong> για να δοκιμάσω την αξιοπιστία του τηλεσκοπίου.</p>
+        `);
+        $(document).one(':dialogclosed', function () { Engine.show(); });
+        Dialog.open();
+      >>
+    <</link>>
+  </div>
+</div>
+
+<div class="confront-bar">
+  <span class="confront-btn">[[⚖️ Αντιπαράθεση με τον Cremonini->Case1_Debate]]</span>
+</div>
+<</nobr>>

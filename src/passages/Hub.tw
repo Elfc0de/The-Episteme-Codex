@@ -1,0 +1,46 @@
+<<nobr>>
+<div class="codex-title" style="font-size: 1.8em; margin-bottom: 5px;">Γραφειο Ερευνητη</div>
+<p><em>Επίλεξε έναν σφραγισμένο Φάκελο Υπόθεσης για να ξεκινήσεις την αποκρυπτογράφηση:</em></p>
+
+<div class="case-grid">
+  <div class="case-card">
+    <img src="images/case1.jpg" class="case-banner" alt="Γαλιλαίος">
+    <div class="case-body">
+      <div class="case-era">ΦΑΚΕΛΟΣ 01 • 17ος ΑΙΩΝΑΣ</div>
+      <div class="case-title">[[Γαλιλαίος: Αυθεντία vs Παρατήρηση ->Case1_Desk]]</div>
+      <div class="case-desc">Όταν το τηλεσκόπιο συγκρούεται με το «έτσι γράφουν τα βιβλία». <<if $artGalileo>><br><span style="color:#7ed957;">✅ Ολοκληρώθηκε</span><</if>></div>
+    </div>
+  </div>
+
+  <div class="case-card case-locked">
+    <img src="images/case2.jpg" class="case-banner" alt="David Hume">
+    <div class="case-body">
+      <div class="case-era">ΦΑΚΕΛΟΣ 02 • 18ος ΑΙΩΝΑΣ</div>
+      <div class="case-title">David Hume: Συσχέτιση vs Αιτιότητα</div>
+      <div class="case-desc">Γιατί το ότι δύο γεγονότα συμβαίνουν μαζί δεν σημαίνει ότι το ένα προκαλεί το άλλο.<br><span class="case-lock-note">🔒 Σύντομα διαθέσιμο</span></div>
+    </div>
+  </div>
+
+  <div class="case-card case-locked">
+    <img src="images/case3.jpg" class="case-banner" alt="Karl Popper">
+    <div class="case-body">
+      <div class="case-era">ΦΑΚΕΛΟΣ 03 • 20ος ΑΙΩΝΑΣ (Α')</div>
+      <div class="case-title">Karl Popper: Διαψευσιμότητα</div>
+      <div class="case-desc">Το απόλυτο τεστ που ξεχωρίζει την επιστήμη από την ψευδοεπιστήμη.<br><span class="case-lock-note">🔒 Σύντομα διαθέσιμο</span></div>
+    </div>
+  </div>
+
+  <div class="case-card case-locked">
+    <img src="images/case4.jpg" class="case-banner" alt="Thomas Kuhn">
+    <div class="case-body">
+      <div class="case-era">ΦΑΚΕΛΟΣ 04 • 20ος ΑΙΩΝΑΣ (Β')</div>
+      <div class="case-title">Thomas Kuhn: Παράδειγμα & Ανωμαλίες</div>
+      <div class="case-desc">Πώς οι «ρωγμές» σε μια θεωρία οδηγούν σε επιστημονική επανάσταση.<br><span class="case-lock-note">🔒 Σύντομα διαθέσιμο</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="codex-box">
+🔒 <em>Μελλοντικές Επεκτάσεις Αρχείου (Προχωρημένο Επίπεδο): Φαινομενολογική Αναγωγή (Husserl) & Συμμετοχική Αντικειμενοποίηση (Bourdieu).</em>
+</div>
+<</nobr>>

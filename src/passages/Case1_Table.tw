@@ -1,0 +1,78 @@
+<<set $returnCase = "Case1_Table">>
+<<nobr>>
+<div class="station-nav">
+  <div class="station-tabs">
+    [[📜 Γραφείο (Πάδοβα)->Case1_Desk]]
+    <span class="station-active">🔭 Τραπέζι Πειραμάτων</span>
+    [[📚 Βιβλιοθήκη->Library_Shelves]]
+    [[🏛️ Hub->Hub]]
+  </div>
+  <div class="clue-badge">
+    Μηχανισμός: <<print ($c1OrreryActive ? "✅ Ενεργός" : ($c1Calibrated ? "⚙️ Έτοιμο για κούρδισμα" : "🔒 Αβαθμονόμητο"))>>
+  </div>
+</div>
+
+<div class="scene-stage">
+  <img src="images/case1_table.jpg" alt="Τραπέζι Πειραμάτων Γαλιλαίου">
+
+  <div @class="'pin' + ($c1Calibrated ? ' done' : '')" style="top: 34%; left: 29%;">
+    <span class="pin-label">Τηλεσκόπιο (Δοκιμή Βαθμονόμησης)</span>
+    <<link "🔭">>
+      <<set $c1Calibrated = true>>
+      <<run
+        Dialog.setup("Πείραμα Βαθμονόμησης — Καμπαναριό Πάδοβας", "codex-dialog");
+        Dialog.wiki(`
+          <h3>Επίγεια Επαλήθευση του Φακού</h3>
+          <p>Στρέφεις το μπρούντζινο τηλεσκόπιο από το ανοιχτό παράθυρο προς το μακρινό καμπαναριό. Μέσα από τον φακό διακρίνεις καθαρά τη λατινική επιγραφή <strong>«M·D·C·X»</strong> και μια ρωγμή στο τρίτο τόξο — λεπτομέρειες αόρατες με γυμνό μάτι.</p>
+          <p>Στέλνεις έναν βοηθό να το επιβεβαιώσει από κοντά. Επιστρέφει με το ίδιο ακριβώς σχέδιο.</p>
+          <p style="background:#e3f0e5; padding:8px 12px; border-left:3px solid #2f5d3e;"><strong>✅ Βαθμονόμηση Επιτυχής:</strong> Απέδειξες ότι ο φακός δεν «εφευρίσκει» εικόνες· απλώς μεγεθύνει την πραγματικότητα. Τώρα μπορείς να ξεκλειδώσεις το <strong>Μηχανικό Ορρέι</strong> δεξιά!</p>
+        `);
+        $(document).one(':dialogclosed', function () { Engine.show(); });
+        Dialog.open();
+      >>
+    <</link>>
+  </div>
+
+  <div class="pin" style="top: 81%; left: 51%;">
+    <span class="pin-label">Σχέδια Φακών & Διάθλασης</span>
+    <<link "📐">>
+      <<run
+        Dialog.setup("Οπτικά Σχεδιαγράμματα", "codex-dialog");
+        Dialog.wiki(`
+          <h3>Γιατί ο Cremonini δεν είχε άδικο να ρωτάει</h3>
+          <p>Ένας κακοφτιαγμένος φακός όντως παράγει χρωματικά σφάλματα και παραμορφώσεις. Όπως τονίζει ο Alan Chalmers, η επιστημονική παρατήρηση δεν είναι παθητική: απαιτεί γνώση του πώς λειτουργεί το όργανο και έλεγχο των ορίων του.</p>
+        `);
+        Dialog.open();
+      >>
+    <</link>>
+  </div>
+
+  <div @class="'pin' + ($c1OrreryActive ? ' done' : '')" style="top: 47%; left: 82%;">
+    <span class="pin-label">Μηχανικό Ορρέι Δία</span>
+    <<link "⚙️">>
+      <<if $c1Calibrated>>
+        <<set $c1OrreryActive = true>>
+        <<run
+          Dialog.setup("Μηχανικό Ορρέι — Ενεργοποίηση", "codex-dialog");
+          Dialog.wiki(`
+            <h3>⚙️ Ο Μηχανισμός Τίθεται σε Κίνηση!</h3>
+            <p>Με τα βαθμονομημένα δεδομένα του τηλεσκοπίου, αφαιρείς τον παλιό αριστοτελικό πείρο. Τα μπρούντζινα γρανάζια κουμπώνουν με έναν βαθύ μεταλλικό ήχο και οι τέσσερις δορυφόροι αρχίζουν να περιστρέφονται ομαλά γύρω από τον Δία.</p>
+            <p style="background:#e3f0e5; padding:8px 12px; border-left:3px solid #2f5d3e;"><strong>✅ Εμπειρική Απόδειξη Έτοιμη:</strong> Επίστρεψε στο <strong>Γραφείο</strong> για να αντιμετωπίσεις τον Cremonini με ακλόνητο επιχείρημα.</p>
+          `);
+          $(document).one(':dialogclosed', function () { Engine.show(); });
+          Dialog.open();
+        >>
+      <<else>>
+        <<run
+          Dialog.setup("Μηχανικό Ορρέι — Μπλοκαρισμένο", "codex-dialog");
+          Dialog.wiki(`
+            <h3>🔒 Τα Γρανάζια είναι Μπλοκαρισμένα</h3>
+            <p>Το μπρούντζινο μοντέλο του Δία δεν γυρίζει. Χωρίς πρώτα να επιβεβαιώσεις την αξιοπιστία του <strong>τηλεσκοπίου</strong> (αριστερά, προς το καμπαναριό), οι τροχιές μένουν απλώς ανεπιβεβαίωτες εικασίες.</p>
+          `);
+          Dialog.open();
+        >>
+      <</if>>
+    <</link>>
+  </div>
+</div>
+<</nobr>>

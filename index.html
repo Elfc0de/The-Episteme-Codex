@@ -465,7 +465,14 @@ a:hover {
 
 .sidebar-tool a:hover {
   background: #473822;
-}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="Start" tags="" position="700,275" size="100,100">!! THE EPISTEME CODEX
+}
+
+/* === ΚΛΕΙΔΩΜΕΝΕΣ ΚΑΡΤΕΣ ΦΑΚΕΛΩΝ (Hub) === */
+.case-locked { opacity: 0.6; filter: grayscale(0.6); }
+.case-locked:hover { transform: none; border-color: #4a3d2c; box-shadow: none; }
+.case-locked:hover .case-banner { transform: none; }
+.case-lock-note { color: #a89882; font-size: 0.9em; }
+</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="Start" tags="" position="700,275" size="100,100">!! THE EPISTEME CODEX
 //Αποκρυπτογραφώντας τις Πλάνες από τον Γαλιλαίο στο Σήμερα//
 
 &lt;div class=&quot;codex-box&quot;&gt;
@@ -483,7 +490,6 @@ a:hover {
 
 [[Είσοδος στο Γραφείο Ερευνητή -&gt;Hub]]</tw-passagedata><tw-passagedata pid="2" name="StoryInit" tags="" position="825,275" size="100,100">&lt;&lt;set $name = &quot;Ερευνητής&quot;&gt;&gt;
 &lt;&lt;set $avatar = &quot;🕵️&quot;&gt;&gt;
-&lt;&lt;set $score = 0&gt;&gt;
 &lt;&lt;set $artGalileo = false&gt;&gt;
 &lt;&lt;set $artHume = false&gt;&gt;
 &lt;&lt;set $artPopper = false&gt;&gt;
@@ -496,17 +502,11 @@ a:hover {
 &lt;&lt;set $c1OrreryActive = false&gt;&gt;
 &lt;&lt;set $c1TheoryRead = false&gt;&gt;
 &lt;&lt;set $c1Flaw = &quot;none&quot;&gt;&gt;
+&lt;&lt;set $c1Completed = false&gt;&gt;
+&lt;&lt;set $c1ModFlaw = false&gt;&gt;
 &lt;&lt;set $returnCase = &quot;Case1_Desk&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="StoryCaption" tags="" position="700,400" size="100,100">&lt;div class=&quot;sidebar-card&quot;&gt;
   &lt;div style=&quot;font-size: 2.2em; text-align: center;&quot;&gt;$avatar&lt;/div&gt;
   &lt;div style=&quot;text-align: center; font-weight: bold; color: #d4af37;&quot;&gt;$name&lt;/div&gt;
-  &lt;hr style=&quot;border-color: #3d352b;&quot;&gt;
-  &lt;strong&gt;Βαθμίδα:&lt;/strong&gt;
-  &lt;&lt;if $score &gt;= 75&gt;&gt;Αρχιτέκτονας Παραδειγμάτων
-  &lt;&lt;elseif $score &gt;= 50&gt;&gt;Κριτικός Επιστημολόγος
-  &lt;&lt;elseif $score &gt;= 25&gt;&gt;Ερευνητής Πεδίου
-  &lt;&lt;else&gt;&gt;Μαθητευόμενος Αρχειονόμος&lt;&lt;/if&gt;&gt;
-  &lt;br&gt;
-  &lt;strong&gt;Αξιοπιστία:&lt;/strong&gt; $score / 100
   &lt;hr style=&quot;border-color: #3d352b;&quot;&gt;
   &lt;strong&gt;Κειμήλια Γνώσης:&lt;/strong&gt;&lt;br&gt;
   &lt;&lt;if $artGalileo&gt;&gt;
@@ -543,30 +543,30 @@ a:hover {
     &lt;/div&gt;
   &lt;/div&gt;
 
-  &lt;div class=&quot;case-card&quot;&gt;
+  &lt;div class=&quot;case-card case-locked&quot;&gt;
     &lt;img src=&quot;images/case2.jpg&quot; class=&quot;case-banner&quot; alt=&quot;David Hume&quot;&gt;
     &lt;div class=&quot;case-body&quot;&gt;
       &lt;div class=&quot;case-era&quot;&gt;ΦΑΚΕΛΟΣ 02 • 18ος ΑΙΩΝΑΣ&lt;/div&gt;
-      &lt;div class=&quot;case-title&quot;&gt;[[David Hume: Συσχέτιση vs Αιτιότητα -&gt;Case2_Start]]&lt;/div&gt;
-      &lt;div class=&quot;case-desc&quot;&gt;Γιατί το ότι δύο γεγονότα συμβαίνουν μαζί δεν σημαίνει ότι το ένα προκαλεί το άλλο. &lt;&lt;if $artHume&gt;&gt;&lt;br&gt;&lt;span style=&quot;color:#7ed957;&quot;&gt;✅ Ολοκληρώθηκε&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
+      &lt;div class=&quot;case-title&quot;&gt;David Hume: Συσχέτιση vs Αιτιότητα&lt;/div&gt;
+      &lt;div class=&quot;case-desc&quot;&gt;Γιατί το ότι δύο γεγονότα συμβαίνουν μαζί δεν σημαίνει ότι το ένα προκαλεί το άλλο.&lt;br&gt;&lt;span class=&quot;case-lock-note&quot;&gt;🔒 Σύντομα διαθέσιμο&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
-  &lt;div class=&quot;case-card&quot;&gt;
+  &lt;div class=&quot;case-card case-locked&quot;&gt;
     &lt;img src=&quot;images/case3.jpg&quot; class=&quot;case-banner&quot; alt=&quot;Karl Popper&quot;&gt;
     &lt;div class=&quot;case-body&quot;&gt;
       &lt;div class=&quot;case-era&quot;&gt;ΦΑΚΕΛΟΣ 03 • 20ος ΑΙΩΝΑΣ (Α&#39;)&lt;/div&gt;
-      &lt;div class=&quot;case-title&quot;&gt;[[Karl Popper: Διαψευσιμότητα -&gt;Case3_Start]]&lt;/div&gt;
-      &lt;div class=&quot;case-desc&quot;&gt;Το απόλυτο τεστ που ξεχωρίζει την επιστήμη από την ψευδοεπιστήμη. &lt;&lt;if $artPopper&gt;&gt;&lt;br&gt;&lt;span style=&quot;color:#7ed957;&quot;&gt;✅ Ολοκληρώθηκε&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
+      &lt;div class=&quot;case-title&quot;&gt;Karl Popper: Διαψευσιμότητα&lt;/div&gt;
+      &lt;div class=&quot;case-desc&quot;&gt;Το απόλυτο τεστ που ξεχωρίζει την επιστήμη από την ψευδοεπιστήμη.&lt;br&gt;&lt;span class=&quot;case-lock-note&quot;&gt;🔒 Σύντομα διαθέσιμο&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
-  &lt;div class=&quot;case-card&quot;&gt;
+  &lt;div class=&quot;case-card case-locked&quot;&gt;
     &lt;img src=&quot;images/case4.jpg&quot; class=&quot;case-banner&quot; alt=&quot;Thomas Kuhn&quot;&gt;
     &lt;div class=&quot;case-body&quot;&gt;
       &lt;div class=&quot;case-era&quot;&gt;ΦΑΚΕΛΟΣ 04 • 20ος ΑΙΩΝΑΣ (Β&#39;)&lt;/div&gt;
-      &lt;div class=&quot;case-title&quot;&gt;[[Thomas Kuhn: Παράδειγμα &amp; Ανωμαλίες -&gt;Case4_Start]]&lt;/div&gt;
-      &lt;div class=&quot;case-desc&quot;&gt;Πώς οι «ρωγμές» σε μια θεωρία οδηγούν σε επιστημονική επανάσταση. &lt;&lt;if $artKuhn&gt;&gt;&lt;br&gt;&lt;span style=&quot;color:#7ed957;&quot;&gt;✅ Ολοκληρώθηκε&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
+      &lt;div class=&quot;case-title&quot;&gt;Thomas Kuhn: Παράδειγμα &amp; Ανωμαλίες&lt;/div&gt;
+      &lt;div class=&quot;case-desc&quot;&gt;Πώς οι «ρωγμές» σε μια θεωρία οδηγούν σε επιστημονική επανάσταση.&lt;br&gt;&lt;span class=&quot;case-lock-note&quot;&gt;🔒 Σύντομα διαθέσιμο&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -574,7 +574,7 @@ a:hover {
 &lt;div class=&quot;codex-box&quot;&gt;
 🔒 &lt;em&gt;Μελλοντικές Επεκτάσεις Αρχείου (Προχωρημένο Επίπεδο): Φαινομενολογική Αναγωγή (Husserl) &amp; Συμμετοχική Αντικειμενοποίηση (Bourdieu).&lt;/em&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="5" name="Case2_Start" tags="" position="762.5,525" size="100,100"></tw-passagedata><tw-passagedata pid="6" name="Case3_Start" tags="" position="887.5,525" size="100,100"></tw-passagedata><tw-passagedata pid="7" name="Case4_Start" tags="" position="1012.5,525" size="100,100"></tw-passagedata><tw-passagedata pid="8" name="Case1_Desk" tags="" position="825,650" size="100,100">&lt;&lt;set $returnCase = &quot;Case1_Desk&quot;&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="8" name="Case1_Desk" tags="" position="825,650" size="100,100">&lt;&lt;set $returnCase = &quot;Case1_Desk&quot;&gt;&gt;
 &lt;&lt;nobr&gt;&gt;
 &lt;div class=&quot;station-nav&quot;&gt;
   &lt;div class=&quot;station-tabs&quot;&gt;
@@ -838,7 +838,7 @@ a:hover {
 &lt;/div&gt;
 
 &lt;div style=&quot;position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border: 2px solid #8b6b2e; border-radius: 6px; margin: 14px 0;&quot;&gt;
-  &lt;iframe src=&quot;https://www.youtube.com/embed/zrzMhU_4m-g&quot; title=&quot;Monty Python - Witch Trial&quot; style=&quot;position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;&quot; allowfullscreen&gt;&lt;/iframe&gt;
+  &lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/zrzMhU_4m-g&quot; title=&quot;Monty Python - Witch Trial&quot; style=&quot;position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;&quot; allowfullscreen&gt;&lt;/iframe&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;codex-box&quot; style=&quot;border-left: 3px solid #8b3a3a; background: rgba(107, 45, 44, 0.18);&quot;&gt;
@@ -850,14 +850,7 @@ a:hover {
 &lt;&lt;else&gt;&gt;
   &lt;div class=&quot;codex-btn&quot;&gt;[[🔭 Αναθεώρηση στρατηγικής: Πήγαινε στο Τραπέζι Πειραμάτων για να ελέγξεις τον φακό-&gt;Case1_Table]]&lt;/div&gt;
   &lt;div style=&quot;margin-top: 10px;&quot;&gt;[[↩️ Επιστροφή στη συζήτηση-&gt;Case1_Debate]]&lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="14" name="Case1_Calibrate" tags="" position="1075,900" size="100,100">&lt;&lt;if not $artGalileo&gt;&gt;
-  &lt;&lt;if $c1Flaw is &quot;none&quot;&gt;&gt;
-    &lt;&lt;set $score += 15&gt;&gt;
-  &lt;&lt;else&gt;&gt;
-    &lt;&lt;set $score += 8&gt;&gt;
-  &lt;&lt;/if&gt;&gt;
-  &lt;&lt;set $artGalileo = true&gt;&gt;
-&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="14" name="Case1_Calibrate" tags="" position="1075,900" size="100,100">&lt;&lt;set $artGalileo = true&gt;&gt;
 
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Επίλυση: Η Δύναμη της Βαθμονόμησης&lt;/div&gt;
 
@@ -871,12 +864,8 @@ a:hover {
 &lt;/div&gt;
 
 &lt;div class=&quot;codex-box&quot; style=&quot;border-left: 3px solid #2f5d3e; background: rgba(47, 93, 62, 0.22);&quot;&gt;
-&lt;strong&gt;✅ Κειμήλιο Γνώσης Ξεκλειδώθηκε:&lt;/strong&gt; Κοίτα στην αριστερή σου μπάρα! Απέκτησες το ενεργό εργαλείο &lt;strong&gt;🔭 Τηλεσκόπιο Παρατήρησης&lt;/strong&gt;
-&lt;&lt;if $c1Flaw is &quot;none&quot;&gt;&gt;
-  (&lt;strong&gt;+15 Αξιοπιστία&lt;/strong&gt; για άμεση μεθοδολογική προσέγγιση).
-&lt;&lt;else&gt;&gt;
-  (&lt;strong&gt;+8 Αξιοπιστία&lt;/strong&gt; για επιτυχή αναθεώρηση στρατηγικής).
-&lt;&lt;/if&gt;&gt;
+&lt;strong&gt;✅ Κειμήλιο Γνώσης Ξεκλειδώθηκε:&lt;/strong&gt; Κοίτα στην αριστερή σου μπάρα! Απέκτησες το ενεργό εργαλείο &lt;strong&gt;🔭 Τηλεσκόπιο Παρατήρησης&lt;/strong&gt;.
+
 &lt;/div&gt;
 
 &lt;div class=&quot;codex-btn&quot;&gt;[[🕰️ Μετάβαση στο Σήμερα: Η Σύγχρονη Υπόθεση-&gt;Case1_Modern]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="Case1_Modern" tags="" position="1075,1025" size="100,100">&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Επιστροφή στο Σήμερα: Ο Νέος «Φακός»&lt;/div&gt;
@@ -925,14 +914,7 @@ a:hover {
 &lt;strong&gt;🔍 Γνωστική Συνέπεια:&lt;/strong&gt; Έγινες ο σύγχρονος Cesare Cremonini. Το ότι ένα όργανο (ένας φακός το 1610 ή μια οθόνη σήμερα) &lt;em&gt;μπορεί&lt;/em&gt; να παραμορφώσει την πραγματικότητα δεν σημαίνει ότι πρέπει να το πετάξουμε — σημαίνει ότι πρέπει να το &lt;strong&gt;ελέγχουμε και να το βαθμονομούμε&lt;/strong&gt;.
 &lt;/div&gt;
 
-&lt;div class=&quot;codex-btn&quot;&gt;[[↩️ Επιστροφή στην ομαδική: Δοκίμασε άλλη προσέγγιση-&gt;Case1_Modern]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="18" name="Case1_End" tags="" position="1200,1150" size="100,100">&lt;&lt;if not $c1Completed&gt;&gt;
-  &lt;&lt;if not $c1ModFlaw&gt;&gt;
-    &lt;&lt;set $score += 10&gt;&gt;
-  &lt;&lt;else&gt;&gt;
-    &lt;&lt;set $score += 5&gt;&gt;
-  &lt;&lt;/if&gt;&gt;
-  &lt;&lt;set $c1Completed = true&gt;&gt;
-&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;codex-btn&quot;&gt;[[↩️ Επιστροφή στην ομαδική: Δοκίμασε άλλη προσέγγιση-&gt;Case1_Modern]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="18" name="Case1_End" tags="" position="1200,1150" size="100,100">&lt;&lt;set $c1Completed = true&gt;&gt;
 
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Φάκελος I Ολοκληρώθηκε: Το Μάθημα του Γαλιλαίου&lt;/div&gt;
 
@@ -947,9 +929,9 @@ a:hover {
 &lt;div class=&quot;codex-box&quot; style=&quot;border-left: 3px solid #2f5d3e; background: rgba(47, 93, 62, 0.22);&quot;&gt;
 &lt;strong&gt;✅ Ολοκλήρωση Φακέλου I — Απολογισμός:&lt;/strong&gt;
 &lt;&lt;if not $c1ModFlaw&gt;&gt;
-  Κέρδισες &lt;strong&gt;+10 Αξιοπιστία&lt;/strong&gt; για άμεση εφαρμογή της μεθόδου βαθμονόμησης στο παρόν.
+  Εφάρμοσες αμέσως τη μέθοδο ελέγχου του μέσου στο παρόν.
 &lt;&lt;else&gt;&gt;
-  Κέρδισες &lt;strong&gt;+5 Αξιοπιστία&lt;/strong&gt; για επιτυχή διόρθωση πορείας και έλεγχο της πηγής.
+  Διόρθωσες πορεία και έλεγξες την πηγή πριν κοινοποιήσεις.
 &lt;&lt;/if&gt;&gt;
 &lt;br&gt;&lt;br&gt;
 &lt;strong&gt;Το Κλειδί του Φακέλου (1610 → 2026):&lt;/strong&gt; Είτε κοιτάζεις μέσα από ένα μπρούντζινο τηλεσκόπιο είτε μέσα από την οθόνη ενός κινητού, η παρατήρηση δεν είναι ποτέ «γυμνή». Η κριτική σκέψη δεν σημαίνει ούτε τυφλή πίστη στα μάτια μας ούτε απόλυτο κυνισμό — σημαίνει &lt;strong&gt;έλεγχο και βαθμονόμηση του μέσου&lt;/strong&gt;.
