@@ -51,11 +51,12 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   check('Το Γραφείο δείχνει την κατάσταση του σημειώματος', /Σημείωμα: υπόθεση: εκκρεμεί/.test(await text()));
   await clickLink('Τραπέζι Πειραμάτων');
   check('Case1_Table', (await pname()) === 'Case1_Table');
-  await page.locator('.pin button', { hasText: '⚙️' }).click();
-  check('Ορρέι μπλοκαρισμένο πριν τη βαθμονόμηση', /Μπλοκαρισμένα/.test(await dialogText()));
-  await closeDialog();
+  check('Το Τραπέζι δεν έχει πλέον ορρέι', (await page.locator('.pin button', { hasText: '⚙️' }).count()) === 0 && !/Ορρέι/.test(await text()));
   await page.locator('.pin button', { hasText: '🔭' }).click();
   check('Η δοκιμή τηλεσκοπίου μπλοκάρεται χωρίς πρόβλεψη', /Πρώτα η πρόβλεψη|Πριν δοκιμάσεις/.test(await dialogText()) && !(await vars()).codex.cases.case1.evidence.includes('ev_c1_terrestrial'));
+  await closeDialog();
+  await page.locator('.pin button', { hasText: '🌙' }).click();
+  check('Η νύχτα μπλοκάρεται πριν από τη δοκιμή του οργάνου', /Πριν στρέψεις το τηλεσκόπιο/.test(await dialogText()) && (await pname()) === 'Case1_Table');
   await closeDialog();
 
   // Ερευνητικό Σημείωμα: υπόθεση -> πρόβλεψη
@@ -78,13 +79,69 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   check('Πρόβλεψη κλειδώνει πριν τη δοκιμή', j.predictions.length === 1 && j.predictions[0].choice === 'match' && /κλειδωμένη/.test(await text()) && (await page.locator('.cx-workbench input[name="p"]').count()) === 0);
   await shot('04a_notes_prediction');
 
-  // Δοκιμή τηλεσκοπίου (πλέον επιτρέπεται)
+  // Δοκιμή στο καμπαναριό (Increment 3a)
   await clickLink('Τραπέζι Πειραμάτων');
-  await page.locator('.pin button', { hasText: '🔭' }).click();
-  check('Δοκιμή τηλεσκοπίου επιτρέπεται μετά την πρόβλεψη', /Επίγεια Επαλήθευση/.test(await dialogText()));
-  await closeDialog();
+  await page.locator('.pin button', { hasText: '🔭' }).click(); await page.waitForTimeout(250);
+  check('Case1_Tower ανοίγει μετά την πρόβλεψη', (await pname()) === 'Case1_Tower');
+  check('Καμπαναριό: φακός, ρυθμιστικό, τροχός και κλειστή σφραγισμένη καταγραφή', (await page.locator('.tw-lens').count()) === 1 && (await page.locator('#tw-focus').count()) === 1 && (await page.locator('.tw-wheel').count()) === 1 && /κλειστή/.test(await text()));
+  check('Το ρυθμιστικό έχει ετικέτα και κείμενο τιμής', (await page.locator('label[for="tw-focus"]').count()) === 1 && /θολή/.test((await page.locator('#tw-focus').getAttribute('aria-valuetext')) || ''));
+  check('Η σφραγισμένη καταγραφή δεν υπάρχει στο DOM πριν την καταγραφή', !/Βοηθός \(από κοντά\)/.test(await text()));
+  const blurOf = () => page.locator('.tw-scene').evaluate(e => parseFloat((e.style.filter.match(/blur\(([\d.]+)px/) || [0, '0'])[1]));
+  check('Αρχικά η εικόνα είναι θολή', (await blurOf()) >= 6);
+  await shot('04_tower_blurry');
+  // τροχός: σύρσιμο 90° δεξιόστροφα = +25 μονάδες
+  await page.locator('.tw-gear-ref').scrollIntoViewIfNeeded();
+  const ref = await page.locator('.tw-gear-ref').boundingBox();
+  const cx = ref.x + ref.width / 2, cy = ref.y + ref.height / 2, rad = ref.width / 2 * 0.8;
+  await page.mouse.move(cx + rad, cy); await page.mouse.down();
+  for (let i = 1; i <= 9; i++) { const a = (i * 10) * Math.PI / 180; await page.mouse.move(cx + rad * Math.cos(a), cy + rad * Math.sin(a)); }
+  await page.mouse.up();
+  const afterDrag = Number(await page.locator('#tw-focus').inputValue());
+  check('Ο τροχός (σύρσιμο) αλλάζει την εστίαση (~+25)', afterDrag >= 43 && afterDrag <= 47, afterDrag);
+  // υποβολή χωρίς επιλογές
+  await page.locator('.tw-form .cx-submit').click(); await page.waitForTimeout(150);
+  check('Καταγραφή χωρίς επιλογές δίνει μήνυμα', (await page.locator('.tw-form .cx-error').count()) === 1 && !(await vars()).codex.cases.case1.journal.observations.length);
+  // 1η προσπάθεια: θολή εικόνα
+  await page.locator('.tw-form label.cx-option', { hasText: 'Δεν διακρίνω την επιγραφή' }).click();
+  await page.locator('.tw-form label.cx-option', { hasText: 'Δεν διακρίνω ρωγμή' }).click();
+  await page.locator('.tw-form .cx-submit').click(); await page.waitForTimeout(300);
   v = await vars();
-  check('Τεκμήριο επίγειας δοκιμής και παρατήρηση στο Journal', v.codex.cases.case1.evidence.includes('ev_c1_terrestrial') && v.codex.cases.case1.journal.observations.length === 1);
+  check('Θολή εικόνα: άνοιξε η σφραγισμένη καταγραφή, αλλά η δοκιμή δεν μετράει', /Βοηθός \(από κοντά\)/.test(await text()) && /δεν ήταν αρκετά καθαρή/.test(await text()) && !v.codex.cases.case1.evidence.includes('ev_c1_terrestrial') && v.codex.cases.case1.journal.observations.length === 1 && v.codex.cases.case1.journal.observations[0].valid === false);
+  check('Ο πίνακας σύγκρισης έχει κεφαλίδες και ✔/✖ με κείμενο', (await page.locator('.tw-table th[scope="col"]').count()) === 4 && /✖ διαφέρουν/.test(await text()));
+  check('Η αποτυχημένη προσπάθεια καταγράφεται στο Activity Log', v.codex.activityLog.some(e => e.id === 'a_c1_tower_try'));
+  await shot('04_tower_fail_blur');
+  await page.locator('.tw-result .cx-submit', { hasText: 'Νέα καταγραφή' }).click(); await page.waitForTimeout(250);
+  check('Νέα καταγραφή: η φόρμα επανέρχεται και η εστίαση διατηρείται', (await page.locator('.tw-form').count()) === 1 && Number(await page.locator('#tw-focus').inputValue()) === afterDrag);
+  // ρυθμιστικό με πληκτρολόγιο προς το σημείο καθαρής εικόνας
+  await page.locator('#tw-focus').fill('62');
+  check('Εστίαση 62: καθαρή εικόνα, ενημερωμένο κείμενο τιμής', (await blurOf()) <= 1.5 && /καθαρή/.test(await page.locator('.tw-status').textContent()) && /καθαρή εικόνα/.test(await page.locator('#tw-focus').getAttribute('aria-valuetext')));
+  await page.locator('#tw-focus').focus();
+  await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowLeft');
+  check('Το ρυθμιστικό λειτουργεί με πληκτρολόγιο', Number(await page.locator('#tw-focus').inputValue()) === 62);
+  await shot('04_tower_sharp');
+  // 2η προσπάθεια: καθαρή εικόνα αλλά λάθος επιγραφή
+  await page.locator('.tw-form label.cx-option', { hasText: 'M·D·C·IX' }).click();
+  await page.locator('.tw-form label.cx-option', { hasText: 'Στο τρίτο τόξο' }).click();
+  await page.locator('.tw-form .cx-submit').click(); await page.waitForTimeout(300);
+  v = await vars();
+  check('Καθαρή εικόνα με λάθος επιγραφή: δεν μετράει και δεν δίνει τεκμήριο', /διαφέρει από του βοηθού/.test(await text()) && !v.codex.cases.case1.evidence.includes('ev_c1_terrestrial') && v.codex.cases.case1.journal.observations.length === 2);
+  await page.locator('.tw-result .cx-submit', { hasText: 'Νέα καταγραφή' }).click(); await page.waitForTimeout(250);
+  // 3η προσπάθεια: έγκυρη
+  await page.locator('.tw-form label.cx-option', { hasText: 'M·D·C·X»' }).first().click();
+  await page.locator('.tw-form label.cx-option', { hasText: 'Στο τρίτο τόξο' }).click();
+  await page.locator('.tw-form .cx-submit').click(); await page.waitForTimeout(300);
+  v = await vars();
+  const obs = v.codex.cases.case1.journal.observations;
+  check('Έγκυρη προσπάθεια: τεκμήριο, 3 εκδόσεις παρατήρησης και καθαρή σύγκριση', v.codex.cases.case1.evidence.includes('ev_c1_terrestrial') && obs.length === 3 && obs[2].rev === 3 && obs[2].valid === true && (await page.locator('.tw-table td', { hasText: '✔ ίδιες' }).count()) === 2 && /αποθηκεύτηκε ως τεκμήριο/.test(await text()));
+  check('Το αποτέλεσμα λέει τι δείχνει και τι όχι', /Δεν δοκιμάζει το όργανο σε φωτεινό ουράνιο στόχο/.test(await text()));
+  await shot('04_tower_success');
+  const sealedLogs = v.codex.activityLog.filter(e => e.id === 'got_ev_c1_terrestrial').length;
+  check('Το τεκμήριο καταγράφεται μία φορά', sealedLogs === 1);
+  await clickLink('Τραπέζι Πειραμάτων');
+  check('Το Τραπέζι δείχνει ολοκληρωμένη δοκιμή', /Ολοκληρώθηκε/.test(await text()));
+  await page.locator('.pin button', { hasText: '🔭' }).click(); await page.waitForTimeout(250);
+  check('Επανεπίσκεψη στο καμπαναριό: περίληψη, όχι νέα δοκιμή', (await pname()) === 'Case1_Tower' && /έχει ολοκληρωθεί/.test(await text()) && (await page.locator('.tw-form').count()) === 0);
+  await clickLink('Τραπέζι Πειραμάτων');
   await shot('04_table');
 
   // Σύγκριση και αναθεώρηση
@@ -148,7 +205,7 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   for (let i = 0; i < 3; i++) { await page.evaluate(() => SugarCube.Engine.show()); await page.waitForTimeout(100); }
   await page.locator('.pin button', { hasText: '✉️' }).click(); await closeDialog();
   const logNow = (await vars()).codex.activityLog;
-  check('Καμία διπλοκαταγραφή (Engine.show, ξανά άνοιγμα τεκμηρίου)', logNow.length === before && new Set(logNow.map(e => e.id)).size === logNow.length);
+  check('Καμία διπλοκαταγραφή (Engine.show, ξανά άνοιγμα τεκμηρίου)', logNow.length === before && new Set(logNow.filter(e => !e.rev).map(e => e.id)).size === logNow.filter(e => !e.rev).length);
   check('Τα τεκμήρια έχουν μοναδικά ids', new Set((await vars()).codex.cases.case1.evidence).size === (await vars()).codex.cases.case1.evidence.length);
 
   // Sidebar: τα τέσσερα panels
@@ -207,9 +264,187 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   await page.evaluate(() => { try { SugarCube.Engine.backward(); } catch (e) {} }); await page.waitForTimeout(150);
   check('Το Engine.backward() δεν γυρίζει πίσω', (await pname()) === 'Case1_Table');
   check('Saves και Restart παραμένουν', (await page.locator('#menu-item-saves').count()) === 1 && (await page.locator('#menu-item-restart').count()) === 1);
+
+  // ===== Νυχτερινό εργαστήριο (Increment 3b) =====
+  const noOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+  const pill = (id, txt) => page.locator('fieldset.nt-seg', { has: page.locator('legend', { hasText: 'Σημείο ' + id }) }).locator('label.nt-pill', { hasText: txt }).click();
+  const card = txt => page.locator('.nt-card', { hasText: txt });
+  const selectAndPlace = async txt => {
+    await card(txt).locator('.nt-pick').click();
+    await page.locator('.cx-workbench > .cx-submit', { hasText: 'Τοποθέτηση στη Νύχτα' }).click();
+    await page.waitForTimeout(250);
+  };
+  const dragBetween = async (fromLoc, toLoc) => {
+    await fromLoc.scrollIntoViewIfNeeded();
+    const a = await fromLoc.boundingBox(); const b = await toLoc.boundingBox();
+    const vh = page.viewportSize().height;
+    if (!a || !b || b.y < 0 || b.y + b.height > vh) { return false; }
+    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 12 });
+    await page.mouse.up();
+    await page.waitForTimeout(300);
+    return true;
+  };
+  const nightState = async () => (await vars()).codex.cases.case1.night;
+  const c1 = async () => (await vars()).codex.cases.case1;
+
+  await page.evaluate(() => SugarCube.Engine.play('Case1_Table')); await page.waitForTimeout(200);
+  // Στο κινητό η πλαϊνή μπάρα, όταν είναι ανοιχτή, καλύπτει την οθόνη: την κλείνουμε όπως θα έκανε ο παίκτης.
+  if (!(await page.locator('#ui-bar.stowed').count())) { await page.locator('#ui-bar-toggle').click(); await page.waitForTimeout(300); }
+  check('Τραπέζι: ένδειξη νυχτών', /Νύχτες: 3 από 3/.test(await text()));
+  await page.locator('.pin button', { hasText: '🌙' }).click(); await page.waitForTimeout(250);
+  check('Case1_Night ανοίγει μετά τη δοκιμή του οργάνου', (await pname()) === 'Case1_Night');
+  check('Κεντρική οθόνη: 3 νύχτες, 4 κάρτες, καμία χρησιμοποιημένη', /Νύχτες που απομένουν: 3 από 3/.test(await text()) && (await page.locator('.nt-card').count()) === 4 && (await page.locator('.nt-slot').count()) === 3 && (await nightState()).used.length === 0);
+  check('Οι κάρτες έχουν λαβή και κουμπί επιλογής με όνομα', (await page.locator('.nt-grip[aria-label]').count()) === 4 && (await page.locator('.nt-pick').count()) === 4);
+  check('Χωρίς οριζόντια υπερχείλιση (κεντρική οθόνη)', await noOverflow());
+  await shot('12_night_hub');
+  // Επιλογή με πληκτρολόγιο
+  await card('Περιστροφή').locator('.nt-pick').focus(); await page.keyboard.press('Enter');
+  check('Επιλογή κάρτας: aria-pressed και κουμπί τοποθέτησης', (await card('Περιστροφή').locator('.nt-pick').getAttribute('aria-pressed')) === 'true' && (await page.locator('.cx-workbench > .cx-submit', { hasText: 'Τοποθέτηση στη Νύχτα 1' }).count()) === 1);
+  // Σύρσιμο κάρτας σε ελεύθερη νύχτα (αν χωρά στην οθόνη), αλλιώς επιλογή + κουμπί
+  await dragBetween(card('Περιστροφή').locator('.nt-grip'), page.locator('.nt-slot[data-drop]'));
+  const dropped = (await nightState()).used.length === 1;
+  check('Σύρσιμο κάρτας σε ελεύθερη νύχτα την τοποθετεί', dropped);
+  if (!dropped) { await page.locator('.cx-workbench > .cx-submit', { hasText: 'Τοποθέτηση στη Νύχτα 1' }).click(); await page.waitForTimeout(250); }
+  let ns = await nightState();
+  check('Η δραστηριότητα τοποθετείται στη Νύχτα 1', JSON.stringify(ns.used) === '["rotation"]' && (await c1()).night.sessions.rotation && (await vars()).codex.activityLog.some(e => e.id === 'a_c1_night_rotation'));
+  check('Ανοίγει η περιστροφή: καντράν και πεδίο', (await page.locator('.nt-dial').count()) === 1 && (await page.locator('.nt-field').count()) === 1 && /Στιγμιότυπα: ☐ 0°/.test(await text()));
+  check('Το πεδίο έχει εναλλακτική περιγραφή και πίνακα δεδομένων', /Οπτικό πεδίο/.test(await page.locator('.nt-field').getAttribute('aria-label')) && (await page.locator('.nt-data').count()) === 0);
+  // Στιγμιότυπο στις 0°
+  await page.locator('.cx-workbench .cx-submit', { hasText: 'Καταγραφή στιγμιοτύπου στις 0°' }).click();
+  check('Στιγμιότυπο 0°: καταγράφεται και κλειδώνει το κουμπί', /✔ 0°/.test(await text()) && await page.locator('.cx-workbench .cx-submit', { hasText: 'Στιγμιότυπο 0° καταγράφηκε' }).isDisabled());
+  // Στροφή καντράν με σύρσιμο (0° → 90°): αρχίζει από την κορυφή και κινείται δεξιόστροφα
+  await page.locator('.nt-dial').scrollIntoViewIfNeeded();
+  const dbox = await page.locator('.nt-dial .tw-gear-ref').boundingBox();
+  const dcx = dbox.x + dbox.width / 2, dcy = dbox.y + dbox.height / 2, drad = dbox.width / 2 * 0.7;
+  await page.mouse.move(dcx, dcy - drad); await page.mouse.down();
+  for (let i = 1; i <= 12; i++) { const a = (i / 12) * Math.PI / 2; await page.mouse.move(dcx + drad * Math.sin(a), dcy - drad * Math.cos(a)); }
+  await page.mouse.up(); await page.waitForTimeout(200);
+  check('Το καντράν με σύρσιμο κουμπώνει στις 90°', (await page.locator('.nt-theta input[value="90"]').isChecked()) && /Καταγραφή στιγμιοτύπου στις 90°/.test(await text()));
+  await page.locator('.cx-workbench .cx-submit', { hasText: 'Καταγραφή στιγμιοτύπου στις 90°' }).click();
+  // 180° με επιλογή (εναλλακτική χωρίς σύρσιμο)
+  await page.locator('.nt-theta label', { hasText: '180°' }).click();
+  check('Επιλογή 180° (χωρίς σύρσιμο): κουμπί καταγραφής διαθέσιμο', await page.locator('.cx-workbench .cx-submit', { hasText: 'Καταγραφή στιγμιοτύπου στις 180°' }).isEnabled());
+  await shot('12_night_rotation_dial');
+  await page.locator('.cx-workbench .cx-submit', { hasText: 'Καταγραφή στιγμιοτύπου στις 180°' }).click(); await page.waitForTimeout(250);
+  check('Μετά τα 3 στιγμιότυπα: συγκριτικό πεδίο, πίνακας και φόρμα ταξινόμησης', (await page.locator('.nt-classify').count()) === 1 && (await page.locator('.nt-data table tbody tr').count()) === 6 && (await page.locator('.nt-trail').count()) === 2);
+  check('Δεν έχει δοθεί ακόμη τεκμήριο (πριν την ταξινόμηση)', !(await c1()).evidence.includes('ev_c1_rotation'));
+  await page.locator('.nt-classify .cx-submit').click();
+  check('Ταξινόμηση χωρίς επιλογές: μήνυμα σφάλματος, χωρίς τεκμήριο', (await page.locator('.nt-classify .cx-error').count()) === 1 && !(await c1()).evidence.includes('ev_c1_rotation'));
+  for (const id of ['1', '2', '4', '5']) { await pill(id, 'Έμεινε στη θέση του'); }
+  await pill('3', 'Έμεινε στη θέση του');   // λάθος επίτηδες
+  await pill('6', 'Δεν είμαι σίγουρος');
+  await shot('12_night_rotation_classify');
+  await page.locator('.nt-classify .cx-submit').click(); await page.waitForTimeout(250);
+  let cc = await c1();
+  check('Ταξινόμηση: τεκμήριο περιστροφής με συγκεκριμένο αποτέλεσμα', cc.evidence.includes('ev_c1_rotation') && /3 και 6 άλλαξαν θέση μαζί με τον σωλήνα/.test(cc.notes.ev_c1_rotation) && /1, 2, 4 και 5 έμειναν στη θέση τους/.test(cc.notes.ev_c1_rotation));
+  check('Ανατροφοδότηση: ✔ για σωστά, ✖ για λάθος, «Δεν ήσουν σίγουρος»', /Σημείο 1: ✔/.test(await text()) && /Σημείο 3: ✖/.test(await text()) && /Σημείο 6: Δεν ήσουν σίγουρος/.test(await text()));
+  check('Το αποτέλεσμα δείχνει τα όρια του τεκμηρίου', /Τι δείχνει και τι όχι/.test(await text()));
+  const obsR = cc.journal.observations.filter(o => o.id === 'o_rotation');
+  check('Journal: παρατήρηση περιστροφής με την ταξινόμηση του παίκτη', obsR.length === 1 && /Η ταξινόμησή σου: .*ακολουθούν τον σωλήνα: —/.test(obsR[0].text) === true || /Η ταξινόμησή σου/.test(obsR[0].text));
+  check('Activity Log: ένα τεκμήριο περιστροφής, καμία διπλοκαταγραφή', (await vars()).codex.activityLog.filter(e => e.id === 'got_ev_c1_rotation').length === 1);
+  check('Χωρίς οριζόντια υπερχείλιση (περιστροφή)', await noOverflow());
+  await shot('12_night_rotation_done');
+  // Πίσω στο hub
+  await page.locator('.cx-workbench > .cx-submit', { hasText: 'Πίσω στις νύχτες' }).click(); await page.waitForTimeout(250);
+  check('Hub: 2 νύχτες απομένουν, η Νύχτα 1 έχει τη δραστηριότητα', /Νύχτες που απομένουν: 2 από 3/.test(await text()) && /Νύχτα 1: 🧭/.test(await page.locator('.nt-slot').first().textContent()) && (await card('Περιστροφή').locator('.nt-grip').count()) === 0);
+  // Επαναλαμβανόμενο άνοιγμα δεν ξοδεύει νύχτα
+  await card('Περιστροφή').locator('.cx-submit').click(); await page.waitForTimeout(200);
+  await page.locator('.cx-workbench > .cx-submit', { hasText: 'Πίσω στις νύχτες' }).click(); await page.waitForTimeout(200);
+  check('Το επανάνοιγμα ολοκληρωμένης δραστηριότητας δεν ξοδεύει νύχτα', (await nightState()).used.length === 1);
+
+  // --- Δεύτερη νύχτα ---
+  await selectAndPlace('Δεύτερη νύχτα');
+  check('Δεύτερη νύχτα: τοποθετείται στη Νύχτα 2 και ανοίγει', JSON.stringify((await nightState()).used) === '["rotation","nights"]' && (await page.locator('.nt-classify').count()) === 1);
+  check('Δύο νύχτες: ίχνη μόνο για τα σημεία που κινούνται', (await page.locator('.nt-trail').count()) === 4);
+  await page.locator('.nt-classify .cx-submit').click();
+  for (const id of ['1', '2', '4', '5']) { await pill(id, 'Άλλαξε θέση'); }
+  for (const id of ['3', '6']) { await pill(id, 'Έμεινε στην ίδια θέση'); }
+  await shot('12_night_nights');
+  await page.locator('.nt-classify .cx-submit').click(); await page.waitForTimeout(250);
+  cc = await c1();
+  check('Δεύτερη νύχτα: τεκμήριο και παρατήρηση στο Journal', cc.evidence.includes('ev_c1_nights') && /1, 2, 4 και 5 άλλαξαν θέση/.test(cc.notes.ev_c1_nights) && cc.journal.observations.some(o => o.id === 'o_nights') && !/✖/.test(await text()));
+  await page.locator('.cx-workbench > .cx-submit', { hasText: 'Πίσω στις νύχτες' }).click(); await page.waitForTimeout(250);
+
+  // --- Ισχυρότερος φακός (τελευταία νύχτα) ---
+  await selectAndPlace('Ισχυρότερος φακός');
+  check('Φακός: τοποθετείται στη Νύχτα 3, επιλογή φακού πριν το πεδίο', JSON.stringify((await nightState()).used) === '["rotation","nights","lens"]' && (await page.locator('.nt-lens-tok').count()) === 3 && (await page.locator('.nt-field').count()) === 0);
+  await page.locator('.nt-lens-tok', { hasText: '×30' }).locator('.nt-pick').click();
+  check('Επιλογή φακού ×30: κουμπί τοποθέτησης στον σωλήνα', (await page.locator('.cx-workbench .cx-submit', { hasText: 'Τοποθέτηση του φακού ×30' }).count()) === 1);
+  await dragBetween(page.locator('.nt-lens-tok', { hasText: '×8' }).locator('.nt-grip'), page.locator('.nt-tube-slot'));
+  const putByDrag = !!(await c1()).night.sessions.lens.lens;
+  check('Σύρσιμο φακού στον σωλήνα τον τοποθετεί (×8)', putByDrag && (await c1()).night.sessions.lens.lens === 'x8');
+  if (!putByDrag) { await page.locator('.cx-workbench .cx-submit', { hasText: 'Τοποθέτηση του φακού ×30' }).click(); await page.waitForTimeout(250); }
+  const lensId = (await c1()).night.sessions.lens.lens;
+  check('Ο φακός τοποθετήθηκε και δεν αλλάζει', ['x8', 'x30'].includes(lensId) && (await page.locator('.nt-lens-tok').count()) === 0);
+  if (lensId === 'x8') {
+    check('Με φακό ×8 τα σημεία δεν διαφέρουν στην εμφάνιση (οι φάντασμα δεν γίνονται δίσκοι)', (await page.locator('.nt-star').count()) === 6);
+  }
+  await page.locator('.nt-classify .cx-submit').click();
+  const lensExpect = lensId === 'x8' ? { ghost: 'Παραμένει σημειακό' } : { ghost: 'Γίνεται διάχυτος δίσκος' };
+  for (const id of ['1', '2', '4', '5']) { await pill(id, 'Παραμένει σημειακό'); }
+  for (const id of ['3', '6']) { await pill(id, lensExpect.ghost); }
+  await shot('12_night_lens');
+  await page.locator('.nt-classify .cx-submit').click(); await page.waitForTimeout(250);
+  cc = await c1();
+  check('Φακός: τεκμήριο με αποτέλεσμα ανάλογο του φακού και όριο', cc.evidence.includes('ev_c1_lens') && (lensId === 'x8' ? /κανένα σημείο δεν διέφερε/.test(cc.notes.ev_c1_lens) : /διάχυτοι δίσκοι/.test(cc.notes.ev_c1_lens)) && cc.journal.observations.some(o => o.id === 'o_lens'));
+
+  // --- Εξάντληση νυχτών ---
+  await page.locator('.cx-workbench > .cx-submit', { hasText: 'Πίσω στις νύχτες' }).click(); await page.waitForTimeout(250);
+  check('Οι νύχτες τελείωσαν: 0 από 3, η κάρτα του παρατηρητή κλειδωμένη, καμία λαβή', /Νύχτες που απομένουν: 0 από 3/.test(await text()) && (await page.locator('.nt-grip').count()) === 0 && (await card('Δεύτερος παρατηρητής').locator('.nt-pick').count()) === 0 && /Δεν έχεις άλλες διαθέσιμες νύχτες/.test(await card('Δεύτερος παρατηρητής').textContent()));
+  check('Ο δεύτερος παρατηρητής δεν έχει συμβεί', !(await c1()).evidence.includes('ev_c1_observer') && !(await nightState()).used.includes('observer'));
+  check('place() δεν ξοδεύει νύχτα όταν δεν απομένει καμία', (await page.evaluate(() => SugarCube.setup.Night.place('observer'))) === false && (await nightState()).used.length === 3);
+  await shot('12_night_exhausted');
+  // Συμπληρωματική νύχτα (θα δίνεται από την ακρόαση): μία φορά
+  check('Συμπληρωματική νύχτα: δίνεται μία φορά', (await page.evaluate(() => SugarCube.setup.Night.grantSupplementary())) === true && (await page.evaluate(() => SugarCube.setup.Night.grantSupplementary())) === false);
+  await page.evaluate(() => SugarCube.Engine.show()); await page.waitForTimeout(250);
+  check('Συμπληρωματική νύχτα: 1 από 4 και η Νύχτα 4 είναι ελεύθερη', /Νύχτες που απομένουν: 1 από 4/.test(await text()) && (await page.locator('.nt-slot').count()) === 4 && (await card('Δεύτερος παρατηρητής').locator('.nt-pick').count()) === 1);
+
+  // --- Δεύτερος παρατηρητής (σφραγισμένη καταγραφή) ---
+  await selectAndPlace('Δεύτερος παρατηρητής');
+  check('Παρατηρητής: φόρμα πρόβλεψης, σφραγίδα κλειστή, χωρίς πεδίο', (await page.locator('.tw-sealed-closed').count()) === 1 && (await page.locator('.nt-field').count()) === 0 && /κλειστή/.test(await text()));
+  await page.locator('form.cx-form .cx-submit').click();
+  check('Χωρίς πρόβλεψη η σφραγίδα δεν ανοίγει', (await page.locator('form.cx-form .cx-error').count()) === 1 && !(await c1()).evidence.includes('ev_c1_observer') && !(await c1()).night.sessions.observer.prediction);
+  await page.locator('form.cx-form label.cx-option', { hasText: 'Και τα έξι σημεία' }).click();
+  await page.locator('form.cx-form .cx-submit').click(); await page.waitForTimeout(250);
+  cc = await c1();
+  check('Σφραγίδα ανοίγει: τεκμήριο, 2 σημεία δεν καταγράφηκαν, η πρόβλεψη διατηρείται', cc.evidence.includes('ev_c1_observer') && /Δεν κατέγραψε τα 3 και 6/.test(cc.notes.ev_c1_observer) && (await page.locator('.nt-table td', { hasText: 'δεν καταγράφηκε' }).count()) === 2 && (await page.locator('.nt-phantom').count()) === 2 && /Η πρόβλεψή σου: «Και τα έξι σημεία»/.test(await text()));
+  check('Το όριο του παρατηρητή λέει ότι δεν αποδεικνύει από μόνο του τεχνούργημα', /δεν αποδεικνύει/.test(await text()) || /Τι δείχνει και τι όχι/.test(await text()));
+  check('Journal: παρατήρηση παρατηρητή με πρόβλεψη και αποτέλεσμα', (await c1()).journal.observations.some(o => o.id === 'o_observer' && /Και τα έξι σημεία/.test(o.text) && /Δεν κατέγραψε/.test(o.text)));
+  await shot('12_night_observer');
+  check('Χωρίς οριζόντια υπερχείλιση (παρατηρητής)', await noOverflow());
+
+  // --- Κατάσταση, καταγραφή, αποθήκευση ---
+  await page.evaluate(() => SugarCube.Engine.play('Case1_Table')); await page.waitForTimeout(200);
+  check('Τραπέζι: ένδειξη 0 από 4 και ολοκληρωμένο pin', /Νύχτες: 0 από 4/.test(await text()) && (await page.locator('.pin.done button', { hasText: '🌙' }).count()) === 1);
+  await page.locator('.pin button', { hasText: '🌙' }).click(); await page.waitForTimeout(250);
+  check('Επιστροφή στη νύχτα ανοίγει το hub (δεν μένει ανοιχτή δραστηριότητα)', (await pname()) === 'Case1_Night' && (await page.locator('.nt-card').count()) === 4 && (await page.locator('.nt-field').count()) === 0);
+  await page.evaluate(() => SugarCube.Save.slots.save(1));
+  await page.evaluate(() => SugarCube.Engine.play('Start'));
+  await page.evaluate(() => SugarCube.Save.slots.load(1)); await page.waitForTimeout(300);
+  ns = await nightState();
+  check('Save/Load: οι νύχτες και οι συνεδρίες διατηρούνται', ns.used.length === 4 && ns.supplementary === 1 && ns.sessions.rotation.done && ns.sessions.observer.done && ns.sessions.rotation.snaps.length === 3);
+  const logV = (await vars()).codex.activityLog;
+  check('Activity Log: 4 νύχτες + 4 τεκμήρια + 1 συμπληρωματική, μοναδικά ids', ['rotation', 'nights', 'lens', 'observer'].every(id => logV.filter(e => e.id === 'a_c1_night_' + id).length === 1 && logV.filter(e => e.id === 'got_ev_c1_' + id).length === 1) && logV.filter(e => e.id === 'a_c1_night_extra').length === 1);
+  await page.evaluate(() => SugarCube.Engine.play('Case1_Desk')); await page.waitForTimeout(200);
+  check('Γραφείο: κατάσταση με τις νύχτες που απομένουν', /νύχτες που απομένουν: 0/.test(await text()));
+  // Panels
+  await page.evaluate(() => SugarCube.Engine.play('Hub')); await page.waitForTimeout(150);
+  await openPanel('Τεκμήρια');
+  t = await dialogText();
+  check('Panel Τεκμήρια: 7 τεκμήρια με όρια και σύντομα αποτελέσματα', (t.match(/Όρια:/g) || []).length === 7 && (t.match(/Αποτέλεσμα:/g) || []).length === 4 && /μαζί με τον σωλήνα/.test(t));
+  await shot('12_panel_evidence_night');
+  await closeDialog();
+  await openPanel('Ημερολόγιο');
+  t = await dialogText();
+  check('Journal: οι παρατηρήσεις της νύχτας εμφανίζονται', /Περιστροφή σωλήνα/.test(t) && /Δεύτερος παρατηρητής/.test(t) && /Σύγκριση δύο νυχτών/.test(t));
+  await closeDialog();
+  check('Δεν υπάρχει $score ούτε πόντοι στο εργαστήριο', !('score' in (await vars())));
+
   check('Χωρίς σφάλματα JS στο console', errors.length === 0, errors.join(' | '));
   await browser.close();
   const failed = results.filter(r => !r.ok);
   console.log(JSON.stringify({ mode, total: results.length, failed: failed.length, results: results.map(r => (r.ok ? 'OK   ' : 'FAIL ') + r.name + (r.ok ? '' : ' :: ' + (r.extra || ''))) }, null, 1));
   process.exit(failed.length ? 1 : 0);
-})().catch(e => { console.error('HARNESS ERROR', e); process.exit(2); });
+})().catch(e => { console.error('HARNESS ERROR', e); console.error('Αποτυχίες μέχρι το σφάλμα:', JSON.stringify(results.filter(r => !r.ok).map(r => r.name + ' :: ' + (r.extra || '')), null, 1)); process.exit(2); });

@@ -541,6 +541,126 @@ a:hover {
 .cx-workbench .cx-record strong { display: block; color: #e5c158; margin-bottom: 2px; }
 .cx-workbench .cx-comparison { font-weight: bold; }
 
+
+/* === ΚΑΜΠΑΝΑΡΙΟ: ΤΗΛΕΣΚΟΠΙΟ, ΤΡΟΧΟΣ ΕΣΤΙΑΣΗΣ, ΣΦΡΑΓΙΣΜΕΝΗ ΚΑΤΑΓΡΑΦΗ (Increment 3a) === */
+.tw-stage { display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; justify-content: center; margin: 14px 0 6px; }
+.tw-lens { position: relative; width: min(340px, 82vw); aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: #000; border: 10px solid #8b6b2e; box-shadow: 0 0 0 3px #3d3326, 0 8px 24px rgba(0, 0, 0, 0.6); }
+.tw-scene { width: 100%; height: 100%; transform: scale(1.1); transition: filter 0.08s linear; }
+.tw-scene svg { display: block; width: 100%; height: 100%; }
+.tw-vignette { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.6) 100%); box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7); }
+.tw-controls { width: min(320px, 100%); }
+.tw-wheel { display: block; width: 100%; max-width: 280px; margin: 0 auto 8px; overflow: visible; user-select: none; -webkit-user-select: none; }
+.tw-gear-body { fill: #8b6b2e; stroke: #d4af37; stroke-width: 2; stroke-linejoin: round; }
+.tw-gear-spoke { stroke: #d4af37; stroke-width: 5; stroke-linecap: round; }
+.tw-gear-hub { fill: #2b2318; stroke: #f3d98b; stroke-width: 2.5; }
+.tw-gear-notch { fill: #fff2b2; }
+.tw-gear-pointer { fill: #fff2b2; }
+.tw-gear-ref { fill: transparent; stroke: none; cursor: grab; touch-action: none; }
+.tw-gear-ref:active { cursor: grabbing; }
+.tw-range span { display: block; margin-bottom: 4px; font-size: 0.92em; color: #cdbf9f; }
+.tw-controls input[type="range"] { width: 100%; height: 36px; accent-color: #d4af37; }
+.tw-controls input[type="range"]:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+.tw-status { margin: 2px 0 0; font-weight: bold; color: #e5c158; }
+.tw-sealed-closed { margin: 12px 0 8px; padding: 8px 12px; border: 1px dashed #8b6b2e; border-radius: 4px; color: #cdbf9f; }
+.tw-result { margin-top: 14px; }
+.tw-result:focus { outline: none; }
+.tw-result:focus-visible { outline: 3px solid #fff2b2; outline-offset: 4px; }
+.tw-table { width: 100%; border-collapse: collapse; margin: 8px 0; background: rgba(20, 17, 14, 0.7); }
+.tw-table th, .tw-table td { border: 1px solid #5c4928; padding: 8px 10px; text-align: left; vertical-align: top; }
+.tw-table thead th { background: rgba(139, 107, 46, 0.35); color: #f3d98b; }
+.tw-ok { background: rgba(47, 93, 62, 0.25); border-left: 3px solid #2f5d3e; padding: 8px 12px; border-radius: 4px; }
+.tw-fail { background: rgba(139, 107, 46, 0.2); border-left: 3px solid #d4af37; padding: 8px 12px; border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tw-result { animation: tw-unseal 0.5s ease-out; }
+  @keyframes tw-unseal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .tw-scene { transition: none; } }
+
+@media (max-width: 600px) {
+  .tw-table, .tw-table tbody, .tw-table tr, .tw-table th, .tw-table td { display: block; }
+  .tw-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tw-table tr { margin-bottom: 10px; border: 1px solid #5c4928; border-radius: 4px; }
+  .tw-table th[scope="row"] { background: rgba(139, 107, 46, 0.35); color: #f3d98b; border: 0; }
+  .tw-table td { border: 0; border-top: 1px solid #5c4928; }
+  .tw-table td::before { content: attr(data-label) ": "; font-weight: bold; color: #cdbf9f; }
+}
+.tw-controls input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; padding: 0; border: 0; margin: 4px 0; }
+.tw-controls input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #3d3326, #8b6b2e); border: 1px solid #d4af37; }
+.tw-controls input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d98b, #b8892c); border: 2px solid #5a4630; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
+.tw-controls input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #3d3326, #8b6b2e); border: 1px solid #d4af37; }
+.tw-controls input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d98b, #b8892c); border: 2px solid #5a4630; }
+
+
+/* === ΝΥΧΤΕΡΙΝΟ ΕΡΓΑΣΤΗΡΙΟ (Increment 3b) === */
+.nt-wrap { max-width: 980px; }
+.nt-field-wrap { display: flex; justify-content: center; margin: 10px 0; }
+.nt-field { width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1; border-radius: 50%; box-shadow: 0 0 0 4px #8b6b2e, 0 0 0 7px #3d3326, 0 10px 26px rgba(0, 0, 0, 0.65); background: #080b16; }
+.nt-compass { fill: #e5c158; font: bold 11px 'Cinzel', serif; }
+.nt-cross { stroke: rgba(229, 193, 88, 0.18); stroke-width: 0.6; stroke-dasharray: 2 3; }
+.nt-star { fill: #fff6d6; }
+.nt-label { fill: #f3d98b; font: bold 9px sans-serif; paint-order: stroke; stroke: #080b16; stroke-width: 2.5px; }
+.nt-label-off { fill: #a99a79; }
+.nt-phantom { fill: none; stroke: #a99a79; stroke-width: 1; stroke-dasharray: 3 3; }
+.nt-mark-ring { fill: none; stroke: #9fc6ff; stroke-width: 1.4; }
+.nt-mark-diamond { fill: none; stroke: #ffb27a; stroke-width: 1.4; }
+.nt-trail { fill: none; stroke: rgba(229, 193, 88, 0.55); stroke-width: 0.9; stroke-dasharray: 2 2; }
+.nt-tube { fill: #d4af37; stroke: #fff2b2; stroke-width: 1; }
+.nt-legend { text-align: center; margin: 2px 0 10px; }
+.nt-dial { display: block; width: 100%; max-width: 250px; margin: 0 auto 8px; overflow: visible; user-select: none; -webkit-user-select: none; }
+.nt-dial-ring { fill: rgba(20, 17, 14, 0.6); stroke: #5c4928; stroke-width: 2; }
+.nt-dial-tick { stroke: #d4af37; stroke-width: 3; }
+.nt-dial-label { fill: #cdbf9f; font: 11px sans-serif; }
+.nt-theta { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.nt-theta legend { flex-basis: 100%; }
+.nt-theta .cx-option { padding: 8px 6px; }
+
+.nt-data { margin: 10px 0; }
+.nt-data summary { cursor: pointer; color: #e5c158; padding: 6px 0; }
+.nt-data summary:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+
+.nt-classify { margin-top: 16px; }
+.nt-seg { border: 1px solid #5c4928; border-radius: 6px; padding: 6px 10px 10px; margin: 8px 0; background: rgba(20, 17, 14, 0.7); display: flex; flex-wrap: wrap; gap: 8px; }
+.nt-seg legend { color: #e5c158; padding: 0 8px; font-weight: bold; }
+.nt-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #5c4928; border-radius: 999px; cursor: pointer; min-height: 24px; }
+.nt-pill:hover { background: rgba(212, 175, 55, 0.1); }
+.nt-pill input { width: 20px; height: 20px; accent-color: #d4af37; margin: 0; }
+.nt-pill:has(input:checked) { border-color: #d4af37; background: rgba(212, 175, 55, 0.18); }
+.nt-pill input:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+.nt-feedback { margin-top: 14px; padding: 10px 14px; border-left: 3px solid #d4af37; background: rgba(30, 26, 22, 0.85); border-radius: 4px; }
+.nt-fb { margin: 6px 0 0; padding-left: 20px; }
+
+/* Νύχτες και κάρτες δραστηριοτήτων */
+.nt-slots { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 10px 0 14px; }
+.nt-slot { flex: 1 1 200px; padding: 12px 14px; border: 2px dashed #5c4928; border-radius: 8px; background: rgba(20, 17, 14, 0.7); min-height: 24px; }
+.nt-slot-next { border-color: #d4af37; }
+.nt-slot.ui-drop-hover { background: rgba(212, 175, 55, 0.28); border-style: solid; }
+.nt-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 10px 0; }
+.nt-card { border: 1px solid #8b6b2e; border-radius: 8px; padding: 12px 14px; background: rgba(30, 26, 22, 0.92); color: #e8e0d5; }
+.nt-card-title { font-family: 'Cinzel', serif; color: #e5c158; margin-bottom: 4px; }
+.nt-card .cx-muted { color: #cdbf9f; font-size: 0.92em; }
+.nt-card-used { border-color: #2f5d3e; }
+.nt-card-locked { opacity: 0.6; }
+.nt-card.ui-dragging { opacity: 0.35; }
+.nt-card-actions, .nt-lens-tok { display: flex; gap: 8px; align-items: stretch; }
+.nt-grip { flex: none; min-width: 44px; min-height: 44px; border: 1px solid #d4af37; border-radius: 6px; background: #2b2318; color: #f3d98b; font-size: 1.3em; cursor: grab; touch-action: none; }
+.nt-grip:active { cursor: grabbing; }
+.nt-pick { flex: 1; min-height: 44px; padding: 8px 12px; border: 1px solid #5c4928; border-radius: 6px; background: #14110e; color: #e8e0d5; font: inherit; cursor: pointer; }
+.nt-pick[aria-pressed="true"] { border-color: #d4af37; background: rgba(212, 175, 55, 0.2); color: #fff2b2; font-weight: bold; }
+.nt-grip:focus-visible, .nt-pick:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+.nt-lenses { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.nt-lens-tok { flex: 1 1 200px; }
+.nt-tube-slot { margin: 12px 0; padding: 18px 14px; border: 2px dashed #d4af37; border-radius: 8px; text-align: center; color: #cdbf9f; background: rgba(20, 17, 14, 0.7); }
+.nt-tube-slot.ui-drop-hover { background: rgba(212, 175, 55, 0.28); border-style: solid; }
+.nt-body > p:first-child { margin-top: 4px; }
+
+/* Φάντασμα σύρσιμου (προστίθεται στο body, εκτός .cx-workbench) */
+.ui-drag-ghost { position: fixed; z-index: 100000; pointer-events: none; opacity: 0.92; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7); transform: rotate(-2deg); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .ui-drag-ghost { transform: none; } }
+@media (max-width: 600px) {
+  .nt-slot { flex-basis: 100%; }
+  .nt-seg { gap: 6px; }
+  .nt-pill { flex: 1 1 100%; }
+}
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">/* === Πολιτική ιστορικού ===
    Ο παίκτης δεν μπορεί να γυρίσει πίσω (Back/Forward/Undo): μετά τη δήλωση πρόβλεψης και την
    παρατήρηση δεν αλλάζει η αρχική δέσμευση. Το ιστορικό κρατά μόνο την τρέχουσα στιγμή.
@@ -585,7 +705,65 @@ setup.Codex = (function () {
           { id: 'differ', text: 'Το τηλεσκόπιο θα δείξει λεπτομέρειες που ο βοηθός δεν θα βρει από κοντά.' },
           { id: 'unsure', text: 'Δεν έχω βάση για πρόβλεψη· θα δω τι θα συμβεί.' }
         ],
-        observation: { id: 'o1', text: 'Στον επίγειο στόχο το τηλεσκόπιο έδειξε την επιγραφή «M·D·C·X» και μια ρωγμή στο τρίτο τόξο· ο βοηθός βρήκε τα ίδια από κοντά.' }
+        observation: { id: 'o1' },
+        /* Δοκιμή στο καμπαναριό (Increment 3a): η ευκρίνεια είναι μέγιστη στο sweetSpot του ρυθμιστικού (0–100). */
+        tower: {
+          sweetSpot: 62, sharpTolerance: 5,
+          sealed: { reading: 'mdcx', crack: 'arch3' },
+          readings: [
+            { id: 'mdcx', text: '«M·D·C·X»', phrase: 'επιγραφή «M·D·C·X»' },
+            { id: 'mdcix', text: '«M·D·C·IX»', phrase: 'επιγραφή «M·D·C·IX»' },
+            { id: 'mdlx', text: '«M·D·L·X»', phrase: 'επιγραφή «M·D·L·X»' },
+            { id: 'none', text: 'Δεν διακρίνω την επιγραφή', phrase: 'ότι δεν διακρίνεις επιγραφή' }
+          ],
+          cracks: [
+            { id: 'arch2', text: 'Στο δεύτερο τόξο', phrase: 'ρωγμή στο δεύτερο τόξο' },
+            { id: 'arch3', text: 'Στο τρίτο τόξο', phrase: 'ρωγμή στο τρίτο τόξο' },
+            { id: 'arch4', text: 'Στο τέταρτο τόξο', phrase: 'ρωγμή στο τέταρτο τόξο' },
+            { id: 'none', text: 'Δεν διακρίνω ρωγμή', phrase: 'ότι δεν διακρίνεις ρωγμή' }
+          ]
+        },
+        /* Νυχτερινό εργαστήριο (Increment 3b). Επινοημένο μοντέλο (μυθοπλαστική προσομοίωση), όχι ιστορικά δεδομένα:
+           6 σημεία γύρω από τον Δία· 4 είναι «δορυφόροι» (κινούνται με απλή τροχιά) και 2 «φαντάσματα» που ακολουθούν τον σωλήνα
+           (θέση σταθερή στο πλαίσιο του οργάνου: ακτίνα r, γωνία phi δεξιόστροφα από την κορυφή). Μονάδες: ~ακτίνες του Δία × 3,6. */
+        night: {
+          limit: 3, tilt: 8,
+          moons: {
+            cal: { a: 95, x0: -62, period: 16.69 },
+            gan: { a: 54, x0: -28, period: 7.15 },
+            io: { a: 21, x0: 12, period: 1.77 },
+            eur: { a: 34, x0: 30, period: 3.55 }
+          },
+          points: [
+            { id: '1', kind: 'moon', body: 'cal' },
+            { id: '2', kind: 'moon', body: 'gan' },
+            { id: '3', kind: 'ghost', r: 38, phi: -35 },
+            { id: '4', kind: 'moon', body: 'io' },
+            { id: '5', kind: 'moon', body: 'eur' },
+            { id: '6', kind: 'ghost', r: 58, phi: 145 }
+          ],
+          activities: [
+            { id: 'rotation', icon: '🧭', title: 'Περιστροφή του σωλήνα', evidence: 'ev_c1_rotation',
+              blurb: 'Κοίτα το ίδιο πεδίο με τον σωλήνα στις 0°, 90° και 180° και σύγκρινε τις καταγραφές στο ίδιο πλαίσιο αναφοράς.' },
+            { id: 'nights', icon: '🌙', title: 'Δεύτερη νύχτα, ίδιος προσανατολισμός', evidence: 'ev_c1_nights',
+              blurb: 'Κατάγραψε το πεδίο την επόμενη νύχτα, με τον σωλήνα όπως πριν, και δες τι άλλαξε σε σχέση με τον Δία.' },
+            { id: 'lens', icon: '🔍', title: 'Ισχυρότερος φακός ματιού', evidence: 'ev_c1_lens',
+              blurb: 'Τοποθέτησε στον σωλήνα φακό μεγαλύτερης μεγέθυνσης και κοίτα πώς εμφανίζεται κάθε σημείο.' },
+            { id: 'observer', icon: '👥', title: 'Δεύτερος παρατηρητής', evidence: 'ev_c1_observer',
+              blurb: 'Ένας ανεξάρτητος παρατηρητής κοιτά το ίδιο πεδίο με άλλο τηλεσκόπιο. Η καταγραφή του μένει σφραγισμένη μέχρι να δηλώσεις τι περιμένεις.' }
+          ],
+          lenses: [
+            { id: 'x8', mag: 8, text: '×8' },
+            { id: 'x20', mag: 20, text: '×20' },
+            { id: 'x30', mag: 30, text: '×30' }
+          ],
+          observerPredictions: [
+            { id: 'six', text: 'Και τα έξι σημεία.' },
+            { id: 'four', text: 'Τέσσερα σημεία.' },
+            { id: 'fewer', text: 'Λιγότερα από τέσσερα σημεία.' },
+            { id: 'unsure', text: 'Δεν έχω βάση για πρόβλεψη.' }
+          ]
+        }
       }
     },
     evidence: {
@@ -609,9 +787,41 @@ setup.Codex = (function () {
         id: 'ev_c1_terrestrial', caseId: 'case1', type: 'Δοκιμή',
         title: 'Δοκιμή του τηλεσκοπίου σε επίγειο στόχο',
         origin: 'Επινοημένη δοκιμή στο καμπαναριό της Πάδοβας (μυθοπλαστική προσομοίωση).',
-        conditions: 'Επίγειος στόχος που ελέγχεται και από κοντά· ο βοηθός επιβεβαίωσε την επιγραφή «M·D·C·X» και τη ρωγμή στο τρίτο τόξο.',
-        limits: 'Δείχνει ότι ο φακός δεν επινοεί λεπτομέρειες σε έναν επίγειο στόχο. Δεν αποδεικνύει από μόνη της ότι τα σημεία γύρω από τον Δία είναι ουράνια σώματα.',
-        logCategory: 'Εργαστήριο', logText: 'Δοκίμασες το τηλεσκόπιο σε επίγειο στόχο (καμπαναριό)· η επιγραφή επαληθεύτηκε από κοντά.'
+        conditions: 'Επίγειος στόχος, φως ημέρας. Η καταγραφή σου έγινε με καθαρή εικόνα και πριν ανοίξει η σφραγισμένη καταγραφή ενός βοηθού που εξέτασε το ίδιο αντικείμενο από κοντά· οι δύο καταγραφές συμφώνησαν.',
+        limits: 'Δείχνει ότι, με σωστή εστίαση, το όργανο αποδίδει σε επίγειο στόχο λεπτομέρειες που επιβεβαιώνονται από κοντά. Δεν δοκιμάζει το όργανο σε φωτεινό ουράνιο στόχο, όπου μπορεί να εμφανιστούν άλλα σφάλματα, και δεν αποδεικνύει ότι τα σημεία γύρω από τον Δία είναι ουράνια σώματα.',
+        logCategory: 'Εργαστήριο', logText: 'Δοκίμασες το τηλεσκόπιο σε επίγειο στόχο (καμπαναριό)· η καταγραφή σου συμφώνησε με του βοηθού.'
+      },
+      ev_c1_rotation: {
+        id: 'ev_c1_rotation', caseId: 'case1', type: 'Δοκιμή',
+        title: 'Σύγκριση προσανατολισμών του σωλήνα (0°, 90°, 180°)',
+        origin: 'Επινοημένες παρατηρήσεις μιας νύχτας (μυθοπλαστική προσομοίωση, όχι ιστορικά δεδομένα).',
+        conditions: 'Ίδια νύχτα, ίδιο όργανο, τρεις προσανατολισμοί του σωλήνα. Οι καταγραφές σχεδιάστηκαν στο ίδιο πλαίσιο αναφοράς (βορράς πάνω, ανατολή αριστερά).',
+        limits: 'Η περιστροφή ανιχνεύει μόνο σφάλματα που ακολουθούν τον σωλήνα. Δεν δείχνει τι είναι τα σημεία που έμειναν στη θέση τους (σώματα κοντά στον Δία, μακρινά αστέρια ή κάτι άλλο) και δεν ελέγχει άλλο όργανο.',
+        logCategory: 'Εργαστήριο', logText: 'Στρέψες τον σωλήνα σε τρεις προσανατολισμούς και σύγκρινες τις καταγραφές.'
+      },
+      ev_c1_nights: {
+        id: 'ev_c1_nights', caseId: 'case1', type: 'Δοκιμή',
+        title: 'Σύγκριση δύο διαδοχικών νυχτών',
+        origin: 'Επινοημένες παρατηρήσεις δύο νυχτών (μυθοπλαστική προσομοίωση, όχι ιστορικά δεδομένα).',
+        conditions: 'Δύο νύχτες, ίδιο όργανο και ίδιος προσανατολισμός του σωλήνα (0°).',
+        limits: 'Σημεία που μένουν ακίνητα μπορεί να είναι τεχνουργήματα του οργάνου, αλλά και μακρινά αστέρια. Δύο νύχτες δεν αρκούν για να δείξουν ότι τα κινούμενα σημεία συνοδεύουν τον Δία. Η σύγκριση δεν ελέγχει άλλο όργανο.',
+        logCategory: 'Εργαστήριο', logText: 'Σύγκρινες τις καταγραφές δύο διαδοχικών νυχτών με τον ίδιο προσανατολισμό.'
+      },
+      ev_c1_lens: {
+        id: 'ev_c1_lens', caseId: 'case1', type: 'Δοκιμή',
+        title: 'Δοκιμή με ισχυρότερο φακό ματιού',
+        origin: 'Επινοημένη δοκιμή (μυθοπλαστική προσομοίωση).',
+        conditions: 'Μία νύχτα, ίδιο όργανο, προσανατολισμός 0°, ένας φακός ματιού της επιλογής σου.',
+        limits: 'Δείχνει διαφορά εμφάνισης, όχι προέλευσης. Ένα διάχυτο σημείο μπορεί να είναι τεχνούργημα του οργάνου, αλλά και αμυδρό ή εκτεταμένο αντικείμενο. Η μεγαλύτερη μεγέθυνση μεγεθύνει και τα σφάλματα του οργάνου.',
+        logCategory: 'Εργαστήριο', logText: 'Δοκίμασες έναν ισχυρότερο φακό ματιού και κατέγραψες πώς εμφανίζονται τα σημεία.'
+      },
+      ev_c1_observer: {
+        id: 'ev_c1_observer', caseId: 'case1', type: 'Καταγραφή',
+        title: 'Καταγραφή δεύτερου παρατηρητή με άλλο τηλεσκόπιο',
+        origin: 'Επινοημένη καταγραφή (μυθοπλαστική προσομοίωση).',
+        conditions: 'Ίδια νύχτα, διαφορετικό όργανο και ανεξάρτητος παρατηρητής. Η καταγραφή του έμεινε σφραγισμένη μέχρι να δηλώσεις τι περιμένεις.',
+        limits: 'Ένα άλλο όργανο μπορεί να μην εμφανίζει ένα αμυδρό αντικείμενο, άρα η απουσία ενός σημείου δεν αποδεικνύει από μόνη της ότι είναι τεχνούργημα. Η ένδειξη ισχυροποιείται όταν συμφωνεί με άλλες δοκιμές.',
+        logCategory: 'Εργαστήριο', logText: 'Συνέκρινες τη δική σου καταγραφή με του δεύτερου παρατηρητή (άλλο τηλεσκόπιο).'
       }
     },
     tools: {
@@ -627,7 +837,7 @@ setup.Codex = (function () {
 
   /* ---------- State ---------- */
   function newCase() {
-    return { evidence: [], journal: { hypotheses: [], predictions: [], observations: [], conclusions: [] } };
+    return { evidence: [], journal: { hypotheses: [], predictions: [], observations: [], conclusions: [] }, tower: { attempts: [] }, night: { used: [], sessions: {}, supplementary: 0 }, notes: {} };
   }
   function newState() {
     return {
@@ -681,11 +891,23 @@ setup.Codex = (function () {
     return true;
   }
   /* Προσθήκη τεκμηρίου + καταγραφή ενέργειας (ασφαλές σε επαναλαμβανόμενη κλήση). */
-  function collect(evId) {
+  /* Το προαιρετικό note (κείμενο) κρατά το συγκεκριμένο αποτέλεσμα της δοκιμής του παίκτη· εμφανίζεται στο panel Τεκμήρια. */
+  function collect(evId, note) {
     var def = evidenceDef(evId);
     var added = addEvidence(evId);
-    if (added) { logActivity(def.caseId, 'got_' + evId, def.logCategory, def.logText); }
+    if (added) {
+      if (note) {
+        var c = cs(def.caseId);
+        if (!c.notes) { c.notes = {}; }
+        c.notes[evId] = String(note);
+      }
+      logActivity(def.caseId, 'got_' + evId, def.logCategory, def.logText);
+    }
     return added;
+  }
+  function evidenceNote(evId) {
+    var c = cs(evidenceDef(evId).caseId);
+    return (c.notes && c.notes[evId]) || '';
   }
 
   /* ---------- Tools ---------- */
@@ -804,7 +1026,10 @@ setup.Codex = (function () {
       head.appendChild(h('strong', null, def.title));
       head.appendChild(h('span', 'cx-tag', def.type));
       card.appendChild(head);
-      [['Προέλευση', def.origin], ['Συνθήκες', def.conditions], ['Όρια', def.limits]].forEach(function (row) {
+      var rows = [['Προέλευση', def.origin], ['Συνθήκες', def.conditions]];
+      if (evidenceNote(evId)) { rows.push(['Αποτέλεσμα', evidenceNote(evId)]); }
+      rows.push(['Όρια', def.limits]);
+      rows.forEach(function (row) {
         var p = h('p', 'cx-row');
         p.appendChild(h('span', 'cx-label', row[0] + ': '));
         p.appendChild(document.createTextNode(row[1]));
@@ -891,7 +1116,7 @@ setup.Codex = (function () {
     catalog: catalog,
     newState: newState,
     did: did, logActivity: logActivity,
-    hasEvidence: hasEvidence, addEvidence: addEvidence, collect: collect,
+    hasEvidence: hasEvidence, addEvidence: addEvidence, collect: collect, evidenceNote: evidenceNote,
     hasTool: hasTool, grantTool: grantTool,
     recordEntry: recordEntry, latest: latest,
     displayName: displayName, acceptTransparency: acceptTransparency,
@@ -907,11 +1132,150 @@ Macro.add('codexName', {
   }
 });
 
+/* === setup.UI: κοινά εργαλεία διεπαφής (DOM, χωρίς wiki markup) ===
+   Όλο το κείμενο μπαίνει ως text node, ώστε να μην ερμηνεύεται ως HTML. */
+setup.UI = (function () {
+  'use strict';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+  function svg(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    return e;
+  }
+  function radioGroup(name, legend, options, checkedId) {
+    var fs = h('fieldset', 'cx-fieldset');
+    fs.appendChild(h('legend', null, legend));
+    options.forEach(function (o) {
+      var label = h('label', 'cx-option');
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = name; inp.value = o.id;
+      if (o.id === checkedId) { inp.checked = true; }
+      label.appendChild(inp);
+      label.appendChild(h('span', null, o.text));
+      fs.appendChild(label);
+    });
+    return fs;
+  }
+  function chosen(form, name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function submitButton(text) {
+    var b = h('button', 'cx-submit', text);
+    b.type = 'submit';
+    return b;
+  }
+  function error(form, msg) {
+    var e = form.querySelector('.cx-error');
+    if (!e) { e = h('p', 'cx-error'); e.setAttribute('role', 'alert'); form.insertBefore(e, form.lastChild); }
+    e.textContent = msg;
+  }
+
+  /* Περιστροφή με σύρσιμο γύρω από το κέντρο του στοιχείου el (ποντίκι, αφή, στυλό).
+     Καλεί onDelta(μοίρες) με τη διαφορά γωνίας· onEnd() όταν αφεθεί. Δεν έχει δική του κατάσταση. */
+  function dragRotate(el, onDelta, onEnd) {
+    var last = null;
+    function angle(ev) {
+      var r = el.getBoundingClientRect();
+      return Math.atan2(ev.clientY - (r.top + r.height / 2), ev.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+    }
+    el.addEventListener('pointerdown', function (ev) {
+      last = angle(ev);
+      try { el.setPointerCapture(ev.pointerId); } catch (e) { /* αγνοείται */ }
+      ev.preventDefault();
+    });
+    el.addEventListener('pointermove', function (ev) {
+      if (last === null) { return; }
+      var a = angle(ev), d = a - last;
+      if (d > 180) { d -= 360; }
+      if (d < -180) { d += 360; }
+      last = a;
+      onDelta(d);
+    });
+    function end() { if (last !== null) { last = null; if (onEnd) { onEnd(); } } }
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  }
+
+  /* Σύρσιμο «κομματιού» (κάρτα, φακός) πάνω σε στόχους με data-drop.
+     handle: το σημείο που πιάνει ο παίκτης (λαβή)· opts.source: το στοιχείο που αντιγράφεται ως «φάντασμα»·
+     opts.canDrop(target) και opts.onDrop(target). Ο παίκτης πάντα έχει και εναλλακτική χωρίς σύρσιμο (επιλογή + κουμπί). */
+  function dragToken(handle, opts) {
+    var src = opts.source || handle;
+    handle.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== undefined && ev.button !== 0) { return; }
+      var rect = src.getBoundingClientRect();
+      var ghost = src.cloneNode(true);
+      ghost.classList.add('ui-drag-ghost');
+      ghost.removeAttribute('id');
+      ghost.style.width = rect.width + 'px';
+      var offX = ev.clientX - rect.left, offY = ev.clientY - rect.top, hover = null;
+      document.body.appendChild(ghost);
+      src.classList.add('ui-dragging');
+      try { handle.setPointerCapture(ev.pointerId); } catch (e) { /* αγνοείται */ }
+      ev.preventDefault();
+      function place(e) { ghost.style.left = (e.clientX - offX) + 'px'; ghost.style.top = (e.clientY - offY) + 'px'; }
+      function targetAt(e) {
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var t = el && el.closest ? el.closest('[data-drop]') : null;
+        return t && opts.canDrop(t) ? t : null;
+      }
+      function move(e) {
+        place(e);
+        var t = targetAt(e);
+        if (t !== hover) {
+          if (hover) { hover.classList.remove('ui-drop-hover'); }
+          if (t) { t.classList.add('ui-drop-hover'); }
+          hover = t;
+        }
+      }
+      function finish(e, drop) {
+        handle.removeEventListener('pointermove', move);
+        handle.removeEventListener('pointerup', up);
+        handle.removeEventListener('pointercancel', cancel);
+        if (ghost.parentNode) { ghost.parentNode.removeChild(ghost); }
+        src.classList.remove('ui-dragging');
+        if (hover) { hover.classList.remove('ui-drop-hover'); }
+        var t = drop ? targetAt(e) : null;
+        hover = null;
+        if (t) { opts.onDrop(t); }
+      }
+      function up(e) { finish(e, true); }
+      function cancel(e) { finish(e, false); }
+      place(ev);
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', up);
+      handle.addEventListener('pointercancel', cancel);
+    });
+  }
+
+  /* Περίγραμμα γραναζιού (SVG path): κέντρο cx,cy, εξωτερική/εσωτερική ακτίνα, αριθμός δοντιών. */
+  function gearPath(cx, cy, rOut, rIn, teeth) {
+    var step = 2 * Math.PI / teeth, d = '';
+    for (var i = 0; i < teeth; i++) {
+      var a = i * step;
+      var pts = [[a - step * 0.30, rIn], [a - step * 0.17, rOut], [a + step * 0.17, rOut], [a + step * 0.30, rIn]];
+      for (var k = 0; k < 4; k++) {
+        d += (i === 0 && k === 0 ? 'M' : 'L') + (cx + pts[k][1] * Math.cos(pts[k][0])).toFixed(1) + ' ' + (cy + pts[k][1] * Math.sin(pts[k][0])).toFixed(1) + ' ';
+      }
+    }
+    return d + 'Z';
+  }
+
+  return { h: h, svg: svg, gearPath: gearPath, radioGroup: radioGroup, chosen: chosen, submitButton: submitButton, error: error, dragRotate: dragRotate, dragToken: dragToken };
+}());
+
 /* === Φάκελος Ι: Ερευνητικό Σημείωμα (υπόθεση, πρόβλεψη, σύγκριση, αναθεώρηση) ===
    Η φάση της έρευνας ΔΕΝ αποθηκεύεται ως μεταβλητή· προκύπτει από το Journal και τα τεκμήρια:
    - υπόθεση h1: ελεύθερα αναθεωρήσιμη (κάθε αλλαγή = νέα έκδοση)
    - πρόβλεψη p1: κλειδώνει όταν καταγραφεί, πριν από τη δοκιμή του τηλεσκοπίου
-   - παρατήρηση o1: καταγράφεται αυτόματα όταν γίνει η επίγεια δοκιμή */
+   - παρατήρηση o1: καταγράφεται από τη δοκιμή στο καμπαναριό (setup.Tower), μία έκδοση ανά προσπάθεια */
 setup.Case1 = (function () {
   'use strict';
   var C = setup.Codex;
@@ -920,12 +1284,7 @@ setup.Case1 = (function () {
   var flashMsg = '';
   var pendingFocus = null;
 
-  function h(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) { e.className = cls; }
-    if (text != null) { e.textContent = text; }
-    return e;
-  }
+  var UI = setup.UI, h = UI.h;
   function find(list, id) {
     for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
     return null;
@@ -977,13 +1336,6 @@ setup.Case1 = (function () {
     return true;
   }
 
-  /* Καλείται από το Τραπέζι Πειραμάτων μετά την επίγεια δοκιμή. */
-  function recordObservation() {
-    if (C.latest(CASE, 'observations', cat.observation.id)) { return false; }
-    C.recordEntry(CASE, 'observations', cat.observation.text, cat.observation.id);
-    return true;
-  }
-
   function comparisonText() {
     var p = prediction();
     if (!p) { return ''; }
@@ -998,38 +1350,12 @@ setup.Case1 = (function () {
     if (!hypothesis()) { return 'υπόθεση: εκκρεμεί'; }
     if (!hasPrediction()) { return 'πρόβλεψη: εκκρεμεί'; }
     if (!tested()) { return 'έτοιμο για δοκιμή στο Τραπέζι Πειραμάτων'; }
-    return 'η δοκιμή έγινε· μπορείς να αναθεωρήσεις την υπόθεσή σου';
+    var left = setup.Night ? setup.Night.nightsLeft() : null;
+    return 'η δοκιμή έγινε· μπορείς να αναθεωρήσεις την υπόθεσή σου' + (left === null ? '' : ' · νύχτες που απομένουν: ' + left);
   }
 
   /* ---------- Φόρμες (DOM, χωρίς wiki markup) ---------- */
-  function radioGroup(name, legend, options, checkedId) {
-    var fs = h('fieldset', 'cx-fieldset');
-    fs.appendChild(h('legend', null, legend));
-    options.forEach(function (o) {
-      var label = h('label', 'cx-option');
-      var inp = document.createElement('input');
-      inp.type = 'radio'; inp.name = name; inp.value = o.id;
-      if (o.id === checkedId) { inp.checked = true; }
-      label.appendChild(inp);
-      label.appendChild(h('span', null, o.text));
-      fs.appendChild(label);
-    });
-    return fs;
-  }
-  function chosen(form, name) {
-    var el = form.querySelector('input[name="' + name + '"]:checked');
-    return el ? el.value : '';
-  }
-  function submitButton(text) {
-    var b = h('button', 'cx-submit', text);
-    b.type = 'submit';
-    return b;
-  }
-  function error(form, msg) {
-    var e = form.querySelector('.cx-error');
-    if (!e) { e = h('p', 'cx-error'); e.setAttribute('role', 'alert'); form.insertBefore(e, form.lastChild); }
-    e.textContent = msg;
-  }
+  var radioGroup = UI.radioGroup, chosen = UI.chosen, submitButton = UI.submitButton, error = UI.error;
   function refresh() { Engine.show(); }
 
   function hypothesisForm(cur, after) {
@@ -1122,7 +1448,7 @@ setup.Case1 = (function () {
     var pr = prediction();
     root.appendChild(record('Πρόβλεψη (κλειδωμένη πριν από τη δοκιμή)', pr ? pr.text : '—'));
     var ob = C.latest(CASE, 'observations', cat.observation.id);
-    root.appendChild(record('Παρατήρηση', ob ? ob.text : cat.observation.text));
+    root.appendChild(record('Παρατήρηση', ob ? ob.text : '—'));
     C.logActivity(CASE, 'a_c1_compared', 'Ημερολόγιο', 'Συνέκρινες την πρόβλεψή σου με την παρατήρηση.');
     root.appendChild(h('p', 'cx-comparison', comparisonText()));
     root.appendChild(h('p', 'cx-muted', 'Το αποτέλεσμα αφορά έναν επίγειο στόχο, όχι ακόμη τα σημεία γύρω από τον Δία. Τι σημαίνει για την υπόθεσή σου; Μπορείς να την κρατήσεις ή να την αναθεωρήσεις· δεν υπάρχει «σωστή» επιλογή σε αυτό το σημείο.'));
@@ -1133,7 +1459,7 @@ setup.Case1 = (function () {
 
   return {
     render: render, status: status, hasPrediction: hasPrediction, docsRead: docsRead,
-    saveHypothesis: saveHypothesis, savePrediction: savePrediction, recordObservation: recordObservation,
+    saveHypothesis: saveHypothesis, savePrediction: savePrediction,
     takePendingFocus: function () { var f = pendingFocus; pendingFocus = null; return f; }
   };
 }());
@@ -1148,6 +1474,898 @@ Macro.add('c1notes', {
 /* <<c1status>>: σύντομη κατάσταση υπόθεσης/πρόβλεψης (απλό κείμενο). */
 Macro.add('c1status', {
   handler: function () { this.output.appendChild(document.createTextNode(setup.Case1.status())); }
+});
+
+/* === Φάκελος Ι: Δοκιμή στο καμπαναριό (Increment 3a) ===
+   Ροή: ρύθμιση εστίασης (ρυθμιστικό ή τροχός) → καταγραφή του παίκτη (κλειδώνει) → ανοίγει η σφραγισμένη
+   καταγραφή του βοηθού → σύγκριση. Έγκυρη προσπάθεια = καθαρή εικόνα ΚΑΙ συμφωνία των καταγραφών.
+   Κάθε προσπάθεια γίνεται νέα έκδοση της παρατήρησης o1 στο Journal· το τεκμήριο συλλέγεται μόνο από έγκυρη προσπάθεια.
+   Η ημερήσια επίγεια δοκιμή δεν κοστίζει νύχτα και επιτρέπεται να επαναληφθεί μέχρι να πετύχει. */
+setup.Tower = (function () {
+  'use strict';
+  var C = setup.Codex, UI = setup.UI, h = UI.h, svg = UI.svg;
+  var CASE = 'case1';
+  var T = C.catalog.cases.case1.tower;
+  var focusValue = 20;     // τρέχουσα θέση ρυθμιστικού (μόνο για την προβολή· δεν αποθηκεύεται)
+  var lastAttempt = null;  // προσπάθεια που μόλις έγινε (για την εμφάνιση του αποτελέσματος)
+  var pendingFocus = null;
+
+  function towerState() {
+    var c = State.variables.codex.cases[CASE];
+    if (!c.tower) { c.tower = { attempts: [] }; }
+    return c.tower;
+  }
+  function find(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
+    return null;
+  }
+
+  /* ---------- Οπτική λογική ---------- */
+  function dist(f) { return Math.abs(f - T.sweetSpot); }
+  function isSharp(f) { return dist(f) <= T.sharpTolerance; }
+  function blurPx(f) { return Math.min(12, Math.max(0, dist(f) - 2) * 0.5); }
+  function focusWord(f) { var d = dist(f); return d <= T.sharpTolerance ? 'καθαρή' : (d <= 15 ? 'σχεδόν καθαρή' : 'θολή'); }
+  function altFor(f) {
+    var d = dist(f);
+    if (d <= T.sharpTolerance) { return 'Εικόνα καθαρή: διακρίνεται το καμπαναριό με τέσσερα τόξα στην κορυφή, μια πλακέτα με επιγραφή «M·D·C·X» και, πάνω από το τρίτο τόξο, μια ρωγμή.'; }
+    if (d <= 15) { return 'Εικόνα σχεδόν καθαρή: διακρίνεται η πλακέτα και τα τόξα, αλλά η επιγραφή και οι ρωγμές δεν διαβάζονται με ασφάλεια.'; }
+    return 'Εικόνα θολή: διακρίνεται μόνο το περίγραμμα του καμπαναριού· δεν διαβάζεται επιγραφή.';
+  }
+
+  /* ---------- Προσπάθεια (λογική, χωρίς DOM) ---------- */
+  function sealedPhrase() {
+    return find(T.readings, T.sealed.reading).phrase + ' και ' + find(T.cracks, T.sealed.crack).phrase;
+  }
+  function entryText(a) {
+    var mine = find(T.readings, a.reading).phrase + ' και ' + find(T.cracks, a.crack).phrase;
+    if (a.valid) { return 'Επίγεια δοκιμή (καμπαναριό): με καθαρή εικόνα κατέγραψες ' + mine + '. Η σφραγισμένη καταγραφή του βοηθού, από κοντά, ήταν ίδια.'; }
+    if (!a.sharp) { return 'Επίγεια δοκιμή (καμπαναριό): η εικόνα ήταν θολή και η καταγραφή δεν θεωρήθηκε έγκυρη. Κατέγραψες ' + mine + '.'; }
+    return 'Επίγεια δοκιμή (καμπαναριό): με καθαρή εικόνα η καταγραφή σου (' + mine + ') διέφερε από τη σφραγισμένη καταγραφή του βοηθού.';
+  }
+  function attempt(focus, reading, crack) {
+    if (!find(T.readings, reading) || !find(T.cracks, crack)) { return null; }
+    var t = towerState();
+    var sharp = isSharp(focus);
+    var match = reading === T.sealed.reading && crack === T.sealed.crack;
+    var a = { n: t.attempts.length + 1, focus: focus, sharp: sharp, reading: reading, crack: crack, match: match, valid: sharp && match };
+    t.attempts.push(a);
+    C.recordEntry(CASE, 'observations', entryText(a), C.catalog.cases.case1.observation.id, { focus: focus, valid: a.valid });
+    if (a.valid) {
+      C.collect('ev_c1_terrestrial');
+    } else {
+      C.logActivity(CASE, 'a_c1_tower_try', 'Εργαστήριο',
+        'Δοκίμασες το τηλεσκόπιο στο καμπαναριό· η καταγραφή δεν ήταν έγκυρη (' + (a.sharp ? 'διέφερε από του βοηθού' : 'η εικόνα ήταν θολή') + ').', true);
+    }
+    return a;
+  }
+
+  /* ---------- Σκηνή: το καμπαναριό (SVG) ---------- */
+  function sceneMarkup() {
+    var courses = '', arches = '', i;
+    for (i = 0; i < 10; i++) { courses += '<line x1="125" x2="275" y1="' + (118 + i * 28) + '" y2="' + (118 + i * 28) + '"/>'; }
+    for (i = 0; i < 4; i++) {
+      var x0 = 137 + i * 35;
+      arches += '<path d="M' + x0 + ',190 V141 A11,11 0 0 1 ' + (x0 + 22) + ',141 V190 Z"/>';
+    }
+    return '<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">' +
+      '<defs>' +
+      '<linearGradient id="twSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb4c4"/><stop offset="1" stop-color="#eadfc4"/></linearGradient>' +
+      '<linearGradient id="twStone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a98d68"/><stop offset=".5" stop-color="#c8ac82"/><stop offset="1" stop-color="#9a7f5c"/></linearGradient>' +
+      '</defs>' +
+      '<rect width="400" height="400" fill="url(#twSky)"/>' +
+      '<polygon points="0,372 40,340 90,356 130,330 130,400 0,400" fill="#6b5a4a"/>' +
+      '<polygon points="270,340 320,326 360,350 400,334 400,400 270,400" fill="#6b5a4a"/>' +
+      '<rect x="125" y="98" width="150" height="302" fill="url(#twStone)" stroke="#5a4630" stroke-width="2"/>' +
+      '<g stroke="#7d6446" stroke-width="1" opacity=".55">' + courses + '</g>' +
+      '<polygon points="113,101 200,22 287,101" fill="#7a4a3a" stroke="#4a2c22" stroke-width="2"/>' +
+      '<g fill="#2e251c">' + arches + '</g>' +
+      '<polyline points="218,132 213,124 219,117 214,109" fill="none" stroke="#2b211a" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<rect x="156" y="232" width="88" height="42" fill="#dccba4" stroke="#5a4630" stroke-width="2"/>' +
+      '<text x="200" y="260" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="19" fill="#2b211a">M·D·C·X</text>' +
+      '</svg>';
+  }
+
+  /* ---------- Τροχός εστίασης (γρανάζι) ---------- */
+  function buildWheel(onTurn) {
+    var el = svg('svg', { viewBox: '0 0 210 130', 'class': 'tw-wheel', 'aria-hidden': 'true', focusable: 'false' });
+    var small = svg('g', {});
+    small.appendChild(svg('path', { d: UI.gearPath(158, 65, 30, 23, 8), 'class': 'tw-gear-body' }));
+    small.appendChild(svg('circle', { cx: 158, cy: 65, r: 6, 'class': 'tw-gear-hub' }));
+    small.appendChild(svg('line', { x1: 158, y1: 65, x2: 158, y2: 46, 'class': 'tw-gear-spoke' }));
+    el.appendChild(small);
+    var big = svg('g', { 'class': 'tw-gear-big' });
+    big.appendChild(svg('path', { d: UI.gearPath(70, 65, 56, 47, 14), 'class': 'tw-gear-body' }));
+    [0, 90, 180, 270].forEach(function (deg) {
+      big.appendChild(svg('line', { x1: 70, y1: 65, x2: 70, y2: 28, 'class': 'tw-gear-spoke', transform: 'rotate(' + deg + ' 70 65)' }));
+    });
+    big.appendChild(svg('circle', { cx: 70, cy: 65, r: 10, 'class': 'tw-gear-hub' }));
+    big.appendChild(svg('circle', { cx: 70, cy: 22, r: 4, 'class': 'tw-gear-notch' }));
+    el.appendChild(big);
+    el.appendChild(svg('circle', { cx: 70, cy: 65, r: 56, 'class': 'tw-gear-ref' }));
+    el.appendChild(svg('polygon', { points: '70,2 64,-6 76,-6', 'class': 'tw-gear-pointer', transform: 'translate(0 8)' }));
+
+    function rotate(deg) {
+      big.setAttribute('transform', 'rotate(' + deg.toFixed(1) + ' 70 65)');
+      small.setAttribute('transform', 'rotate(' + (22.5 - deg * 56 / 30).toFixed(1) + ' 158 65)');
+    }
+    UI.dragRotate(el.querySelector('.tw-gear-ref'), function (d) { onTurn(d / 3.6); });
+    return { el: el, rotate: rotate };
+  }
+
+  /* ---------- Προβολή και έλεγχοι ---------- */
+  function buildStage() {
+    var stage = h('div', 'tw-stage');
+    var lens = h('div', 'tw-lens');
+    lens.setAttribute('role', 'img');
+    var scene = h('div', 'tw-scene');
+    scene.innerHTML = sceneMarkup();
+    lens.appendChild(scene);
+    lens.appendChild(h('div', 'tw-vignette'));
+    stage.appendChild(lens);
+
+    var controls = h('div', 'tw-controls');
+    var statusLine = h('p', 'tw-status');
+    var input = document.createElement('input');
+    input.type = 'range'; input.min = '0'; input.max = '100'; input.step = '1'; input.id = 'tw-focus';
+    var wheel;
+    function setFocus(v) {
+      v = Math.max(0, Math.min(100, Math.round(v)));
+      focusValue = v;
+      input.value = String(v);
+      scene.style.filter = 'blur(' + blurPx(v).toFixed(1) + 'px)';
+      wheel.rotate(v * 3.6);
+      var w = focusWord(v);
+      statusLine.textContent = 'Ευκρίνεια της εικόνας: ' + w;
+      input.setAttribute('aria-valuetext', w + ' εικόνα');
+      lens.setAttribute('aria-label', altFor(v));
+    }
+    wheel = buildWheel(function (dv) { setFocus(focusValue + dv); });
+    controls.appendChild(wheel.el);
+    var lab = h('label', 'tw-range');
+    lab.setAttribute('for', 'tw-focus');
+    lab.appendChild(h('span', null, 'Εστίαση: στρίψε τον τροχό ή χρησιμοποίησε το ρυθμιστικό'));
+    controls.appendChild(lab);
+    controls.appendChild(input);
+    controls.appendChild(statusLine);
+    input.addEventListener('input', function () { setFocus(Number(input.value)); });
+    stage.appendChild(controls);
+    setFocus(focusValue);
+    return stage;
+  }
+
+  function buildForm() {
+    var form = h('form', 'cx-form tw-form');
+    form.setAttribute('novalidate', '');
+    form.appendChild(h('p', 'cx-muted', 'Κατάγραψε ό,τι βλέπεις με την τρέχουσα εστίαση. Όταν κλειδώσεις την καταγραφή, ανοίγει η σφραγισμένη καταγραφή του βοηθού και συγκρίνονται.'));
+    form.appendChild(UI.radioGroup('tr', 'Επιγραφή στην πλακέτα', T.readings, ''));
+    form.appendChild(UI.radioGroup('tc', 'Ρωγμή στο πάνω μέρος του πύργου', T.cracks, ''));
+    form.appendChild(h('p', 'tw-sealed-closed', '🔒 Σφραγισμένη καταγραφή του βοηθού: κλειστή'));
+    form.appendChild(UI.submitButton('Κλείδωσε την καταγραφή και άνοιξε τη σφραγίδα'));
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var r = UI.chosen(form, 'tr'), c = UI.chosen(form, 'tc');
+      if (!r || !c) { UI.error(form, 'Επίλεξε μία απάντηση και για την επιγραφή και για τη ρωγμή. Αν δεν διακρίνεις κάτι, υπάρχει σχετική επιλογή.'); return; }
+      lastAttempt = attempt(focusValue, r, c);
+      Engine.show();
+    });
+    return form;
+  }
+
+  function cell(tag, text, scope) { var e = h(tag, null, text); if (scope) { e.scope = scope; } return e; }
+  function resultBlock(a) {
+    var box = h('div', 'tw-result');
+    box.tabIndex = -1;
+    box.appendChild(h('h4', 'cx-sub', 'Η σφραγισμένη καταγραφή του βοηθού άνοιξε'));
+    var table = h('table', 'tw-table');
+    var thead = h('thead'), hr = h('tr');
+    ['', 'Η καταγραφή σου', 'Βοηθός (από κοντά)', 'Σύγκριση'].forEach(function (t) { hr.appendChild(cell('th', t, 'col')); });
+    thead.appendChild(hr); table.appendChild(thead);
+    var tbody = h('tbody');
+    [['Επιγραφή', T.readings, a.reading, T.sealed.reading], ['Ρωγμή', T.cracks, a.crack, T.sealed.crack]].forEach(function (row) {
+      var tr = h('tr');
+      tr.appendChild(cell('th', row[0], 'row'));
+      var tds = [cell('td', find(row[1], row[2]).text), cell('td', find(row[1], row[3]).text), cell('td', row[2] === row[3] ? '✔ ίδιες' : '✖ διαφέρουν')];
+      ['Η καταγραφή σου', 'Βοηθός (από κοντά)', 'Σύγκριση'].forEach(function (lab, i) { tds[i].setAttribute('data-label', lab); tr.appendChild(tds[i]); });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    box.appendChild(table);
+    box.appendChild(h('p', 'cx-muted', 'Εστίαση κατά την καταγραφή: ' + focusWord(a.focus) + ' εικόνα.'));
+    if (a.valid) {
+      box.appendChild(h('p', 'tw-ok', '✔ Η εικόνα ήταν καθαρή και οι δύο καταγραφές συμφωνούν. Η δοκιμή αποθηκεύτηκε ως τεκμήριο.'));
+      box.appendChild(h('p', 'cx-muted', 'Τι δείχνει και τι όχι: ' + C.catalog.evidence.ev_c1_terrestrial.limits));
+      box.appendChild(h('p', null, 'Μπορείς να γυρίσεις στο Ερευνητικό Σημείωμα, για να συγκρίνεις την πρόβλεψή σου με την παρατήρηση.'));
+    } else {
+      box.appendChild(h('p', 'tw-fail', a.sharp
+        ? 'Η εικόνα ήταν καθαρή, αλλά η καταγραφή σου διαφέρει από του βοηθού. Η δοκιμή δεν μετράει. Κοίταξε ξανά την επιγραφή και τη ρωγμή και κατάγραψε ξανά.'
+        : 'Η εικόνα δεν ήταν αρκετά καθαρή για αξιόπιστη καταγραφή, οπότε η δοκιμή δεν ελέγχει το όργανο. Ρύθμισε την εστίαση ώστε η επιγραφή να διαβάζεται και κατάγραψε ξανά.'));
+      var again = h('button', 'cx-submit', 'Νέα καταγραφή');
+      again.type = 'button';
+      again.addEventListener('click', function () { lastAttempt = null; Engine.show(); });
+      box.appendChild(again);
+    }
+    pendingFocus = box;
+    return box;
+  }
+
+  function render() {
+    var root = h('div', 'cx-workbench tw-wrap');
+    var done = C.hasEvidence('ev_c1_terrestrial');
+    if (!done && !setup.Case1.hasPrediction()) {
+      root.appendChild(h('p', null, 'Πριν δοκιμάσεις το τηλεσκόπιο, κατάγραψε στο Ερευνητικό Σημείωμα την υπόθεση και την πρόβλεψή σου.'));
+      return root;
+    }
+    root.appendChild(h('p', 'cx-mystery', 'Ένας βοηθός έχει ανέβει στο καμπαναριό, έχει σημειώσει από κοντά τι υπάρχει στην κορυφή και έχει σφραγίσει το σημείωμά του. Εσύ κοιτάς τον ίδιο πύργο από το παράθυρο, με το τηλεσκόπιο.'));
+    if (lastAttempt) {
+      root.appendChild(resultBlock(lastAttempt));
+      return root;
+    }
+    if (done) {
+      var ob = C.latest(CASE, 'observations', C.catalog.cases.case1.observation.id);
+      var rec = h('div', 'cx-record');
+      rec.appendChild(h('strong', null, 'Η δοκιμή έχει ολοκληρωθεί'));
+      rec.appendChild(h('div', null, ob ? ob.text : ''));
+      root.appendChild(rec);
+      root.appendChild(h('p', 'cx-muted', 'Όρια του τεκμηρίου: ' + C.catalog.evidence.ev_c1_terrestrial.limits));
+      return root;
+    }
+    root.appendChild(buildStage());
+    root.appendChild(buildForm());
+    return root;
+  }
+
+  return {
+    render: render, attempt: attempt, isSharp: isSharp, sweetSpot: T.sweetSpot,
+    reset: function () { lastAttempt = null; },
+    takePendingFocus: function () { var f = pendingFocus; pendingFocus = null; return f; }
+  };
+}());
+
+/* <<c1tower>>: σχεδιάζει τη δοκιμή στο καμπαναριό. */
+Macro.add('c1tower', {
+  handler: function () {
+    this.output.appendChild(setup.Tower.render());
+    setTimeout(function () { var f = setup.Tower.takePendingFocus(); if (f) { f.focus(); } }, 0);
+  }
+});
+/* Η προσπάθεια που μόλις έγινε εμφανίζεται μόνο όσο ο παίκτης μένει στο καμπαναριό. */
+jQuery(document).on(':passagestart', function (ev) {
+  if (ev.passage && ev.passage.name !== 'Case1_Tower') { setup.Tower.reset(); }
+});
+
+/* === Φάκελος Ι: Νυχτερινό εργαστήριο (Increment 3b) ===
+   Ο παίκτης έχει περιορισμένες νύχτες (catalog.cases.case1.night.limit) και τέσσερις δραστηριότητες:
+   περιστροφή του σωλήνα, δεύτερη νύχτα, ισχυρότερος φακός, δεύτερος παρατηρητής. Δεν χωράνε όλες.
+   - Η νύχτα ξοδεύεται όταν τοποθετηθεί η δραστηριότητα (σύρσιμο της κάρτας ή επιλογή + κουμπί).
+   - Η κατάσταση κάθε δραστηριότητας μένει στο $codex (cases.case1.night.sessions), άρα Save/Load και έξοδος από τη σελίδα δεν την χάνουν.
+   - Κάθε δραστηριότητα ολοκληρώνεται με μία ταξινόμηση/πρόβλεψη του παίκτη και παράγει ένα τεκμήριο με όρια
+     και μία παρατήρηση στο Journal. Τα τεκμήρια δεν λένε «τι είναι» τα σημεία.
+   - Οι νύχτες που απομένουν προκύπτουν: limit + supplementary - used.length. */
+setup.Night = (function () {
+  'use strict';
+  var C = setup.Codex, UI = setup.UI, h = UI.h, svg = UI.svg;
+  var CASE = 'case1';
+  var N = C.catalog.cases.case1.night;
+  var view = { open: null, selected: null, theta: 0, lensSel: null };
+  var pendingFocus = null;
+
+  function find(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
+    return null;
+  }
+  function listIds(ids) {
+    return ids.length < 2 ? ids.join('') : ids.slice(0, -1).join(', ') + ' και ' + ids[ids.length - 1];
+  }
+
+  /* ---------- Κατάσταση και οικονομία νυχτών ---------- */
+  function ns() {
+    var c = State.variables.codex.cases[CASE];
+    if (!c.night) { c.night = { used: [], sessions: {}, supplementary: 0 }; }
+    return c.night;
+  }
+  function total() { return N.limit + ns().supplementary; }
+  function left() { return total() - ns().used.length; }
+  function session(id) { return ns().sessions[id]; }
+  function isUsed(id) { return ns().used.indexOf(id) !== -1; }
+  function actDef(id) { return find(N.activities, id); }
+
+  /* Τοποθέτηση δραστηριότητας σε νύχτα. Ξοδεύει νύχτα, ανεξάρτητα από το αν ο παίκτης τελειώσει αμέσως. */
+  function place(id) {
+    var n = ns(), def = actDef(id);
+    if (!def || isUsed(id) || left() <= 0) { return false; }
+    n.used.push(id);
+    n.sessions[id] = { done: false };
+    C.logActivity(CASE, 'a_c1_night_' + id, 'Εργαστήριο', 'Νύχτα ' + n.used.length + ': διάλεξες «' + def.title + '».');
+    return true;
+  }
+  /* Συμπληρωματική νύχτα (από την ακρόαση, χωρίς ποινή). Καλείται το πολύ μία φορά ανά id. */
+  function grantSupplementary() {
+    if (C.did('a_c1_night_extra')) { return false; }
+    ns().supplementary += 1;
+    C.logActivity(CASE, 'a_c1_night_extra', 'Εργαστήριο', 'Απέκτησες μία συμπληρωματική νύχτα παρατήρησης.');
+    return true;
+  }
+
+  /* ---------- Μοντέλο του πεδίου (επινοημένο) ---------- */
+  var phase = {};
+  Object.keys(N.moons).forEach(function (k) { phase[k] = Math.asin(N.moons[k].x0 / N.moons[k].a); });
+  var TILT = Math.tan(N.tilt * Math.PI / 180);
+  function ptById(id) { return find(N.points, id); }
+  /* Θέση στο πλαίσιο του ουρανού (x δεξιά = δύση, y προς τα κάτω = νότος), για προσανατολισμό σωλήνα theta και νύχτα t. */
+  function pos(pt, theta, t) {
+    if (pt.kind === 'moon') {
+      var m = N.moons[pt.body];
+      var x = m.a * Math.sin(2 * Math.PI * t / m.period + phase[pt.body]);
+      return { x: x, y: x * TILT };
+    }
+    var ph = (pt.phi + theta) * Math.PI / 180;
+    return { x: pt.r * Math.sin(ph), y: -pt.r * Math.cos(ph) };
+  }
+  function pointsWhere(fn) { return N.points.filter(fn).map(function (p) { return p.id; }); }
+  function fmtPos(p) {
+    return (p.x < 0 ? 'Α ' : 'Δ ') + Math.abs(Math.round(p.x)) + ' · ' + (p.y < 0 ? 'Β ' : 'Ν ') + Math.abs(Math.round(p.y));
+  }
+
+  /* ---------- Σχεδίαση πεδίου (SVG) ---------- */
+  function circle(x, y, r, attrs) {
+    var a = { cx: x.toFixed(1), cy: y.toFixed(1), r: String(r) };
+    Object.keys(attrs || {}).forEach(function (k) { a[k] = attrs[k]; });
+    return svg('circle', a);
+  }
+  function buildField() {
+    var el = svg('svg', { viewBox: '-120 -120 240 240', 'class': 'nt-field', role: 'img', focusable: 'false' });
+    var defs = svg('defs', {});
+    function grad(id, stops, cx, cy, r) {
+      var g = svg('radialGradient', { id: id, cx: cx || '50%', cy: cy || '50%', r: r || '50%' });
+      stops.forEach(function (s) { g.appendChild(svg('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] == null ? 1 : s[2] })); });
+      defs.appendChild(g);
+    }
+    grad('ntSky', [['0', '#1c2745'], ['1', '#080b16']]);
+    grad('ntJup', [['0', '#f6dcae'], ['0.7', '#d9b27c'], ['1', '#a8794a']]);
+    grad('ntGlow', [['0', '#fff6d6', 0.9], ['1', '#fff6d6', 0]]);
+    grad('ntDiffuse', [['0', '#fff6d6', 0.55], ['0.6', '#fff6d6', 0.28], ['1', '#fff6d6', 0]]);
+    el.appendChild(defs);
+    el.appendChild(circle(0, 0, 118, { fill: 'url(#ntSky)', stroke: '#3d3326', 'stroke-width': 2 }));
+    [['Β', 0, -97], ['Ν', 0, 105], ['Α', -100, 3], ['Δ', 100, 3]].forEach(function (c) {
+      var t = svg('text', { x: c[1], y: c[2], 'class': 'nt-compass', 'text-anchor': 'middle' });
+      t.textContent = c[0];
+      el.appendChild(t);
+    });
+    [[-96, 0, 96, 0], [0, -96, 0, 96]].forEach(function (l) {
+      el.appendChild(svg('line', { x1: l[0], y1: l[1], x2: l[2], y2: l[3], 'class': 'nt-cross' }));
+    });
+    var dyn = svg('g', {});
+    el.appendChild(dyn);
+
+    /* spec: { layers:[{theta,t,shape,labels}], tube, mag, omit:[ids], phantom:[ids], trails:'arc'|'line', alt } */
+    function draw(spec) {
+      while (dyn.firstChild) { dyn.removeChild(dyn.firstChild); }
+      var mag = spec.mag || 8;
+      var jr = 4.2 * Math.pow(mag / 8, 0.6);
+      dyn.appendChild(circle(0, 0, jr.toFixed(1), { fill: 'url(#ntJup)' }));
+      var layers = spec.layers, omit = spec.omit || [];
+      var shown = N.points.filter(function (p) { return omit.indexOf(p.id) === -1; });
+      if (spec.trails) {
+        shown.forEach(function (pt) {
+          var ps = layers.map(function (L) { return pos(pt, L.theta, L.t); });
+          var moved = ps.some(function (p) { return Math.abs(p.x - ps[0].x) > 1 || Math.abs(p.y - ps[0].y) > 1; });
+          if (!moved) { return; }
+          var d = 'M' + ps[0].x.toFixed(1) + ' ' + ps[0].y.toFixed(1);
+          for (var i = 1; i < ps.length; i++) {
+            d += spec.trails === 'arc' && pt.kind === 'ghost'
+              ? ' A' + pt.r + ' ' + pt.r + ' 0 0 1 ' + ps[i].x.toFixed(1) + ' ' + ps[i].y.toFixed(1)
+              : ' L' + ps[i].x.toFixed(1) + ' ' + ps[i].y.toFixed(1);
+          }
+          dyn.appendChild(svg('path', { d: d, 'class': 'nt-trail' }));
+        });
+      }
+      (spec.phantom || []).forEach(function (id) {
+        var p = pos(ptById(id), 0, 0);
+        dyn.appendChild(circle(p.x, p.y, 4.5, { 'class': 'nt-phantom' }));
+        var t = svg('text', { x: (p.x + 6).toFixed(1), y: (p.y - 5).toFixed(1), 'class': 'nt-label nt-label-off' });
+        t.textContent = id;
+        dyn.appendChild(t);
+      });
+      layers.forEach(function (L) {
+        shown.forEach(function (pt) {
+          var p = pos(pt, L.theta, L.t);
+          var diffuse = pt.kind === 'ghost' && mag > 8;
+          var r = pt.kind === 'ghost' ? (mag <= 8 ? 2.6 : (mag <= 20 ? 7.5 : 10.5)) : 2.4;
+          if (L.shape === 'ring') {
+            dyn.appendChild(circle(p.x, p.y, r + 3.2, { 'class': 'nt-mark-ring' }));
+          } else if (L.shape === 'diamond') {
+            var s = r + 3.6;
+            dyn.appendChild(svg('path', { d: 'M' + p.x.toFixed(1) + ' ' + (p.y - s).toFixed(1) + ' L' + (p.x + s).toFixed(1) + ' ' + p.y.toFixed(1) + ' L' + p.x.toFixed(1) + ' ' + (p.y + s).toFixed(1) + ' L' + (p.x - s).toFixed(1) + ' ' + p.y.toFixed(1) + ' Z', 'class': 'nt-mark-diamond' }));
+          } else {
+            dyn.appendChild(circle(p.x, p.y, (r * 2.6).toFixed(1), { fill: 'url(#ntGlow)', opacity: diffuse ? 0 : 0.5 }));
+            dyn.appendChild(circle(p.x, p.y, r, diffuse ? { fill: 'url(#ntDiffuse)' } : { 'class': 'nt-star' }));
+          }
+          if (L.labels) {
+            var t = svg('text', { x: (p.x + 6).toFixed(1), y: (p.y - 5).toFixed(1), 'class': 'nt-label' });
+            t.textContent = pt.id;
+            dyn.appendChild(t);
+          }
+        });
+      });
+      if (spec.tube != null) {
+        var g = svg('g', { transform: 'rotate(' + spec.tube.toFixed(1) + ')' });
+        g.appendChild(svg('polygon', { points: '0,-119 -5,-109 5,-109', 'class': 'nt-tube' }));
+        dyn.appendChild(g);
+      }
+      el.setAttribute('aria-label', spec.alt || 'Οπτικό πεδίο του τηλεσκοπίου με τον Δία στο κέντρο. Τα δεδομένα υπάρχουν και σε πίνακα.');
+    }
+    return { el: el, draw: draw };
+  }
+
+  /* Πίνακας δεδομένων (εναλλακτική του σχήματος): θέση κάθε σημείου ως Α/Δ (ανατολικά/δυτικά) και Β/Ν (βόρεια/νότια). */
+  function dataTable(layers, labels) {
+    var d = h('details', 'nt-data');
+    d.appendChild(h('summary', null, 'Δεδομένα σε πίνακα'));
+    var table = h('table', 'tw-table nt-table');
+    var thead = h('thead'), hr = h('tr');
+    ['Σημείο'].concat(labels).forEach(function (t) { var th = h('th', null, t); th.scope = 'col'; hr.appendChild(th); });
+    thead.appendChild(hr); table.appendChild(thead);
+    var tb = h('tbody');
+    N.points.forEach(function (pt) {
+      var tr = h('tr'); var th = h('th', null, pt.id); th.scope = 'row'; tr.appendChild(th);
+      layers.forEach(function (L, i) {
+        var td = h('td', null, fmtPos(pos(pt, L.theta, L.t)));
+        td.setAttribute('data-label', labels[i]);
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    d.appendChild(table);
+    d.appendChild(h('p', 'cx-muted', 'Α = ανατολικά, Δ = δυτικά, Β = βόρεια, Ν = νότια (απόσταση από τον Δία σε μονάδες του σχήματος).'));
+    return d;
+  }
+
+  /* ---------- Καντράν προσανατολισμού σωλήνα ---------- */
+  function buildDial(onTheta) {
+    var el = svg('svg', { viewBox: '-14 0 218 190', 'class': 'nt-dial', 'aria-hidden': 'true', focusable: 'false' });
+    el.appendChild(circle(95, 95, 74, { 'class': 'nt-dial-ring' }));
+    [[0, '0°', 95, 12, 'middle'], [90, '90°', 176, 99, 'start'], [180, '180°', 95, 187, 'middle']].forEach(function (d) {
+      var a = d[0] * Math.PI / 180;
+      el.appendChild(svg('line', { x1: (95 + 64 * Math.sin(a)).toFixed(1), y1: (95 - 64 * Math.cos(a)).toFixed(1), x2: (95 + 74 * Math.sin(a)).toFixed(1), y2: (95 - 74 * Math.cos(a)).toFixed(1), 'class': 'nt-dial-tick' }));
+      var t = svg('text', { x: d[2], y: d[3], 'text-anchor': d[4], 'class': 'nt-dial-label' });
+      t.textContent = d[1];
+      el.appendChild(t);
+    });
+    var knob = svg('g', {});
+    knob.appendChild(svg('path', { d: UI.gearPath(95, 95, 54, 46, 12), 'class': 'tw-gear-body' }));
+    knob.appendChild(svg('line', { x1: 95, y1: 95, x2: 95, y2: 54, 'class': 'tw-gear-spoke' }));
+    knob.appendChild(circle(95, 95, 11, { 'class': 'tw-gear-hub' }));
+    knob.appendChild(circle(95, 50, 4.5, { 'class': 'tw-gear-notch' }));
+    el.appendChild(knob);
+    var ref = circle(95, 95, 54, { 'class': 'tw-gear-ref' });
+    el.appendChild(ref);
+    var theta = 0;
+    function set(t, final) {
+      theta = Math.max(0, Math.min(180, t));
+      knob.setAttribute('transform', 'rotate(' + theta.toFixed(1) + ' 95 95)');
+      onTheta(theta, final);
+    }
+    UI.dragRotate(ref, function (d) { set(theta + d, false); }, function () { set(Math.round(theta / 90) * 90, true); });
+    return { el: el, set: set, get: function () { return theta; } };
+  }
+
+  /* ---------- Κοινά στοιχεία φορμών ---------- */
+  function segRow(name, legend, options) {
+    var fs = h('fieldset', 'nt-seg');
+    fs.appendChild(h('legend', null, legend));
+    options.forEach(function (o) {
+      var lab = h('label', 'nt-pill');
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = name; inp.value = o.id;
+      lab.appendChild(inp);
+      lab.appendChild(h('span', null, o.text));
+      fs.appendChild(lab);
+    });
+    return fs;
+  }
+  function classifyForm(cfg, onSubmit) {
+    var form = h('form', 'cx-form nt-classify');
+    form.setAttribute('novalidate', '');
+    form.appendChild(h('p', null, cfg.prompt));
+    N.points.forEach(function (pt) { form.appendChild(segRow('c' + pt.id, 'Σημείο ' + pt.id, cfg.options)); });
+    form.appendChild(UI.submitButton(cfg.submit));
+    form.addEventListener('change', function () { var e = form.querySelector('.cx-error'); if (e) { e.parentNode.removeChild(e); } });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var vals = {}, missing = false;
+      N.points.forEach(function (pt) { vals[pt.id] = UI.chosen(form, 'c' + pt.id); if (!vals[pt.id]) { missing = true; } });
+      if (missing) { UI.error(form, 'Διάλεξε μία επιλογή για κάθε σημείο. Υπάρχει και η επιλογή «Δεν είμαι σίγουρος».'); return; }
+      onSubmit(vals);
+    });
+    return form;
+  }
+  function groupsText(cfg, vals) {
+    return cfg.options.map(function (o) {
+      var ids = N.points.filter(function (p) { return vals[p.id] === o.id; }).map(function (p) { return p.id; });
+      return o.group + ': ' + (ids.length ? listIds(ids) : '—');
+    }).join('· ');
+  }
+  function feedbackBlock(cfg, sess) {
+    var box = h('div', 'nt-feedback');
+    box.appendChild(h('h4', 'cx-sub', 'Η ταξινόμησή σου και οι καταγραφές'));
+    var ul = h('ul', 'nt-fb');
+    N.points.forEach(function (pt) {
+      var mine = sess.classification[pt.id], truth = cfg.truth(pt, sess);
+      var mo = find(cfg.options, mine), to = find(cfg.options, truth);
+      var txt;
+      if (mine === truth) { txt = '✔ ' + mo.text + ' (συμφωνεί με τις καταγραφές)'; }
+      else if (mine === 'unsure') { txt = 'Δεν ήσουν σίγουρος· στις καταγραφές: ' + to.text; }
+      else { txt = '✖ ' + mo.text + ' · στις καταγραφές: ' + to.text; }
+      ul.appendChild(h('li', null, 'Σημείο ' + pt.id + ': ' + txt));
+    });
+    box.appendChild(ul);
+    return box;
+  }
+
+  /* ---------- Ρυθμίσεις ανά δραστηριότητα που ταξινομεί σημεία ---------- */
+  var UNSURE = { id: 'unsure', text: 'Δεν είμαι σίγουρος', group: 'αβέβαια' };
+  var CFG = {
+    rotation: {
+      obsId: 'o_rotation', head: function () { return 'Περιστροφή σωλήνα (0°, 90°, 180°)'; },
+      prompt: 'Στο κοινό πλαίσιο αναφοράς, τι έκανε κάθε σημείο όταν στράφηκε ο σωλήνας;', submit: 'Κατάγραψε την ταξινόμηση',
+      options: [{ id: 'fixed', text: 'Έμεινε στη θέση του', group: 'μένουν στη θέση τους' }, { id: 'follows', text: 'Ακολούθησε τον σωλήνα', group: 'ακολουθούν τον σωλήνα' }, UNSURE],
+      truth: function (pt) { return pt.kind === 'moon' ? 'fixed' : 'follows'; },
+      facts: function () { return 'Στο κοινό πλαίσιο αναφοράς, τα σημεία ' + listIds(pointsWhere(function (p) { return p.kind === 'ghost'; })) + ' άλλαξαν θέση μαζί με τον σωλήνα· τα ' + listIds(pointsWhere(function (p) { return p.kind === 'moon'; })) + ' έμειναν στη θέση τους.'; }
+    },
+    nights: {
+      obsId: 'o_nights', head: function () { return 'Σύγκριση δύο νυχτών (προσανατολισμός 0°)'; },
+      prompt: 'Σε σχέση με τον Δία, τι έκανε κάθε σημείο από τη μία νύχτα στην άλλη;', submit: 'Κατάγραψε την ταξινόμηση',
+      options: [{ id: 'moves', text: 'Άλλαξε θέση', group: 'αλλάζουν θέση' }, { id: 'stays', text: 'Έμεινε στην ίδια θέση', group: 'μένουν στην ίδια θέση' }, UNSURE],
+      truth: function (pt) { return pt.kind === 'moon' ? 'moves' : 'stays'; },
+      facts: function () { return 'Σε σχέση με τον Δία, τα σημεία ' + listIds(pointsWhere(function (p) { return p.kind === 'moon'; })) + ' άλλαξαν θέση από τη μία νύχτα στην άλλη· τα ' + listIds(pointsWhere(function (p) { return p.kind === 'ghost'; })) + ' έμειναν στην ίδια θέση.'; }
+    },
+    lens: {
+      obsId: 'o_lens', head: function (s) { return 'Φακός ματιού ' + find(N.lenses, s.lens).text; },
+      prompt: 'Με αυτόν τον φακό, πώς εμφανίζεται κάθε σημείο;', submit: 'Κατάγραψε την ταξινόμηση',
+      options: [{ id: 'point', text: 'Παραμένει σημειακό', group: 'παραμένουν σημειακά' }, { id: 'disk', text: 'Γίνεται διάχυτος δίσκος', group: 'γίνονται διάχυτοι δίσκοι' }, UNSURE],
+      truth: function (pt, s) { return pt.kind === 'ghost' && find(N.lenses, s.lens).mag > 8 ? 'disk' : 'point'; },
+      facts: function (s) {
+        var L = find(N.lenses, s.lens);
+        if (L.mag <= 8) { return 'Με φακό ' + L.text + ' κανένα σημείο δεν διέφερε αισθητά στην εμφάνιση από τα άλλα.'; }
+        return 'Με φακό ' + L.text + ', τα σημεία ' + listIds(pointsWhere(function (p) { return p.kind === 'ghost'; })) + ' εμφανίστηκαν ως διάχυτοι δίσκοι· τα ' + listIds(pointsWhere(function (p) { return p.kind === 'moon'; })) + ' έμειναν σημειακά.';
+      }
+    }
+  };
+
+  function flashTo(node) { pendingFocus = node; }
+  function rerender() { Engine.show(); }
+
+  /* Ολοκλήρωση ταξινομικής δραστηριότητας: Journal + τεκμήριο (με το συγκεκριμένο αποτέλεσμα) + ολοκλήρωση. */
+  function finishClassified(id, vals) {
+    var cfg = CFG[id], sess = session(id), def = actDef(id);
+    sess.classification = vals;
+    sess.done = true;
+    var facts = cfg.facts(sess);
+    C.recordEntry(CASE, 'observations', cfg.head(sess) + '. ' + facts + ' Η ταξινόμησή σου: ' + groupsText(cfg, vals) + '.', cfg.obsId);
+    C.collect(def.evidence, facts);
+  }
+
+  function legendLine(items) {
+    var p = h('p', 'cx-muted nt-legend');
+    p.textContent = items.join('   ');
+    return p;
+  }
+
+  /* ---------- Δραστηριότητα: περιστροφή σωλήνα ---------- */
+  var THETAS = [0, 90, 180];
+  function renderRotation(sess) {
+    var box = h('div', 'nt-body');
+    var snaps = sess.snaps || (sess.snaps = []);
+    var shapes = { 0: 'dot', 90: 'ring', 180: 'diamond' };
+    var names = { 0: '● στις 0°', 90: '○ στις 90°', 180: '◇ στις 180°' };
+
+    if (sess.done || snaps.length >= 3) {
+      var layers = THETAS.map(function (th) { return { theta: th, t: 0, shape: shapes[th], labels: th === 0 }; });
+      var f = buildField();
+      f.draw({ layers: layers, trails: 'arc', alt: 'Συγκριτικό πεδίο: οι τρεις καταγραφές (0°, 90°, 180°) σχεδιασμένες πάνω στο ίδιο πλαίσιο αναφοράς. Τα δεδομένα υπάρχουν και σε πίνακα.' });
+      box.appendChild(h('div', 'nt-field-wrap')).appendChild(f.el);
+      box.appendChild(legendLine(['Κοινό πλαίσιο αναφοράς (Β πάνω, Α αριστερά):', names[0], names[90], names[180]]));
+      box.appendChild(dataTable(layers, ['0°', '90°', '180°']));
+      if (!sess.done) {
+        box.appendChild(h('p', null, 'Οι τρεις καταγραφές έχουν μπει στο ίδιο πλαίσιο. Σύγκρινέ τες και ταξινόμησε κάθε σημείο.'));
+        box.appendChild(classifyForm(CFG.rotation, function (vals) { finishClassified('rotation', vals); rerender(); }));
+      } else {
+        box.appendChild(feedbackBlock(CFG.rotation, sess));
+        box.appendChild(h('p', 'cx-muted', 'Τι δείχνει και τι όχι: ' + C.catalog.evidence.ev_c1_rotation.limits));
+      }
+      return box;
+    }
+
+    /* Λήψη στιγμιοτύπων */
+    box.appendChild(h('p', null, 'Στρέψε τον σωλήνα στις τρεις θέσεις και κατάγραψε ένα στιγμιότυπο σε κάθε μία. Το πεδίο σχεδιάζεται πάντα στο ίδιο πλαίσιο αναφοράς: βορράς πάνω, ανατολή αριστερά.'));
+    var stage = h('div', 'tw-stage');
+    var f2 = buildField();
+    stage.appendChild(h('div', 'nt-field-wrap')).appendChild(f2.el);
+    var side = h('div', 'tw-controls');
+    var status = h('p', 'tw-status');
+    var snapBtn = h('button', 'cx-submit', 'Καταγραφή στιγμιοτύπου');
+    snapBtn.type = 'button';
+    var radios = h('fieldset', 'cx-fieldset nt-theta');
+    radios.appendChild(h('legend', null, 'Προσανατολισμός σωλήνα'));
+    var dial;
+    function refresh(theta, final) {
+      view.theta = theta;
+      f2.draw({ layers: [{ theta: theta, t: 0, shape: 'dot', labels: true }], tube: theta });
+      var at = THETAS.indexOf(Math.round(theta)) !== -1 && Math.abs(theta - Math.round(theta)) < 0.01;
+      snapBtn.disabled = !at || snaps.indexOf(Math.round(theta)) !== -1;
+      snapBtn.textContent = at ? (snaps.indexOf(Math.round(theta)) !== -1 ? 'Στιγμιότυπο ' + Math.round(theta) + '° καταγράφηκε' : 'Καταγραφή στιγμιοτύπου στις ' + Math.round(theta) + '°') : 'Στρίψε μέχρι μια από τις θέσεις 0°, 90°, 180°';
+      THETAS.forEach(function (th) { var r = radios.querySelector('input[value="' + th + '"]'); if (r) { r.checked = at && Math.round(theta) === th; } });
+    }
+    dial = buildDial(refresh);
+    side.appendChild(dial.el);
+    THETAS.forEach(function (th) {
+      var lab = h('label', 'cx-option');
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = 'nt-theta'; inp.value = String(th);
+      inp.addEventListener('change', function () { dial.set(th, true); });
+      lab.appendChild(inp); lab.appendChild(h('span', null, th + '°'));
+      radios.appendChild(lab);
+    });
+    side.appendChild(radios);
+    side.appendChild(snapBtn);
+    status.setAttribute('aria-live', 'polite');
+    function updateStatus() { status.textContent = 'Στιγμιότυπα: ' + THETAS.map(function (th) { return (snaps.indexOf(th) !== -1 ? '✔ ' : '☐ ') + th + '°'; }).join('  '); }
+    updateStatus();
+    side.appendChild(status);
+    snapBtn.addEventListener('click', function () {
+      var th = Math.round(view.theta);
+      if (snaps.indexOf(th) !== -1) { return; }
+      snaps.push(th);
+      updateStatus();
+      if (snaps.length >= 3) { rerender(); } else { refresh(view.theta, true); }
+    });
+    stage.appendChild(side);
+    box.appendChild(stage);
+    dial.set(THETAS.indexOf(view.theta) !== -1 ? view.theta : 0, true);
+    return box;
+  }
+
+  /* ---------- Δραστηριότητα: δεύτερη νύχτα ---------- */
+  function renderNights(sess) {
+    var box = h('div', 'nt-body');
+    var layers = [{ theta: 0, t: 0, shape: 'ring', labels: false }, { theta: 0, t: 1, shape: 'dot', labels: true }];
+    var f = buildField();
+    f.draw({ layers: layers, trails: 'line', alt: 'Συγκριτικό πεδίο δύο νυχτών στο ίδιο πλαίσιο αναφοράς (προσανατολισμός σωλήνα 0°). Τα δεδομένα υπάρχουν και σε πίνακα.' });
+    box.appendChild(h('p', null, 'Δύο διαδοχικές νύχτες, με τον σωλήνα στις 0°. Το πεδίο σχεδιάζεται στο ίδιο πλαίσιο αναφοράς: βορράς πάνω, ανατολή αριστερά.'));
+    box.appendChild(h('div', 'nt-field-wrap')).appendChild(f.el);
+    box.appendChild(legendLine(['○ πρώτη νύχτα', '● δεύτερη νύχτα']));
+    box.appendChild(dataTable(layers, ['Νύχτα 1', 'Νύχτα 2']));
+    if (!sess.done) {
+      box.appendChild(classifyForm(CFG.nights, function (vals) { finishClassified('nights', vals); rerender(); }));
+    } else {
+      box.appendChild(feedbackBlock(CFG.nights, sess));
+      box.appendChild(h('p', 'cx-muted', 'Τι δείχνει και τι όχι: ' + C.catalog.evidence.ev_c1_nights.limits));
+    }
+    return box;
+  }
+
+  /* ---------- Δραστηριότητα: ισχυρότερος φακός ---------- */
+  function renderLens(sess) {
+    var box = h('div', 'nt-body');
+    if (!sess.lens) {
+      box.appendChild(h('p', null, 'Διάλεξε φακό ματιού και βάλε τον στον σωλήνα: σύρε τον από τη λαβή ⠿ πάνω στον σωλήνα ή επίλεξέ τον και πάτησε «Τοποθέτηση». Η επιλογή δεν αλλάζει αφού τοποθετηθεί.'));
+      var row = h('div', 'nt-lenses');
+      var tube = h('div', 'nt-tube-slot', 'Σωλήνας: κενή υποδοχή φακού ματιού');
+      tube.setAttribute('data-drop', 'tube');
+      var placeBtn = h('button', 'cx-submit', 'Τοποθέτηση στον σωλήνα');
+      placeBtn.type = 'button'; placeBtn.hidden = true;
+      function put(id) { sess.lens = id; view.lensSel = null; rerender(); }
+      N.lenses.forEach(function (L) {
+        var tok = h('div', 'nt-lens-tok');
+        var grip = h('button', 'nt-grip', '⠿'); grip.type = 'button'; grip.setAttribute('aria-label', 'Σύρε τον φακό ' + L.text + ' στον σωλήνα');
+        var pick = h('button', 'nt-pick', 'Φακός ' + L.text); pick.type = 'button';
+        pick.setAttribute('aria-pressed', view.lensSel === L.id ? 'true' : 'false');
+        pick.addEventListener('click', function () {
+          view.lensSel = L.id;
+          row.querySelectorAll('.nt-pick').forEach(function (b) { b.setAttribute('aria-pressed', b === pick ? 'true' : 'false'); });
+          placeBtn.hidden = false; placeBtn.textContent = 'Τοποθέτηση του φακού ' + L.text + ' στον σωλήνα';
+        });
+        tok.appendChild(grip); tok.appendChild(pick);
+        UI.dragToken(grip, { source: tok, canDrop: function (t) { return t === tube; }, onDrop: function () { put(L.id); } });
+        row.appendChild(tok);
+      });
+      placeBtn.addEventListener('click', function () { if (view.lensSel) { put(view.lensSel); } });
+      if (view.lensSel) { placeBtn.hidden = false; placeBtn.textContent = 'Τοποθέτηση του φακού ' + find(N.lenses, view.lensSel).text + ' στον σωλήνα'; }
+      box.appendChild(row);
+      box.appendChild(tube);
+      box.appendChild(placeBtn);
+      return box;
+    }
+    var L = find(N.lenses, sess.lens);
+    var layers = [{ theta: 0, t: 0, shape: 'dot', labels: true }];
+    var f = buildField();
+    f.draw({ layers: layers, mag: L.mag, alt: 'Πεδίο με φακό ματιού ' + L.text + ', προσανατολισμός σωλήνα 0°. Τα δεδομένα υπάρχουν και σε πίνακα.' });
+    box.appendChild(h('p', null, 'Φακός ' + L.text + ' στον σωλήνα. Δες πώς εμφανίζεται κάθε σημείο.'));
+    box.appendChild(h('div', 'nt-field-wrap')).appendChild(f.el);
+    box.appendChild(dataTable(layers, ['Θέση']));
+    if (!sess.done) {
+      box.appendChild(classifyForm(CFG.lens, function (vals) { finishClassified('lens', vals); rerender(); }));
+    } else {
+      box.appendChild(feedbackBlock(CFG.lens, sess));
+      box.appendChild(h('p', 'cx-muted', 'Τι δείχνει και τι όχι: ' + C.catalog.evidence.ev_c1_lens.limits));
+    }
+    return box;
+  }
+
+  /* ---------- Δραστηριότητα: δεύτερος παρατηρητής (σφραγισμένη καταγραφή) ---------- */
+  function renderObserver(sess) {
+    var box = h('div', 'nt-body');
+    if (!sess.prediction) {
+      box.appendChild(h('p', null, 'Ο δεύτερος παρατηρητής κοιτά το ίδιο πεδίο με άλλο τηλεσκόπιο και έχει ήδη σφραγίσει την καταγραφή του. Πριν ανοίξει, δήλωσε τι περιμένεις να έχει σημειώσει.'));
+      var form = h('form', 'cx-form');
+      form.setAttribute('novalidate', '');
+      form.appendChild(UI.radioGroup('op', 'Πόσα από τα έξι σημεία περιμένεις να καταγράψει ο δεύτερος παρατηρητής;', N.observerPredictions, ''));
+      form.appendChild(h('p', 'tw-sealed-closed', '🔒 Καταγραφή δεύτερου παρατηρητή: κλειστή'));
+      form.appendChild(UI.submitButton('Κλείδωσε την πρόβλεψη και άνοιξε τη σφραγίδα'));
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var c = UI.chosen(form, 'op');
+        if (!c) { UI.error(form, 'Επίλεξε μία από τις επιλογές.'); return; }
+        sess.prediction = c;
+        sess.done = true;
+        var ghosts = pointsWhere(function (p) { return p.kind === 'ghost'; }), moons = pointsWhere(function (p) { return p.kind === 'moon'; });
+        var facts = 'Ο δεύτερος παρατηρητής κατέγραψε τα σημεία ' + listIds(moons) + ', στις ίδιες θέσεις με τη δική σου καταγραφή. Δεν κατέγραψε τα ' + listIds(ghosts) + '.';
+        C.recordEntry(CASE, 'observations', 'Δεύτερος παρατηρητής (άλλο τηλεσκόπιο). Η πρόβλεψή σου: «' + find(N.observerPredictions, c).text.replace(/\.$/, '') + '». ' + facts, 'o_observer');
+        C.collect('ev_c1_observer', facts);
+        rerender();
+      });
+      box.appendChild(form);
+      return box;
+    }
+    var ghosts = pointsWhere(function (p) { return p.kind === 'ghost'; });
+    var layers = [{ theta: 0, t: 0, shape: 'dot', labels: true }];
+    var f = buildField();
+    f.draw({ layers: layers, omit: ghosts, phantom: ghosts, alt: 'Καταγραφή του δεύτερου παρατηρητή: τέσσερα σημεία στο πεδίο. Τα σημεία ' + listIds(ghosts) + ' δεν καταγράφηκαν και σημειώνονται με διακεκομμένο κύκλο.' });
+    box.appendChild(h('h4', 'cx-sub', 'Η σφραγισμένη καταγραφή άνοιξε'));
+    box.appendChild(h('div', 'nt-field-wrap')).appendChild(f.el);
+    box.appendChild(legendLine(['● καταγράφηκε από τον δεύτερο παρατηρητή', '◌ δεν καταγράφηκε']));
+    var table = h('table', 'tw-table nt-table');
+    var thead = h('thead'), hr = h('tr');
+    ['Σημείο', 'Δικό σου τηλεσκόπιο', 'Δεύτερος παρατηρητής'].forEach(function (t) { var th = h('th', null, t); th.scope = 'col'; hr.appendChild(th); });
+    thead.appendChild(hr); table.appendChild(thead);
+    var tb = h('tbody');
+    N.points.forEach(function (pt) {
+      var tr = h('tr'); var th = h('th', null, pt.id); th.scope = 'row'; tr.appendChild(th);
+      var a = h('td', null, 'καταγράφηκε'); a.setAttribute('data-label', 'Δικό σου τηλεσκόπιο');
+      var b = h('td', null, pt.kind === 'ghost' ? 'δεν καταγράφηκε' : 'καταγράφηκε'); b.setAttribute('data-label', 'Δεύτερος παρατηρητής');
+      tr.appendChild(a); tr.appendChild(b); tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    box.appendChild(table);
+    box.appendChild(h('p', 'cx-comparison', 'Η πρόβλεψή σου: «' + find(N.observerPredictions, sess.prediction).text.replace(/\.$/, '') + '». Ο δεύτερος παρατηρητής κατέγραψε τέσσερα σημεία.'));
+    box.appendChild(h('p', 'cx-muted', 'Τι δείχνει και τι όχι: ' + C.catalog.evidence.ev_c1_observer.limits));
+    return box;
+  }
+
+  var RENDER = { rotation: renderRotation, nights: renderNights, lens: renderLens, observer: renderObserver };
+
+  /* ---------- Κεντρική οθόνη: νύχτες και κάρτες δραστηριοτήτων ---------- */
+  function renderHub(root) {
+    var n = ns();
+    root.appendChild(h('p', 'cx-mystery', 'Ο ουρανός είναι καθαρός. Έχεις περιορισμένες νύχτες και δεν χωράνε όλες οι δοκιμές: διάλεξε αυτές που θα βοηθήσουν να ελέγξεις την υπόθεσή σου.'));
+    var st = h('p', 'tw-status', 'Νύχτες που απομένουν: ' + left() + ' από ' + total());
+    st.setAttribute('role', 'status');
+    root.appendChild(st);
+
+    var slots = h('ol', 'nt-slots');
+    for (var i = 0; i < total(); i++) {
+      var li = h('li', 'nt-slot');
+      var used = n.used[i];
+      li.setAttribute('data-n', String(i + 1));
+      if (used) {
+        li.appendChild(h('strong', null, 'Νύχτα ' + (i + 1) + ': '));
+        li.appendChild(document.createTextNode(actDef(used).icon + ' ' + actDef(used).title));
+      } else {
+        li.appendChild(h('strong', null, 'Νύχτα ' + (i + 1) + ': '));
+        li.appendChild(document.createTextNode('ελεύθερη'));
+        if (i === n.used.length) { li.setAttribute('data-drop', 'night'); li.classList.add('nt-slot-next'); }
+      }
+      slots.appendChild(li);
+    }
+    root.appendChild(slots);
+
+    var placeBtn = h('button', 'cx-submit', 'Τοποθέτηση');
+    placeBtn.type = 'button'; placeBtn.hidden = true;
+    function choose(id) { if (place(id)) { view.open = id; view.selected = null; rerender(); } }
+    function selectCard(def, pick) {
+      view.selected = def.id;
+      root.querySelectorAll('.nt-pick').forEach(function (b) { b.setAttribute('aria-pressed', b === pick ? 'true' : 'false'); });
+      placeBtn.hidden = false;
+      placeBtn.textContent = 'Τοποθέτηση στη Νύχτα ' + (n.used.length + 1) + ': ' + def.title;
+    }
+    var cards = h('div', 'nt-cards');
+    N.activities.forEach(function (def) {
+      var card = h('div', 'nt-card');
+      var s = session(def.id);
+      card.appendChild(h('div', 'nt-card-title', def.icon + ' ' + def.title));
+      card.appendChild(h('p', 'cx-muted', def.blurb));
+      if (isUsed(def.id)) {
+        card.classList.add('nt-card-used');
+        card.appendChild(h('p', null, (s && s.done ? '✔ Ολοκληρώθηκε' : '⏳ Σε εξέλιξη') + ' (Νύχτα ' + (n.used.indexOf(def.id) + 1) + ')'));
+        var open = h('button', 'cx-submit', s && s.done ? 'Δες το αποτέλεσμα' : 'Συνέχισε');
+        open.type = 'button';
+        open.addEventListener('click', function () { view.open = def.id; rerender(); });
+        card.appendChild(open);
+      } else if (left() > 0) {
+        var head = h('div', 'nt-card-actions');
+        var grip = h('button', 'nt-grip', '⠿'); grip.type = 'button'; grip.setAttribute('aria-label', 'Σύρε την κάρτα «' + def.title + '» σε ελεύθερη νύχτα');
+        var pick = h('button', 'nt-pick', 'Επιλογή'); pick.type = 'button';
+        pick.setAttribute('aria-pressed', view.selected === def.id ? 'true' : 'false');
+        pick.addEventListener('click', function () { selectCard(def, pick); });
+        head.appendChild(grip); head.appendChild(pick);
+        card.appendChild(head);
+        UI.dragToken(grip, {
+          source: card,
+          canDrop: function (t) { return t.getAttribute('data-drop') === 'night'; },
+          onDrop: function () { choose(def.id); }
+        });
+      } else {
+        card.classList.add('nt-card-locked');
+        card.appendChild(h('p', 'cx-muted', 'Δεν έχεις άλλες διαθέσιμες νύχτες.'));
+      }
+      cards.appendChild(card);
+    });
+    root.appendChild(cards);
+    placeBtn.addEventListener('click', function () { if (view.selected) { choose(view.selected); } });
+    if (view.selected && !isUsed(view.selected) && left() > 0) {
+      var sd = actDef(view.selected);
+      placeBtn.hidden = false;
+      placeBtn.textContent = 'Τοποθέτηση στη Νύχτα ' + (n.used.length + 1) + ': ' + sd.title;
+    }
+    root.appendChild(placeBtn);
+    if (left() <= 0) {
+      root.appendChild(h('p', 'cx-muted', 'Οι νύχτες τελείωσαν. Μπορείς να ανοίξεις τις δραστηριότητες που έκανες και να γυρίσεις στο Ερευνητικό Σημείωμα ή στην αντιπαράθεση.'));
+    }
+  }
+
+  function render() {
+    var root = h('div', 'cx-workbench nt-wrap');
+    if (!C.hasEvidence('ev_c1_terrestrial')) {
+      root.appendChild(h('p', null, 'Πριν κοιτάξεις τον Δία, δοκίμασε το όργανο σε έναν επίγειο στόχο (καμπαναριό).'));
+      return root;
+    }
+    if (view.open && isUsed(view.open)) {
+      var def = actDef(view.open);
+      var back = h('button', 'cx-submit', '← Πίσω στις νύχτες');
+      back.type = 'button';
+      back.addEventListener('click', function () { view.open = null; rerender(); });
+      root.appendChild(back);
+      var title = h('h3', 'cx-sub', def.icon + ' ' + def.title);
+      title.tabIndex = -1;
+      root.appendChild(title);
+      flashTo(title);
+      root.appendChild(RENDER[view.open](session(view.open)));
+      return root;
+    }
+    renderHub(root);
+    return root;
+  }
+
+  return {
+    render: render, place: place, grantSupplementary: grantSupplementary,
+    nightsLeft: left, nightsTotal: total,
+    usedActivities: function () { return ns().used.slice(); },
+    pos: pos,
+    reset: function () { view.open = null; view.selected = null; view.theta = 0; view.lensSel = null; },
+    takePendingFocus: function () { var f = pendingFocus; pendingFocus = null; return f; }
+  };
+}());
+
+/* <<c1night>>: σχεδιάζει το νυχτερινό εργαστήριο. */
+Macro.add('c1night', {
+  handler: function () {
+    this.output.appendChild(setup.Night.render());
+    setTimeout(function () { var f = setup.Night.takePendingFocus(); if (f) { f.focus(); } }, 0);
+  }
+});
+jQuery(document).on(':passagestart', function (ev) {
+  if (ev.passage && ev.passage.name !== 'Case1_Night') { setup.Night.reset(); }
 });
 
 /* Προσβασιμότητα: κάθε pin παίρνει το όνομά του από την ετικέτα του. */
@@ -1271,7 +2489,7 @@ jQuery(document).on(':passagedisplay', function () {
         Dialog.wiki(`
           &lt;h3&gt;Προς τον Ερευνητή της Πάδοβας&lt;/h3&gt;
           &lt;p&gt;&lt;em&gt;«Αρνούμαι να συμμετάσχω σε θεάματα με μεταλλικούς σωλήνες. Ξέρεις καλά ότι ένα ίσιο ραβδί φαίνεται σπασμένο στο νερό και οι γυάλινοι φακοί παραμορφώνουν το φως.&lt;/em&gt;&lt;/p&gt;
-          &lt;p&gt;&lt;em&gt;Πώς μπορείς να μου εγγυηθείς ότι αυτά τα τέσσερα “φωτάκια” γύρω από τον Δία δεν είναι οφθαλμαπάτες του γυαλιού, αφού κανείς δεν μπορεί να ανέβει στον ουρανό να τα αγγίξει; Μέχρι να μου αποδείξεις ότι το ίδιο το όργανο είναι αξιόπιστο, μένω στο αριστοτελικό σύστημα.»&lt;/em&gt;&lt;/p&gt;
+          &lt;p&gt;&lt;em&gt;Πώς μπορείς να μου εγγυηθείς ότι αυτά τα έξι “φωτάκια” γύρω από τον Δία δεν είναι οφθαλμαπάτες του γυαλιού, αφού κανείς δεν μπορεί να ανέβει στον ουρανό να τα αγγίξει; Μέχρι να μου αποδείξεις ότι το ίδιο το όργανο είναι αξιόπιστο, μένω στο αριστοτελικό σύστημα.»&lt;/em&gt;&lt;/p&gt;
           &lt;p&gt;&lt;strong&gt;— Cesare Cremonini, Καθηγητής Φυσικής Φιλοσοφίας&lt;/strong&gt;&lt;/p&gt;
         `);
         $(document).one(&#39;:dialogclosed&#39;, function () { Engine.show(); });
@@ -1288,7 +2506,7 @@ jQuery(document).on(':passagedisplay', function () {
         Dialog.setup(&quot;Σημειωματάριο Γαλιλαίου — Sidereus Nuncius&quot;, &quot;codex-dialog&quot;);
         Dialog.wiki(`
           &lt;h3&gt;Καταγραφή Δορυφόρων του Δία (Ιανουάριος 1610)&lt;/h3&gt;
-          &lt;p&gt;Επί επτά συνεχόμενες νύχτες, τέσσερα μικρά σώματα αλλάζουν θέση σε ευθεία γραμμή γύρω από τον Δία — κάτι που, σύμφωνα με την αριστοτελική κοσμολογία (όπου τα πάντα περιστρέφονται γύρω από τη Γη), θεωρείται αδύνατο.&lt;/p&gt;
+          &lt;p&gt;Επί επτά συνεχόμενες νύχτες, το σημειωματάριο καταγράφει έξι μικρά φωτεινά σημεία κοντά στον Δία, σχεδιασμένα σαν μικρά αστέρια γύρω του, χωρίς να βρίσκονται όλα στην ίδια ευθεία. Μερικά φαίνεται να αλλάζουν θέση από νύχτα σε νύχτα· για άλλα η καταγραφή δεν είναι σαφής. Το σημειωματάριο δεν λέει ποια είναι ποια. Μια τέτοια κίνηση γύρω από τον Δία δύσκολα χωρά στην αριστοτελική εικόνα, όπου όλα περιστρέφονται γύρω από τη Γη.&lt;/p&gt;
           &lt;p&gt;&lt;strong&gt;Σημείωση ερευνητή:&lt;/strong&gt; Αν απλώς πω στον Cremonini «κοίτα με τα μάτια σου», θα με παγιδεύσει. Πρέπει να πάω στο &lt;strong&gt;Τραπέζι Πειραμάτων&lt;/strong&gt; για να δοκιμάσω την αξιοπιστία του τηλεσκοπίου.&lt;/p&gt;
         `);
         $(document).one(&#39;:dialogclosed&#39;, function () { Engine.show(); });
@@ -1314,7 +2532,8 @@ jQuery(document).on(':passagedisplay', function () {
     [[🏛️ Hub-&gt;Hub]]
   &lt;/div&gt;
   &lt;div class=&quot;clue-badge&quot;&gt;
-    Μηχανισμός: &lt;&lt;print (setup.Codex.did(&quot;a_c1_orrery&quot;) ? &quot;✅ Ενεργός&quot; : (setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;) ? &quot;⚙️ Έτοιμο για κούρδισμα&quot; : &quot;🔒 Αβαθμονόμητο&quot;))&gt;&gt;
+    Δοκιμή καμπαναριού: &lt;&lt;print (setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;) ? &quot;✅ Ολοκληρώθηκε&quot; : (setup.Case1.hasPrediction() ? &quot;⏳ Έτοιμη&quot; : &quot;🔒 Πρώτα υπόθεση και πρόβλεψη&quot;))&gt;&gt;
+    · Νύχτες: &lt;&lt;print (setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;) ? setup.Night.nightsLeft() + &quot; από &quot; + setup.Night.nightsTotal() : &quot;🔒&quot;)&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 
@@ -1322,7 +2541,7 @@ jQuery(document).on(':passagedisplay', function () {
   &lt;img src=&quot;images/case1_table.jpg&quot; alt=&quot;Τραπέζι Πειραμάτων Γαλιλαίου&quot;&gt;
 
   &lt;div @class=&quot;&#39;pin&#39; + (setup.Codex.hasEvidence(&#39;ev_c1_terrestrial&#39;) ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 34%; left: 29%;&quot;&gt;
-    &lt;span class=&quot;pin-label&quot;&gt;Τηλεσκόπιο (Δοκιμή Βαθμονόμησης)&lt;/span&gt;
+    &lt;span class=&quot;pin-label&quot;&gt;Τηλεσκόπιο (δοκιμή στο καμπαναριό)&lt;/span&gt;
     &lt;&lt;button &quot;🔭&quot;&gt;&gt;
       &lt;&lt;if not setup.Case1.hasPrediction()&gt;&gt;
         &lt;&lt;run
@@ -1334,19 +2553,25 @@ jQuery(document).on(':passagedisplay', function () {
           Dialog.open();
         &gt;&gt;
       &lt;&lt;else&gt;&gt;
-      &lt;&lt;run setup.Codex.collect(&quot;ev_c1_terrestrial&quot;)&gt;&gt;
-      &lt;&lt;run
-        Dialog.setup(&quot;Πείραμα Βαθμονόμησης — Καμπαναριό Πάδοβας&quot;, &quot;codex-dialog&quot;);
-        Dialog.wiki(`
-          &lt;h3&gt;Επίγεια Επαλήθευση του Φακού&lt;/h3&gt;
-          &lt;p&gt;Στρέφεις το μπρούντζινο τηλεσκόπιο από το ανοιχτό παράθυρο προς το μακρινό καμπαναριό. Μέσα από τον φακό διακρίνεις καθαρά τη λατινική επιγραφή &lt;strong&gt;«M·D·C·X»&lt;/strong&gt; και μια ρωγμή στο τρίτο τόξο — λεπτομέρειες αόρατες με γυμνό μάτι.&lt;/p&gt;
-          &lt;p&gt;Στέλνεις έναν βοηθό να το επιβεβαιώσει από κοντά. Επιστρέφει με το ίδιο ακριβώς σχέδιο.&lt;/p&gt;
-          &lt;p style=&quot;background:#e3f0e5; padding:8px 12px; border-left:3px solid #2f5d3e;&quot;&gt;&lt;strong&gt;✅ Βαθμονόμηση Επιτυχής:&lt;/strong&gt; Απέδειξες ότι ο φακός δεν «εφευρίσκει» εικόνες· απλώς μεγεθύνει την πραγματικότητα. Τώρα μπορείς να ξεκλειδώσεις το &lt;strong&gt;Μηχανικό Ορρέι&lt;/strong&gt; δεξιά!&lt;/p&gt;
-        `);
-        $(document).one(&#39;:dialogclosed&#39;, function () { Engine.show(); });
-        Dialog.open();
-      &gt;&gt;
-        &lt;&lt;run setup.Case1.recordObservation()&gt;&gt;
+        &lt;&lt;goto &quot;Case1_Tower&quot;&gt;&gt;
+      &lt;&lt;/if&gt;&gt;
+    &lt;&lt;/button&gt;&gt;
+  &lt;/div&gt;
+
+  &lt;div @class=&quot;&#39;pin&#39; + (setup.Night.usedActivities().length ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 47%; left: 82%;&quot;&gt;
+    &lt;span class=&quot;pin-label&quot;&gt;Νυχτερινές παρατηρήσεις του Δία&lt;/span&gt;
+    &lt;&lt;button &quot;🌙&quot;&gt;&gt;
+      &lt;&lt;if not setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;)&gt;&gt;
+        &lt;&lt;run
+          Dialog.setup(&quot;Πρώτα η δοκιμή του οργάνου&quot;, &quot;codex-dialog&quot;);
+          Dialog.wiki(`
+            &lt;h3&gt;Πριν στρέψεις το τηλεσκόπιο στον ουρανό&lt;/h3&gt;
+            &lt;p&gt;Δοκίμασε πρώτα το όργανο σε έναν επίγειο στόχο, στο καμπαναριό. Έτσι θα ξέρεις αν το τηλεσκόπιο σου δίνει αξιόπιστη εικόνα όταν δεν υπάρχει αμφιβολία για το τι βλέπεις.&lt;/p&gt;
+          `);
+          Dialog.open();
+        &gt;&gt;
+      &lt;&lt;else&gt;&gt;
+        &lt;&lt;goto &quot;Case1_Night&quot;&gt;&gt;
       &lt;&lt;/if&gt;&gt;
     &lt;&lt;/button&gt;&gt;
   &lt;/div&gt;
@@ -1362,34 +2587,6 @@ jQuery(document).on(':passagedisplay', function () {
         `);
         Dialog.open();
       &gt;&gt;
-    &lt;&lt;/button&gt;&gt;
-  &lt;/div&gt;
-
-  &lt;div @class=&quot;&#39;pin&#39; + (setup.Codex.did(&#39;a_c1_orrery&#39;) ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 47%; left: 82%;&quot;&gt;
-    &lt;span class=&quot;pin-label&quot;&gt;Μηχανικό Ορρέι Δία&lt;/span&gt;
-    &lt;&lt;button &quot;⚙️&quot;&gt;&gt;
-      &lt;&lt;if setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;)&gt;&gt;
-        &lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_orrery&quot;, &quot;Εργαστήριο&quot;, &quot;Ενεργοποίησες το μηχανικό μοντέλο του Δία.&quot;)&gt;&gt;
-        &lt;&lt;run
-          Dialog.setup(&quot;Μηχανικό Ορρέι — Ενεργοποίηση&quot;, &quot;codex-dialog&quot;);
-          Dialog.wiki(`
-            &lt;h3&gt;⚙️ Ο Μηχανισμός Τίθεται σε Κίνηση!&lt;/h3&gt;
-            &lt;p&gt;Με τα βαθμονομημένα δεδομένα του τηλεσκοπίου, αφαιρείς τον παλιό αριστοτελικό πείρο. Τα μπρούντζινα γρανάζια κουμπώνουν με έναν βαθύ μεταλλικό ήχο και οι τέσσερις δορυφόροι αρχίζουν να περιστρέφονται ομαλά γύρω από τον Δία.&lt;/p&gt;
-            &lt;p style=&quot;background:#e3f0e5; padding:8px 12px; border-left:3px solid #2f5d3e;&quot;&gt;&lt;strong&gt;✅ Εμπειρική Απόδειξη Έτοιμη:&lt;/strong&gt; Επίστρεψε στο &lt;strong&gt;Γραφείο&lt;/strong&gt; για να αντιμετωπίσεις τον Cremonini με ακλόνητο επιχείρημα.&lt;/p&gt;
-          `);
-          $(document).one(&#39;:dialogclosed&#39;, function () { Engine.show(); });
-          Dialog.open();
-        &gt;&gt;
-      &lt;&lt;else&gt;&gt;
-        &lt;&lt;run
-          Dialog.setup(&quot;Μηχανικό Ορρέι — Μπλοκαρισμένο&quot;, &quot;codex-dialog&quot;);
-          Dialog.wiki(`
-            &lt;h3&gt;🔒 Τα Γρανάζια είναι Μπλοκαρισμένα&lt;/h3&gt;
-            &lt;p&gt;Το μπρούντζινο μοντέλο του Δία δεν γυρίζει. Χωρίς πρώτα να επιβεβαιώσεις την αξιοπιστία του &lt;strong&gt;τηλεσκοπίου&lt;/strong&gt; (αριστερά, προς το καμπαναριό), οι τροχιές μένουν απλώς ανεπιβεβαίωτες εικασίες.&lt;/p&gt;
-          `);
-          Dialog.open();
-        &gt;&gt;
-      &lt;&lt;/if&gt;&gt;
     &lt;&lt;/button&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -1479,7 +2676,7 @@ jQuery(document).on(':passagedisplay', function () {
 
 &lt;div class=&quot;codex-box&quot;&gt;
 Ο καθηγητής Cremonini σταυρώνει τα χέρια του μπροστά στο τηλεσκόπιο:
-//«Λοιπόν, Ερευνητή; Γιατί να εγκαταλείψω το αριστοτελικό σύστημα για τέσσερις κουκκίδες που μπορεί να είναι απλώς ελαττώματα του γυαλιού σου;»//
+//«Λοιπόν, Ερευνητή; Γιατί να εγκαταλείψω το αριστοτελικό σύστημα για έξι κουκκίδες που μπορεί να είναι απλώς ελαττώματα του γυαλιού σου;»//
 &lt;/div&gt;
 
 **Διάλεξε το επιχείρημά σου:**
@@ -1642,6 +2839,40 @@ jQuery(document).on(':passagedisplay', function () {
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Ερευνητικό Σημείωμα&lt;/div&gt;
 
 &lt;&lt;nobr&gt;&gt;&lt;div class=&quot;codex-box&quot;&gt;&lt;&lt;c1notes&gt;&gt;&lt;/div&gt;&lt;&lt;/nobr&gt;&gt;
+</tw-passagedata><tw-passagedata pid="20" name="Case1_Tower" tags="" position="700,900" size="100,100">&lt;&lt;set $codex.nav.returnTo = &quot;Case1_Table&quot;&gt;&gt;
+&lt;&lt;nobr&gt;&gt;
+&lt;div class=&quot;station-nav&quot;&gt;
+  &lt;div class=&quot;station-tabs&quot;&gt;
+    [[📜 Γραφείο (Πάδοβα)-&gt;Case1_Desk]]
+    [[🔭 Τραπέζι Πειραμάτων-&gt;Case1_Table]]
+    &lt;span class=&quot;station-active&quot;&gt;🗼 Καμπαναριό&lt;/span&gt;
+    [[✍️ Ερευνητικό Σημείωμα-&gt;Case1_Hypothesis]]
+    [[📚 Βιβλιοθήκη-&gt;Library_Shelves]]
+    [[🏛️ Hub-&gt;Hub]]
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;&lt;/nobr&gt;&gt;
+
+&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Δοκιμή στο καμπαναριό&lt;/div&gt;
+
+&lt;&lt;nobr&gt;&gt;&lt;div class=&quot;codex-box&quot;&gt;&lt;&lt;c1tower&gt;&gt;&lt;/div&gt;&lt;&lt;/nobr&gt;&gt;
+</tw-passagedata><tw-passagedata pid="21" name="Case1_Night" tags="" position="825,900" size="100,100">&lt;&lt;set $codex.nav.returnTo = &quot;Case1_Table&quot;&gt;&gt;
+&lt;&lt;nobr&gt;&gt;
+&lt;div class=&quot;station-nav&quot;&gt;
+  &lt;div class=&quot;station-tabs&quot;&gt;
+    [[📜 Γραφείο (Πάδοβα)-&gt;Case1_Desk]]
+    [[🔭 Τραπέζι Πειραμάτων-&gt;Case1_Table]]
+    &lt;span class=&quot;station-active&quot;&gt;🌙 Νυχτερινές Παρατηρήσεις&lt;/span&gt;
+    [[✍️ Ερευνητικό Σημείωμα-&gt;Case1_Hypothesis]]
+    [[📚 Βιβλιοθήκη-&gt;Library_Shelves]]
+    [[🏛️ Hub-&gt;Hub]]
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;&lt;/nobr&gt;&gt;
+
+&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Νυχτερινές παρατηρήσεις&lt;/div&gt;
+
+&lt;&lt;nobr&gt;&gt;&lt;div class=&quot;codex-box&quot;&gt;&lt;&lt;c1night&gt;&gt;&lt;/div&gt;&lt;&lt;/nobr&gt;&gt;
 </tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */

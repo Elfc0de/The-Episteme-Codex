@@ -9,7 +9,8 @@
 |---|---|
 | `index.html` | Το έτοιμο παιχνίδι (παράγεται από το `src/`, δεν το επεξεργαζόμαστε με το χέρι) |
 | `src/passages/*.tw` | Ένα αρχείο ανά passage του Twine (πηγή αλήθειας) |
-| `src/story.css`, `src/story.js` | Stylesheet και script της ιστορίας |
+| `src/story.css` | Stylesheet της ιστορίας |
+| `src/js/*.js` | Script της ιστορίας, σε μέρη που ενώνονται με αλφαβητική σειρά: `00_core` (κατάλογος, state, API), `10_ui` (κοινά εργαλεία διεπαφής, σύρσιμο), `20_case1` (Ερευνητικό Σημείωμα), `30_tower` (καμπαναριό), `40_night` (νυχτερινό εργαστήριο), `90_misc` |
 | `src/passages.json` | Μεταδεδομένα passages (pid, θέση στον καμβά του Twine, tags) |
 | `src/storydata.attrs` | Ρυθμίσεις ιστορίας (format, έκδοση, startnode) |
 | `template/shell.html` | Το περίβλημα HTML του SugarCube (δεν αλλάζει) |
@@ -43,4 +44,15 @@
 | `latest(caseId, type, id)` | Τελευταία έκδοση μιας καταγραφής ή `null` |
 | `openPanel('journal' \| 'evidence' \| 'tools' \| 'log')` | Ανοίγει το αντίστοιχο panel |
 
-Νέα τεκμήρια και εργαλεία προστίθενται μόνο στο `catalog` του `src/story.js`.
+Νέα τεκμήρια και εργαλεία προστίθενται μόνο στο `catalog` του `src/js/00_core.js`.
+
+## Κοινά εργαλεία διεπαφής και καμπαναριό
+
+| Κλήση | Τι κάνει |
+|---|---|
+| `setup.UI.h(tag, cls, text)` | Δημιουργεί στοιχείο DOM με κείμενο ως text node (ασφαλές για κείμενο παίκτη) |
+| `setup.UI.radioGroup`, `chosen`, `submitButton`, `error`, `svg` | Φόρμες και SVG χωρίς wiki markup |
+| `setup.Tower.attempt(focus, reading, crack)` | Μία προσπάθεια στο καμπαναριό: γράφει παρατήρηση `o1` (νέα έκδοση) και, αν είναι έγκυρη, συλλέγει το `ev_c1_terrestrial` |
+| `<<c1tower>>` | Σχεδιάζει τη δοκιμή (φακός, τροχός, φόρμα, σφραγισμένη καταγραφή) |
+
+Οι παράμετροι της δοκιμής (σημείο εστίασης, ανοχή, σφραγισμένη καταγραφή, επιλογές) είναι στο `catalog.cases.case1.tower`.

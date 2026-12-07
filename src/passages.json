@@ -110,5 +110,19 @@
   "tags": "",
   "position": "825,775",
   "size": "100,100"
+ },
+ {
+  "name": "Case1_Tower",
+  "pid": "20",
+  "tags": "",
+  "position": "700,900",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Night",
+  "pid": "21",
+  "tags": "",
+  "position": "825,900",
+  "size": "100,100"
  }
 ]

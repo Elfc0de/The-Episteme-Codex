@@ -435,3 +435,123 @@ a:hover {
 .cx-workbench .cx-record strong { display: block; color: #e5c158; margin-bottom: 2px; }
 .cx-workbench .cx-comparison { font-weight: bold; }
 
+
+/* === ΚΑΜΠΑΝΑΡΙΟ: ΤΗΛΕΣΚΟΠΙΟ, ΤΡΟΧΟΣ ΕΣΤΙΑΣΗΣ, ΣΦΡΑΓΙΣΜΕΝΗ ΚΑΤΑΓΡΑΦΗ (Increment 3a) === */
+.tw-stage { display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: center; justify-content: center; margin: 14px 0 6px; }
+.tw-lens { position: relative; width: min(340px, 82vw); aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: #000; border: 10px solid #8b6b2e; box-shadow: 0 0 0 3px #3d3326, 0 8px 24px rgba(0, 0, 0, 0.6); }
+.tw-scene { width: 100%; height: 100%; transform: scale(1.1); transition: filter 0.08s linear; }
+.tw-scene svg { display: block; width: 100%; height: 100%; }
+.tw-vignette { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.6) 100%); box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7); }
+.tw-controls { width: min(320px, 100%); }
+.tw-wheel { display: block; width: 100%; max-width: 280px; margin: 0 auto 8px; overflow: visible; user-select: none; -webkit-user-select: none; }
+.tw-gear-body { fill: #8b6b2e; stroke: #d4af37; stroke-width: 2; stroke-linejoin: round; }
+.tw-gear-spoke { stroke: #d4af37; stroke-width: 5; stroke-linecap: round; }
+.tw-gear-hub { fill: #2b2318; stroke: #f3d98b; stroke-width: 2.5; }
+.tw-gear-notch { fill: #fff2b2; }
+.tw-gear-pointer { fill: #fff2b2; }
+.tw-gear-ref { fill: transparent; stroke: none; cursor: grab; touch-action: none; }
+.tw-gear-ref:active { cursor: grabbing; }
+.tw-range span { display: block; margin-bottom: 4px; font-size: 0.92em; color: #cdbf9f; }
+.tw-controls input[type="range"] { width: 100%; height: 36px; accent-color: #d4af37; }
+.tw-controls input[type="range"]:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+.tw-status { margin: 2px 0 0; font-weight: bold; color: #e5c158; }
+.tw-sealed-closed { margin: 12px 0 8px; padding: 8px 12px; border: 1px dashed #8b6b2e; border-radius: 4px; color: #cdbf9f; }
+.tw-result { margin-top: 14px; }
+.tw-result:focus { outline: none; }
+.tw-result:focus-visible { outline: 3px solid #fff2b2; outline-offset: 4px; }
+.tw-table { width: 100%; border-collapse: collapse; margin: 8px 0; background: rgba(20, 17, 14, 0.7); }
+.tw-table th, .tw-table td { border: 1px solid #5c4928; padding: 8px 10px; text-align: left; vertical-align: top; }
+.tw-table thead th { background: rgba(139, 107, 46, 0.35); color: #f3d98b; }
+.tw-ok { background: rgba(47, 93, 62, 0.25); border-left: 3px solid #2f5d3e; padding: 8px 12px; border-radius: 4px; }
+.tw-fail { background: rgba(139, 107, 46, 0.2); border-left: 3px solid #d4af37; padding: 8px 12px; border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tw-result { animation: tw-unseal 0.5s ease-out; }
+  @keyframes tw-unseal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .tw-scene { transition: none; } }
+
+@media (max-width: 600px) {
+  .tw-table, .tw-table tbody, .tw-table tr, .tw-table th, .tw-table td { display: block; }
+  .tw-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tw-table tr { margin-bottom: 10px; border: 1px solid #5c4928; border-radius: 4px; }
+  .tw-table th[scope="row"] { background: rgba(139, 107, 46, 0.35); color: #f3d98b; border: 0; }
+  .tw-table td { border: 0; border-top: 1px solid #5c4928; }
+  .tw-table td::before { content: attr(data-label) ": "; font-weight: bold; color: #cdbf9f; }
+}
+.tw-controls input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; padding: 0; border: 0; margin: 4px 0; }
+.tw-controls input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #3d3326, #8b6b2e); border: 1px solid #d4af37; }
+.tw-controls input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d98b, #b8892c); border: 2px solid #5a4630; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
+.tw-controls input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #3d3326, #8b6b2e); border: 1px solid #d4af37; }
+.tw-controls input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d98b, #b8892c); border: 2px solid #5a4630; }
+
+
+/* === ΝΥΧΤΕΡΙΝΟ ΕΡΓΑΣΤΗΡΙΟ (Increment 3b) === */
+.nt-wrap { max-width: 980px; }
+.nt-field-wrap { display: flex; justify-content: center; margin: 10px 0; }
+.nt-field { width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1; border-radius: 50%; box-shadow: 0 0 0 4px #8b6b2e, 0 0 0 7px #3d3326, 0 10px 26px rgba(0, 0, 0, 0.65); background: #080b16; }
+.nt-compass { fill: #e5c158; font: bold 11px 'Cinzel', serif; }
+.nt-cross { stroke: rgba(229, 193, 88, 0.18); stroke-width: 0.6; stroke-dasharray: 2 3; }
+.nt-star { fill: #fff6d6; }
+.nt-label { fill: #f3d98b; font: bold 9px sans-serif; paint-order: stroke; stroke: #080b16; stroke-width: 2.5px; }
+.nt-label-off { fill: #a99a79; }
+.nt-phantom { fill: none; stroke: #a99a79; stroke-width: 1; stroke-dasharray: 3 3; }
+.nt-mark-ring { fill: none; stroke: #9fc6ff; stroke-width: 1.4; }
+.nt-mark-diamond { fill: none; stroke: #ffb27a; stroke-width: 1.4; }
+.nt-trail { fill: none; stroke: rgba(229, 193, 88, 0.55); stroke-width: 0.9; stroke-dasharray: 2 2; }
+.nt-tube { fill: #d4af37; stroke: #fff2b2; stroke-width: 1; }
+.nt-legend { text-align: center; margin: 2px 0 10px; }
+.nt-dial { display: block; width: 100%; max-width: 250px; margin: 0 auto 8px; overflow: visible; user-select: none; -webkit-user-select: none; }
+.nt-dial-ring { fill: rgba(20, 17, 14, 0.6); stroke: #5c4928; stroke-width: 2; }
+.nt-dial-tick { stroke: #d4af37; stroke-width: 3; }
+.nt-dial-label { fill: #cdbf9f; font: 11px sans-serif; }
+.nt-theta { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.nt-theta legend { flex-basis: 100%; }
+.nt-theta .cx-option { padding: 8px 6px; }
+
+.nt-data { margin: 10px 0; }
+.nt-data summary { cursor: pointer; color: #e5c158; padding: 6px 0; }
+.nt-data summary:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+
+.nt-classify { margin-top: 16px; }
+.nt-seg { border: 1px solid #5c4928; border-radius: 6px; padding: 6px 10px 10px; margin: 8px 0; background: rgba(20, 17, 14, 0.7); display: flex; flex-wrap: wrap; gap: 8px; }
+.nt-seg legend { color: #e5c158; padding: 0 8px; font-weight: bold; }
+.nt-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #5c4928; border-radius: 999px; cursor: pointer; min-height: 24px; }
+.nt-pill:hover { background: rgba(212, 175, 55, 0.1); }
+.nt-pill input { width: 20px; height: 20px; accent-color: #d4af37; margin: 0; }
+.nt-pill:has(input:checked) { border-color: #d4af37; background: rgba(212, 175, 55, 0.18); }
+.nt-pill input:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+.nt-feedback { margin-top: 14px; padding: 10px 14px; border-left: 3px solid #d4af37; background: rgba(30, 26, 22, 0.85); border-radius: 4px; }
+.nt-fb { margin: 6px 0 0; padding-left: 20px; }
+
+/* Νύχτες και κάρτες δραστηριοτήτων */
+.nt-slots { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 10px 0 14px; }
+.nt-slot { flex: 1 1 200px; padding: 12px 14px; border: 2px dashed #5c4928; border-radius: 8px; background: rgba(20, 17, 14, 0.7); min-height: 24px; }
+.nt-slot-next { border-color: #d4af37; }
+.nt-slot.ui-drop-hover { background: rgba(212, 175, 55, 0.28); border-style: solid; }
+.nt-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 10px 0; }
+.nt-card { border: 1px solid #8b6b2e; border-radius: 8px; padding: 12px 14px; background: rgba(30, 26, 22, 0.92); color: #e8e0d5; }
+.nt-card-title { font-family: 'Cinzel', serif; color: #e5c158; margin-bottom: 4px; }
+.nt-card .cx-muted { color: #cdbf9f; font-size: 0.92em; }
+.nt-card-used { border-color: #2f5d3e; }
+.nt-card-locked { opacity: 0.6; }
+.nt-card.ui-dragging { opacity: 0.35; }
+.nt-card-actions, .nt-lens-tok { display: flex; gap: 8px; align-items: stretch; }
+.nt-grip { flex: none; min-width: 44px; min-height: 44px; border: 1px solid #d4af37; border-radius: 6px; background: #2b2318; color: #f3d98b; font-size: 1.3em; cursor: grab; touch-action: none; }
+.nt-grip:active { cursor: grabbing; }
+.nt-pick { flex: 1; min-height: 44px; padding: 8px 12px; border: 1px solid #5c4928; border-radius: 6px; background: #14110e; color: #e8e0d5; font: inherit; cursor: pointer; }
+.nt-pick[aria-pressed="true"] { border-color: #d4af37; background: rgba(212, 175, 55, 0.2); color: #fff2b2; font-weight: bold; }
+.nt-grip:focus-visible, .nt-pick:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+.nt-lenses { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.nt-lens-tok { flex: 1 1 200px; }
+.nt-tube-slot { margin: 12px 0; padding: 18px 14px; border: 2px dashed #d4af37; border-radius: 8px; text-align: center; color: #cdbf9f; background: rgba(20, 17, 14, 0.7); }
+.nt-tube-slot.ui-drop-hover { background: rgba(212, 175, 55, 0.28); border-style: solid; }
+.nt-body > p:first-child { margin-top: 4px; }
+
+/* Φάντασμα σύρσιμου (προστίθεται στο body, εκτός .cx-workbench) */
+.ui-drag-ghost { position: fixed; z-index: 100000; pointer-events: none; opacity: 0.92; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7); transform: rotate(-2deg); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .ui-drag-ghost { transform: none; } }
+@media (max-width: 600px) {
+  .nt-slot { flex-basis: 100%; }
+  .nt-seg { gap: 6px; }
+  .nt-pill { flex: 1 1 100%; }
+}
