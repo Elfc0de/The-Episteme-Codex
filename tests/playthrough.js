@@ -107,6 +107,14 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   const finalVars = await vars();
   check('Δεν υπάρχει $score στο state', !('score' in finalVars), Object.keys(finalVars).join(','));
   check('Δεν εμφανίζεται Αξιοπιστία/Βαθμίδα στη sidebar', !/Αξιοπιστία|Βαθμίδα/.test(ui));
+  // Πολιτική ιστορικού: χωρίς Back/Forward/Undo
+  check('Δεν υπάρχουν κουμπιά Back/Forward', (await page.locator('#history-backward, #history-forward').count()) === 0);
+  await page.evaluate(() => SugarCube.Engine.play('Case1_Desk')); await page.waitForTimeout(150);
+  await page.evaluate(() => SugarCube.Engine.play('Case1_Table')); await page.waitForTimeout(150);
+  check('Το ιστορικό κρατά μόνο την τρέχουσα στιγμή', (await page.evaluate(() => SugarCube.State.size)) === 1);
+  await page.evaluate(() => { try { SugarCube.Engine.backward(); } catch (e) {} }); await page.waitForTimeout(150);
+  check('Το Engine.backward() δεν γυρίζει πίσω', (await pname()) === 'Case1_Table');
+  check('Saves και Restart παραμένουν', (await page.locator('#menu-item-saves').count()) === 1 && (await page.locator('#menu-item-restart').count()) === 1);
   check('Χωρίς σφάλματα JS στο console', errors.length === 0, errors.join(' | '));
   await browser.close();
   const failed = results.filter(r => !r.ok);

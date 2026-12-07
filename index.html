@@ -472,7 +472,13 @@ a:hover {
 .case-locked:hover { transform: none; border-color: #4a3d2c; box-shadow: none; }
 .case-locked:hover .case-banner { transform: none; }
 .case-lock-note { color: #a89882; font-size: 0.9em; }
-</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="Start" tags="" position="700,275" size="100,100">!! THE EPISTEME CODEX
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* === Πολιτική ιστορικού ===
+   Ο παίκτης δεν μπορεί να γυρίσει πίσω (Back/Forward/Undo): μετά τη δήλωση πρόβλεψης και την
+   παρατήρηση δεν αλλάζει η αρχική δέσμευση. Το ιστορικό κρατά μόνο την τρέχουσα στιγμή.
+   Τα Saves και το Restart μένουν διαθέσιμα. */
+Config.history.maxStates = 1;
+Config.history.controls = false;
+</script><tw-passagedata pid="1" name="Start" tags="" position="700,275" size="100,100">!! THE EPISTEME CODEX
 //Αποκρυπτογραφώντας τις Πλάνες από τον Γαλιλαίο στο Σήμερα//
 
 &lt;div class=&quot;codex-box&quot;&gt;
