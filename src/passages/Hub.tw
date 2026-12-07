@@ -8,7 +8,7 @@
     <div class="case-body">
       <div class="case-era">ΦΑΚΕΛΟΣ 01 • 17ος ΑΙΩΝΑΣ</div>
       <div class="case-title">[[Γαλιλαίος: Αυθεντία vs Παρατήρηση ->Case1_Desk]]</div>
-      <div class="case-desc">Όταν το τηλεσκόπιο συγκρούεται με το «έτσι γράφουν τα βιβλία». <<if $artGalileo>><br><span style="color:#7ed957;">✅ Ολοκληρώθηκε</span><</if>></div>
+      <div class="case-desc">Όταν το τηλεσκόπιο συγκρούεται με το «έτσι γράφουν τα βιβλία». <<if setup.Codex.did("a_c1_completed")>><br><span style="color:#7ed957;">✅ Ολοκληρώθηκε</span><</if>></div>
     </div>
   </div>
 

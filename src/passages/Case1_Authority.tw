@@ -1,4 +1,4 @@
-<<set $c1Flaw = "authority">>
+<<run setup.Codex.logActivity("case1", "a_c1_debate_authority", "Αντιπαράθεση", "Επικαλέστηκες την αυθεντία του Κοπέρνικου και των μαθηματικών ως επιχείρημα.")>>
 <div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Η Παγίδα της Αντι-Αυθεντίας</div>
 
 <div class="codex-box">
@@ -15,7 +15,7 @@
 <strong>🔍 Γνωστική Συνέπεια:</strong> Το να απορρίπτεις μια παλιά αυθεντία επικαλούμενος απλώς μια νεότερη αυθεντία είναι η ίδια λογική πλάνη (<em>Argumentum ad Verecundiam</em>). Η επιστήμη δεν κερδίζει με ονόματα, αλλά με ελεγχόμενη μέθοδο.
 </div>
 
-<<if $c1Calibrated>>
+<<if setup.Codex.hasEvidence("ev_c1_terrestrial")>>
   <div class="codex-btn">[[↩️ Αναθεώρηση: Παρουσίασε τη βαθμονόμηση του τηλεσκοπίου->Case1_Debate]]</div>
 <<else>>
   <div class="codex-btn">[[🔭 Αναθεώρηση στρατηγικής: Πήγαινε στο Τραπέζι Πειραμάτων για να ελέγξεις τον φακό->Case1_Table]]</div>

@@ -1,7 +1,7 @@
 <<nobr>>
 <div class="station-nav">
   <div class="station-tabs">
-    <<if $returnCase is "Case1_Table">>
+    <<if $codex.nav.returnTo is "Case1_Table">>
       [[↩️ Επιστροφή στο Τραπέζι Πειραμάτων->Case1_Table]]
     <<else>>
       [[↩️ Επιστροφή στο Γραφείο->Case1_Desk]]
@@ -15,10 +15,10 @@
 <div class="scene-stage">
   <img src="images/library_shelves.jpg" alt="Ράφια Βιβλιοθήκης">
 
-  <div @class="'pin' + ($c1TheoryRead ? ' done' : '')" style="top: 18%; left: 33%;">
+  <div @class="'pin' + (setup.Codex.did('a_c1_library') ? ' done' : '')" style="top: 18%; left: 33%;">
     <span class="pin-label">Φάκελος I: Γαλιλαίος (Σχεδιάγραμμα & Πηγές)</span>
     <<link "📖">>
-      <<set $c1TheoryRead = true>>
+      <<run setup.Codex.logActivity("case1", "a_c1_library", "Βιβλιοθήκη", "Μελέτησες στη Βιβλιοθήκη το σχεδιάγραμμα για τη βαθμονόμηση του οργάνου και τις πηγές του.")>>
       <<run
         Dialog.setup("Φάκελος I: Γαλιλαίος — Οπτικοποίηση & Βιβλιογραφία", "codex-dialog");
         Dialog.wiki(`

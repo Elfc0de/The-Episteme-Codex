@@ -366,3 +366,37 @@ a:hover {
 .case-locked:hover { transform: none; border-color: #4a3d2c; box-shadow: none; }
 .case-locked:hover .case-banner { transform: none; }
 .case-lock-note { color: #a89882; font-size: 0.9em; }
+
+/* === SIDEBAR: ΜΕΝΟΥ CODEX === */
+.sb-avatar { font-size: 2.2em; text-align: center; }
+.sb-name { text-align: center; font-weight: bold; color: #d4af37; word-break: break-word; }
+.sidebar-menu { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.sidebar-menu button {
+  display: block; width: 100%; text-align: left;
+  padding: 8px 10px; background: #2b2318; border: 1px solid #d4af37; border-radius: 4px;
+  color: #f3e6c8; font-family: inherit; font-size: 0.95em; cursor: pointer;
+}
+.sidebar-menu button:hover { background: #473822; }
+.sidebar-menu button:focus-visible, .cx-copy:focus-visible, .codex-notice + button:focus-visible {
+  outline: 3px solid #fff2b2; outline-offset: 2px;
+}
+
+/* === ΕΝΗΜΕΡΩΣΗ ΔΙΑΦΑΝΕΙΑΣ (Start) === */
+.codex-notice { font-size: 0.95em; }
+.codex-notice p { margin: 0.5em 0; }
+
+/* === PANELS ΤΟΥ CODEX (μέσα σε dialog) === */
+#ui-dialog-body.codex-dialog .cx-muted { color: #5a4a33; font-size: 0.92em; }
+#ui-dialog-body.codex-dialog .cx-sub { margin: 16px 0 6px; color: #6b2d2c; font-family: 'Cinzel', serif; letter-spacing: 1px; }
+#ui-dialog-body.codex-dialog .cx-card { background: #ebe0c7; border-left: 3px solid #8b6b2e; border-radius: 3px; padding: 10px 14px; margin: 10px 0; }
+#ui-dialog-body.codex-dialog .cx-card-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+#ui-dialog-body.codex-dialog .cx-tag { background: #8b6b2e; color: #fff8e6; border-radius: 10px; padding: 1px 10px; font-size: 0.8em; }
+#ui-dialog-body.codex-dialog .cx-row { margin: 6px 0 0; font-size: 0.92em; }
+#ui-dialog-body.codex-dialog .cx-label { font-weight: bold; color: #4a3512; }
+#ui-dialog-body.codex-dialog .cx-old { color: #5a4a33; font-size: 0.9em; margin: 4px 0; }
+#ui-dialog-body.codex-dialog .cx-locked { color: #7a6a52; font-size: 0.9em; margin: 4px 0; }
+#ui-dialog-body.codex-dialog .cx-log { padding-left: 22px; }
+#ui-dialog-body.codex-dialog .cx-log li { margin: 6px 0; }
+#ui-dialog-body.codex-dialog .cx-cat { display: inline-block; background: #8b6b2e; color: #fff8e6; border-radius: 10px; padding: 0 9px; font-size: 0.78em; margin-right: 4px; }
+#ui-dialog-body.codex-dialog .cx-copy { margin-top: 12px; padding: 8px 14px; background: #2b2318; color: #f3e6c8; border: 1px solid #8b6b2e; border-radius: 4px; cursor: pointer; font-family: inherit; }
+

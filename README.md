@@ -29,3 +29,17 @@
 
 Το `index.html` μπορεί ακόμα να ανοίξει στο Twine (Library → Import), αλλά από εδώ και πέρα
 το `src/` είναι η πηγή αλήθειας. Αν αλλάξεις κάτι στο Twine, πρέπει να περαστεί και στο `src/`.
+
+## Πυρήνας Codex (`setup.Codex`)
+
+| Κλήση | Τι κάνει |
+|---|---|
+| `collect(evId)` | Προσθέτει τεκμήριο και καταγράφει την ενέργεια (μία φορά) |
+| `hasEvidence(evId)` | Έλεγχος αν το τεκμήριο έχει συλλεχθεί |
+| `grantTool(toolId)` / `hasTool(toolId)` | Παραχώρηση και έλεγχος εργαλείου |
+| `logActivity(caseId, id, category, text, repeatable)` | Εγγραφή στο Activity Log (μία φορά ανά `id`, εκτός αν `repeatable`) |
+| `did(id)` | Έλεγχος αν έχει καταγραφεί ένα ορόσημο |
+| `recordEntry(caseId, type, text, id)` | Καταγραφή στο Ημερολόγιο· ίδιο `id` = νέα έκδοση, οι παλιές μένουν |
+| `openPanel('journal' \| 'evidence' \| 'tools' \| 'log')` | Ανοίγει το αντίστοιχο panel |
+
+Νέα τεκμήρια και εργαλεία προστίθενται μόνο στο `catalog` του `src/story.js`.

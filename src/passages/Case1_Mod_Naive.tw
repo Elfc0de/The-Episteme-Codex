@@ -1,4 +1,4 @@
-<<set $c1ModFlaw = true>>
+<<run setup.Codex.logActivity("case1", "a_c1_modern_naive", "Σύγχρονη εφαρμογή", "Ανέβασες το βίντεο ως story χωρίς να ελέγξεις την προέλευσή του.")>>
 <div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Η Παγίδα της Οθόνης (Αφελής Εμπειρισμός)</div>
 
 <div class="codex-box">

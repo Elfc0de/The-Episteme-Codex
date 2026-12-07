@@ -472,12 +472,381 @@ a:hover {
 .case-locked:hover { transform: none; border-color: #4a3d2c; box-shadow: none; }
 .case-locked:hover .case-banner { transform: none; }
 .case-lock-note { color: #a89882; font-size: 0.9em; }
+
+/* === SIDEBAR: ΜΕΝΟΥ CODEX === */
+.sb-avatar { font-size: 2.2em; text-align: center; }
+.sb-name { text-align: center; font-weight: bold; color: #d4af37; word-break: break-word; }
+.sidebar-menu { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.sidebar-menu button {
+  display: block; width: 100%; text-align: left;
+  padding: 8px 10px; background: #2b2318; border: 1px solid #d4af37; border-radius: 4px;
+  color: #f3e6c8; font-family: inherit; font-size: 0.95em; cursor: pointer;
+}
+.sidebar-menu button:hover { background: #473822; }
+.sidebar-menu button:focus-visible, .cx-copy:focus-visible, .codex-notice + button:focus-visible {
+  outline: 3px solid #fff2b2; outline-offset: 2px;
+}
+
+/* === ΕΝΗΜΕΡΩΣΗ ΔΙΑΦΑΝΕΙΑΣ (Start) === */
+.codex-notice { font-size: 0.95em; }
+.codex-notice p { margin: 0.5em 0; }
+
+/* === PANELS ΤΟΥ CODEX (μέσα σε dialog) === */
+#ui-dialog-body.codex-dialog .cx-muted { color: #5a4a33; font-size: 0.92em; }
+#ui-dialog-body.codex-dialog .cx-sub { margin: 16px 0 6px; color: #6b2d2c; font-family: 'Cinzel', serif; letter-spacing: 1px; }
+#ui-dialog-body.codex-dialog .cx-card { background: #ebe0c7; border-left: 3px solid #8b6b2e; border-radius: 3px; padding: 10px 14px; margin: 10px 0; }
+#ui-dialog-body.codex-dialog .cx-card-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+#ui-dialog-body.codex-dialog .cx-tag { background: #8b6b2e; color: #fff8e6; border-radius: 10px; padding: 1px 10px; font-size: 0.8em; }
+#ui-dialog-body.codex-dialog .cx-row { margin: 6px 0 0; font-size: 0.92em; }
+#ui-dialog-body.codex-dialog .cx-label { font-weight: bold; color: #4a3512; }
+#ui-dialog-body.codex-dialog .cx-old { color: #5a4a33; font-size: 0.9em; margin: 4px 0; }
+#ui-dialog-body.codex-dialog .cx-locked { color: #7a6a52; font-size: 0.9em; margin: 4px 0; }
+#ui-dialog-body.codex-dialog .cx-log { padding-left: 22px; }
+#ui-dialog-body.codex-dialog .cx-log li { margin: 6px 0; }
+#ui-dialog-body.codex-dialog .cx-cat { display: inline-block; background: #8b6b2e; color: #fff8e6; border-radius: 10px; padding: 0 9px; font-size: 0.78em; margin-right: 4px; }
+#ui-dialog-body.codex-dialog .cx-copy { margin-top: 12px; padding: 8px 14px; background: #2b2318; color: #f3e6c8; border: 1px solid #8b6b2e; border-radius: 4px; cursor: pointer; font-family: inherit; }
+
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">/* === Πολιτική ιστορικού ===
    Ο παίκτης δεν μπορεί να γυρίσει πίσω (Back/Forward/Undo): μετά τη δήλωση πρόβλεψης και την
    παρατήρηση δεν αλλάζει η αρχική δέσμευση. Το ιστορικό κρατά μόνο την τρέχουσα στιγμή.
    Τα Saves και το Restart μένουν διαθέσιμα. */
 Config.history.maxStates = 1;
 Config.history.controls = false;
+
+/* === The Episteme Codex: πυρήνας ===
+   setup.Codex.catalog  : αμετάβλητος κατάλογος (τεκμήρια, εργαλεία) — δεν αποθηκεύεται στα Saves.
+   State.variables.codex: μεταβλητό state του παίκτη ($codex) — αποθηκεύεται με Save/Load.
+   Κανόνες:
+   - Κάθε τεκμήριο, εργαλείο και ορόσημο έχει σταθερό id και καταγράφεται μία φορά (ασφαλές σε επανεμφάνιση passage).
+   - Δεν υπάρχει βαθμός ή κρυφό προφίλ: το Activity Log δείχνει μόνο πραγματικές ενέργειες.
+   - Τα ορόσημα της έρευνας ΕΙΝΑΙ οι εγγραφές του Activity Log (did(id)), όχι ξεχωριστά flags. */
+setup.Codex = (function () {
+  'use strict';
+
+  function deepFreeze(o) {
+    Object.keys(o).forEach(function (k) { if (o[k] && typeof o[k] === 'object') { deepFreeze(o[k]); } });
+    return Object.freeze(o);
+  }
+
+  var JOURNAL_SECTIONS = [
+    ['hypotheses', 'Υποθέσεις'],
+    ['predictions', 'Προβλέψεις'],
+    ['observations', 'Παρατηρήσεις'],
+    ['conclusions', 'Συμπεράσματα']
+  ];
+
+  var catalog = deepFreeze({
+    cases: {
+      case1: { id: 'case1', title: 'Φάκελος I: Γαλιλαίος (Πάδοβα, 1610)' }
+    },
+    evidence: {
+      ev_c1_letter: {
+        id: 'ev_c1_letter', caseId: 'case1', type: 'Έγγραφο',
+        title: 'Επιστολή του Cesare Cremonini',
+        origin: 'Επινοημένη επιστολή (μυθοπλαστική προσομοίωση) που αποδίδει την ένσταση των φυσικών φιλοσόφων της εποχής.',
+        conditions: 'Γράφεται πριν από οποιαδήποτε κοινή δοκιμή του οργάνου.',
+        limits: 'Εκφράζει μια ένσταση για το όργανο· δεν περιέχει παρατηρήσεις για τον Δία.',
+        logCategory: 'Έρευνα', logText: 'Διάβασες την επιστολή του Cremonini.'
+      },
+      ev_c1_notes: {
+        id: 'ev_c1_notes', caseId: 'case1', type: 'Καταγραφή',
+        title: 'Σημειωματάριο παρατηρήσεων του Γαλιλαίου',
+        origin: 'Αναπαράσταση σημειώσεων με βάση τις παρατηρήσεις του Ιανουαρίου 1610 (μυθοπλαστική προσομοίωση).',
+        conditions: 'Επτά διαδοχικές νύχτες, με το ίδιο όργανο και τον ίδιο παρατηρητή.',
+        limits: 'Μία μόνο πηγή παρατήρησης, χωρίς ανεξάρτητο έλεγχο· περιέχει και την ερμηνεία του παρατηρητή.',
+        logCategory: 'Έρευνα', logText: 'Διάβασες το σημειωματάριο παρατηρήσεων του Γαλιλαίου.'
+      },
+      ev_c1_terrestrial: {
+        id: 'ev_c1_terrestrial', caseId: 'case1', type: 'Δοκιμή',
+        title: 'Δοκιμή του τηλεσκοπίου σε επίγειο στόχο',
+        origin: 'Επινοημένη δοκιμή στο καμπαναριό της Πάδοβας (μυθοπλαστική προσομοίωση).',
+        conditions: 'Επίγειος στόχος που ελέγχεται και από κοντά· ο βοηθός επιβεβαίωσε την επιγραφή «M·D·C·X» και τη ρωγμή στο τρίτο τόξο.',
+        limits: 'Δείχνει ότι ο φακός δεν επινοεί λεπτομέρειες σε έναν επίγειο στόχο. Δεν αποδεικνύει από μόνη της ότι τα σημεία γύρω από τον Δία είναι ουράνια σώματα.',
+        logCategory: 'Εργαστήριο', logText: 'Δοκίμασες το τηλεσκόπιο σε επίγειο στόχο (καμπαναριό)· η επιγραφή επαληθεύτηκε από κοντά.'
+      }
+    },
+    tools: {
+      tool_galileo_calibration: {
+        id: 'tool_galileo_calibration', caseId: 'case1', icon: '🔭',
+        name: 'Τηλεσκόπιο Παρατήρησης',
+        title: 'Κανόνας Βαθμονόμησης (Γαλιλαίος, 1610)',
+        when: 'Όταν κάποιος επικαλείται είτε τυφλή αυθεντία (τίτλους, ονόματα) είτε «γυμνές» παρατηρήσεις χωρίς έλεγχο της μεθόδου.',
+        question: '«Έχει δοκιμαστεί η μέθοδος ή το όργανο σε ανεξάρτητα επαληθεύσιμες συνθήκες;»'
+      }
+    }
+  });
+
+  /* ---------- State ---------- */
+  function newCase() {
+    return { evidence: [], journal: { hypotheses: [], predictions: [], observations: [], conclusions: [] } };
+  }
+  function newState() {
+    return {
+      v: 1,
+      profile: { alias: '', avatar: '🕵️‍♂️', transparencyAccepted: false },
+      activeCase: 'case1',
+      nav: { returnTo: 'Case1_Desk' },
+      tools: [],
+      cases: { case1: newCase() },
+      activityLog: [],
+      seq: 0
+    };
+  }
+  function st() { return State.variables.codex; }
+  function cs(caseId) {
+    var s = st();
+    if (!s.cases[caseId]) { s.cases[caseId] = newCase(); }
+    return s.cases[caseId];
+  }
+
+  /* ---------- Activity Log ---------- */
+  function did(id) {
+    return st().activityLog.some(function (e) { return e.id === id; });
+  }
+  /* repeatable=false: καταγράφεται μία φορά ανά id. repeatable=true: κάθε φορά, με αριθμό έκδοσης (rev). */
+  function logActivity(caseId, id, category, text, repeatable) {
+    var s = st();
+    if (!repeatable && did(id)) { return false; }
+    var rev = s.activityLog.filter(function (e) { return e.id === id; }).length + 1;
+    s.seq += 1;
+    var entry = { n: s.seq, id: id, caseId: caseId, category: category, text: text };
+    if (repeatable) { entry.rev = rev; }
+    s.activityLog.push(entry);
+    return true;
+  }
+
+  /* ---------- Evidence ---------- */
+  function evidenceDef(evId) {
+    var def = catalog.evidence[evId];
+    if (!def) { throw new Error('Άγνωστο τεκμήριο: ' + evId); }
+    return def;
+  }
+  function hasEvidence(evId) {
+    return cs(evidenceDef(evId).caseId).evidence.indexOf(evId) !== -1;
+  }
+  function addEvidence(evId) {
+    var def = evidenceDef(evId);
+    var list = cs(def.caseId).evidence;
+    if (list.indexOf(evId) !== -1) { return false; }
+    list.push(evId);
+    return true;
+  }
+  /* Προσθήκη τεκμηρίου + καταγραφή ενέργειας (ασφαλές σε επαναλαμβανόμενη κλήση). */
+  function collect(evId) {
+    var def = evidenceDef(evId);
+    var added = addEvidence(evId);
+    if (added) { logActivity(def.caseId, 'got_' + evId, def.logCategory, def.logText); }
+    return added;
+  }
+
+  /* ---------- Tools ---------- */
+  function toolDef(toolId) {
+    var def = catalog.tools[toolId];
+    if (!def) { throw new Error('Άγνωστο εργαλείο: ' + toolId); }
+    return def;
+  }
+  function hasTool(toolId) { return st().tools.indexOf(toolId) !== -1; }
+  function grantTool(toolId) {
+    var def = toolDef(toolId);
+    if (hasTool(toolId)) { return false; }
+    st().tools.push(toolId);
+    logActivity(def.caseId, 'got_' + toolId, 'Εργαλείο', 'Απέκτησες το εργαλείο «' + def.name + '».');
+    return true;
+  }
+
+  /* ---------- Journal ---------- */
+  /* Κάθε αναθεώρηση ίδιου id προστίθεται ως νέα έκδοση· οι παλιές διατηρούνται. */
+  function recordEntry(caseId, type, text, id) {
+    var j = cs(caseId).journal;
+    if (!j[type]) { throw new Error('Άγνωστος τύπος καταγραφής: ' + type); }
+    var s = st();
+    var rev = j[type].filter(function (e) { return e.id === id; }).length + 1;
+    s.seq += 1;
+    j[type].push({ n: s.seq, id: id, rev: rev, text: text });
+    return rev;
+  }
+
+  /* ---------- Προφίλ ---------- */
+  function displayName() {
+    var a = String(st().profile.alias || '').trim();
+    return a || 'Ερευνητής';
+  }
+  function acceptTransparency() { st().profile.transparencyAccepted = true; }
+
+  function counts() {
+    var s = st();
+    var ev = 0;
+    Object.keys(s.cases).forEach(function (k) { ev += s.cases[k].evidence.length; });
+    return { evidence: ev, tools: s.tools.length, log: s.activityLog.length };
+  }
+
+  /* ---------- Κείμενο καταγραφής (για αντιγραφή/ανατροφοδότηση) ---------- */
+  function logAsText() {
+    var s = st();
+    var lines = ['The Episteme Codex — Καταγραφή ενεργειών'];
+    if (String(s.profile.alias || '').trim()) { lines.push('Ψευδώνυμο: ' + displayName()); }
+    s.activityLog.forEach(function (e, i) {
+      lines.push((i + 1) + '. [' + e.category + '] ' + e.text + (e.rev && e.rev > 1 ? ' (έκδοση ' + e.rev + ')' : ''));
+    });
+    return lines.join('\n');
+  }
+
+  /* ---------- Panels (dialogs) ---------- */
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+  function openDialog(title, node) {
+    Dialog.setup(title, 'codex-dialog');
+    Dialog.body().appendChild(node);
+    Dialog.open();
+  }
+  function emptyNote(text) { return h('p', 'cx-muted', text); }
+
+  function panelJournal() {
+    var root = h('div', 'cx-panel');
+    root.appendChild(h('p', 'cx-muted', 'Εδώ κρατάς τις υποθέσεις, τις προβλέψεις, τις παρατηρήσεις και τα συμπεράσματά σου. Όταν αλλάζεις γνώμη, η παλιά εκδοχή παραμένει ορατή.'));
+    var j = cs(st().activeCase).journal;
+    JOURNAL_SECTIONS.forEach(function (sec) {
+      var entries = j[sec[0]];
+      root.appendChild(h('h4', 'cx-sub', sec[1]));
+      if (!entries.length) { root.appendChild(emptyNote('Δεν υπάρχει ακόμη καταγραφή.')); return; }
+      var ids = [];
+      entries.forEach(function (e) { if (ids.indexOf(e.id) === -1) { ids.push(e.id); } });
+      ids.forEach(function (id) {
+        var versions = entries.filter(function (e) { return e.id === id; });
+        var latest = versions[versions.length - 1];
+        var card = h('div', 'cx-card');
+        card.appendChild(h('div', null, latest.text));
+        if (versions.length > 1) {
+          var d = h('details');
+          d.appendChild(h('summary', null, 'Προηγούμενες εκδοχές (' + (versions.length - 1) + ')'));
+          versions.slice(0, -1).forEach(function (v) { d.appendChild(h('p', 'cx-old', 'Έκδοση ' + v.rev + ': ' + v.text)); });
+          card.appendChild(d);
+        }
+        root.appendChild(card);
+      });
+    });
+    return root;
+  }
+
+  function panelEvidence() {
+    var root = h('div', 'cx-panel');
+    root.appendChild(h('p', 'cx-muted', 'Κάθε τεκμήριο έχει προέλευση, συνθήκες και όρια. Ένα τεκμήριο δεν είναι «σωστό» ή «λάθος» από μόνο του· αποκτά σημασία σε σχέση με έναν συγκεκριμένο ισχυρισμό.'));
+    var any = false;
+    Object.keys(catalog.evidence).forEach(function (evId) {
+      if (!hasEvidence(evId)) { return; }
+      any = true;
+      var def = catalog.evidence[evId];
+      var card = h('div', 'cx-card');
+      var head = h('div', 'cx-card-head');
+      head.appendChild(h('strong', null, def.title));
+      head.appendChild(h('span', 'cx-tag', def.type));
+      card.appendChild(head);
+      [['Προέλευση', def.origin], ['Συνθήκες', def.conditions], ['Όρια', def.limits]].forEach(function (row) {
+        var p = h('p', 'cx-row');
+        p.appendChild(h('span', 'cx-label', row[0] + ': '));
+        p.appendChild(document.createTextNode(row[1]));
+        card.appendChild(p);
+      });
+      root.appendChild(card);
+    });
+    if (!any) { root.appendChild(emptyNote('Δεν έχεις συλλέξει ακόμη τεκμήρια. Εξέτασε τα αντικείμενα του Γραφείου και του Εργαστηρίου.')); }
+    return root;
+  }
+
+  function panelTools() {
+    var root = h('div', 'cx-panel');
+    root.appendChild(h('p', 'cx-muted', 'Τα εργαλεία είναι ερωτήματα και τρόποι ελέγχου που κερδίζεις από την έρευνά σου. Δεν αποτελούν τεκμήρια.'));
+    var any = false;
+    Object.keys(catalog.tools).forEach(function (toolId) {
+      if (!hasTool(toolId)) { return; }
+      any = true;
+      var def = catalog.tools[toolId];
+      var card = h('div', 'cx-card');
+      card.appendChild(h('strong', null, def.icon + ' ' + def.name));
+      card.appendChild(h('div', 'cx-muted', def.title));
+      var p1 = h('p', 'cx-row'); p1.appendChild(h('span', 'cx-label', 'Πότε το χρησιμοποιείς: ')); p1.appendChild(document.createTextNode(def.when)); card.appendChild(p1);
+      var p2 = h('p', 'cx-row'); p2.appendChild(h('span', 'cx-label', 'Ερώτηση-κλειδί: ')); p2.appendChild(h('em', null, def.question)); card.appendChild(p2);
+      root.appendChild(card);
+    });
+    if (!any) { root.appendChild(emptyNote('Δεν έχεις αποκτήσει ακόμη εργαλείο.')); }
+    [2, 3, 4].forEach(function (n) { root.appendChild(h('p', 'cx-locked', '🔒 Φάκελος ' + n + ': δεν έχει ανοίξει ακόμη')); });
+    return root;
+  }
+
+  function copyText(text, btn) {
+    function done(ok) { btn.textContent = ok ? '✔ Αντιγράφηκε' : 'Η αντιγραφή απέτυχε'; }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  }
+
+  function panelLog() {
+    var root = h('div', 'cx-panel');
+    root.appendChild(h('p', 'cx-muted', 'Η καταγραφή δείχνει τι έκανες στην έρευνά σου. Δεν υπάρχει βαθμός, ζωές ή προφίλ.'));
+    var log = st().activityLog;
+    if (!log.length) {
+      root.appendChild(emptyNote('Δεν έχεις κάνει ακόμη κάποια ενέργεια.'));
+      return root;
+    }
+    var ol = h('ol', 'cx-log');
+    log.forEach(function (e) {
+      var li = h('li');
+      li.appendChild(h('span', 'cx-cat', e.category));
+      li.appendChild(document.createTextNode(' ' + e.text + (e.rev && e.rev > 1 ? ' (έκδοση ' + e.rev + ')' : '')));
+      ol.appendChild(li);
+    });
+    root.appendChild(ol);
+    var btn = h('button', 'cx-copy', 'Αντιγραφή καταγραφής');
+    btn.type = 'button';
+    btn.addEventListener('click', function () { copyText(logAsText(), btn); });
+    root.appendChild(btn);
+    return root;
+  }
+
+  var PANELS = {
+    journal: ['Ερευνητικό Ημερολόγιο', panelJournal],
+    evidence: ['Τεκμήρια', panelEvidence],
+    tools: ['Εργαλεία', panelTools],
+    log: ['Καταγραφή Ενεργειών', panelLog]
+  };
+  function openPanel(name) {
+    var p = PANELS[name];
+    if (!p) { throw new Error('Άγνωστο panel: ' + name); }
+    openDialog(p[0], p[1]());
+  }
+
+  return {
+    catalog: catalog,
+    newState: newState,
+    did: did, logActivity: logActivity,
+    hasEvidence: hasEvidence, addEvidence: addEvidence, collect: collect,
+    hasTool: hasTool, grantTool: grantTool,
+    recordEntry: recordEntry,
+    displayName: displayName, acceptTransparency: acceptTransparency,
+    counts: counts, logAsText: logAsText,
+    openPanel: openPanel
+  };
+}());
+
+/* <<codexName>>: εμφανίζει το ψευδώνυμο ως απλό κείμενο (χωρίς HTML και χωρίς wiki markup). */
+Macro.add('codexName', {
+  handler: function () {
+    this.output.appendChild(document.createTextNode(setup.Codex.displayName()));
+  }
+});
 </script><tw-passagedata pid="1" name="Start" tags="" position="700,275" size="100,100">!! THE EPISTEME CODEX
 //Αποκρυπτογραφώντας τις Πλάνες από τον Γαλιλαίο στο Σήμερα//
 
@@ -485,57 +854,42 @@ Config.history.controls = false;
 Καλώς ήρθες στο Κεντρικό Αρχείο. Τέσσερις σφραγισμένοι φάκελοι σε περιμένουν. Κάθε ένας κρύβει ένα ιστορικό δίλημμα που άλλαξε τον τρόπο που σκεφτόμαστε — και μια σύγχρονη πλάνη που πρέπει να αποδομήσεις.
 &lt;/div&gt;
 
-**Όνομα Ερευνητή:**
-&lt;&lt;textbox &quot;$name&quot; &quot;&quot;&gt;&gt;
+&lt;strong&gt;Ψευδώνυμο Ερευνητή (προαιρετικό):&lt;/strong&gt;
+&lt;&lt;textbox &quot;$codex.profile.alias&quot; &quot;&quot;&gt;&gt;
+//Μη γράψεις το πραγματικό σου ονοματεπώνυμο.//
 
-**Επίλεξε το Avatar σου:**
-&lt;&lt;radiobutton &quot;$avatar&quot; &quot;🕵️‍♂️&quot; checked&gt;&gt; 🕵️‍♂️ Ερευνητής Αρχείου
-&lt;&lt;radiobutton &quot;$avatar&quot; &quot;🕵️‍♀️&quot;&gt;&gt; 🕵️‍♀️ Ερευνήτρια Αρχείου
-&lt;&lt;radiobutton &quot;$avatar&quot; &quot;🦉&quot;&gt;&gt; 🦉 Αρχειονόμος της Νύχτας
-&lt;&lt;radiobutton &quot;$avatar&quot; &quot;📜&quot;&gt;&gt; 📜 Αποκρυπτογράφος
+&lt;strong&gt;Επίλεξε το Avatar σου:&lt;/strong&gt;
+&lt;&lt;radiobutton &quot;$codex.profile.avatar&quot; &quot;🕵️‍♂️&quot; checked&gt;&gt; 🕵️‍♂️ Ερευνητής Αρχείου
+&lt;&lt;radiobutton &quot;$codex.profile.avatar&quot; &quot;🕵️‍♀️&quot;&gt;&gt; 🕵️‍♀️ Ερευνήτρια Αρχείου
+&lt;&lt;radiobutton &quot;$codex.profile.avatar&quot; &quot;🦉&quot;&gt;&gt; 🦉 Αρχειονόμος της Νύχτας
+&lt;&lt;radiobutton &quot;$codex.profile.avatar&quot; &quot;📜&quot;&gt;&gt; 📜 Αποκρυπτογράφος
 
-[[Είσοδος στο Γραφείο Ερευνητή -&gt;Hub]]</tw-passagedata><tw-passagedata pid="2" name="StoryInit" tags="" position="825,275" size="100,100">&lt;&lt;set $name = &quot;Ερευνητής&quot;&gt;&gt;
-&lt;&lt;set $avatar = &quot;🕵️&quot;&gt;&gt;
-&lt;&lt;set $artGalileo = false&gt;&gt;
-&lt;&lt;set $artHume = false&gt;&gt;
-&lt;&lt;set $artPopper = false&gt;&gt;
-&lt;&lt;set $artKuhn = false&gt;&gt;
+&lt;div class=&quot;codex-box codex-notice&quot;&gt;
+&lt;strong&gt;Πριν ξεκινήσεις&lt;/strong&gt;
 
-/* Μεταβλητές Έρευνας Φακέλου 1 */
-&lt;&lt;set $c1LetterRead = false&gt;&gt;
-&lt;&lt;set $c1NotesRead = false&gt;&gt;
-&lt;&lt;set $c1Calibrated = false&gt;&gt;
-&lt;&lt;set $c1OrreryActive = false&gt;&gt;
-&lt;&lt;set $c1TheoryRead = false&gt;&gt;
-&lt;&lt;set $c1Flaw = &quot;none&quot;&gt;&gt;
-&lt;&lt;set $c1Completed = false&gt;&gt;
-&lt;&lt;set $c1ModFlaw = false&gt;&gt;
-&lt;&lt;set $returnCase = &quot;Case1_Desk&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="StoryCaption" tags="" position="700,400" size="100,100">&lt;div class=&quot;sidebar-card&quot;&gt;
-  &lt;div style=&quot;font-size: 2.2em; text-align: center;&quot;&gt;$avatar&lt;/div&gt;
-  &lt;div style=&quot;text-align: center; font-weight: bold; color: #d4af37;&quot;&gt;$name&lt;/div&gt;
+• &lt;strong&gt;Μυθοπλαστική προσομοίωση.&lt;/strong&gt; Οι επιστολές, οι σημειώσεις και οι δοκιμές που θα συναντήσεις είναι επινοημένες και βασίζονται σε ιστορικά γεγονότα. Δεν είναι ιστορικές πηγές.
+
+• &lt;strong&gt;Καταγραφή της πορείας σου.&lt;/strong&gt; Το Codex καταγράφει τις ενέργειές σου (π.χ. «κατέγραψες πρόβλεψη πριν από τη δοκιμή») και τις δείχνει στην Καταγραφή Ενεργειών, ώστε να μπορείς να δεις και να συζητήσεις την πορεία σου. Δεν υπάρχει βαθμός, ζωές ή προφίλ.
+
+• &lt;strong&gt;Πού αποθηκεύονται τα στοιχεία.&lt;/strong&gt; Μόνο στον browser σου. Το παιχνίδι δεν στέλνει τα στοιχεία σου πουθενά. Η σελίδα φορτώνει γραμματοσειρές από τη Google και, σε ένα σημείο, ένα βίντεο YouTube· όπως σε κάθε ιστοσελίδα, οι υπηρεσίες αυτές βλέπουν τη διεύθυνση IP σου.
+&lt;/div&gt;
+
+&lt;&lt;button &quot;Κατάλαβα. Είσοδος στο Γραφείο Ερευνητή&quot;&gt;&gt;&lt;&lt;run setup.Codex.acceptTransparency()&gt;&gt;&lt;&lt;goto &quot;Hub&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
+</tw-passagedata><tw-passagedata pid="2" name="StoryInit" tags="" position="825,275" size="100,100">&lt;&lt;set $codex = setup.Codex.newState()&gt;&gt;
+</tw-passagedata><tw-passagedata pid="3" name="StoryCaption" tags="" position="700,400" size="100,100">&lt;&lt;nobr&gt;&gt;
+&lt;div class=&quot;sidebar-card&quot;&gt;
+  &lt;div class=&quot;sb-avatar&quot;&gt;&lt;&lt;print $codex.profile.avatar&gt;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sb-name&quot;&gt;&lt;&lt;codexName&gt;&gt;&lt;/div&gt;
   &lt;hr style=&quot;border-color: #3d352b;&quot;&gt;
-  &lt;strong&gt;Κειμήλια Γνώσης:&lt;/strong&gt;&lt;br&gt;
-  &lt;&lt;if $artGalileo&gt;&gt;
-    &lt;div class=&quot;sidebar-tool&quot;&gt;
-      &lt;&lt;link &quot;🔭 Τηλεσκόπιο Παρατήρησης&quot;&gt;&gt;
-        &lt;&lt;run
-          Dialog.setup(&quot;Εργαλείο: Τηλεσκόπιο Παρατήρησης&quot;, &quot;codex-dialog&quot;);
-          Dialog.wiki(`
-            &lt;h3&gt;🔭 Κανόνας Βαθμονόμησης (Γαλιλαίος, 1610)&lt;/h3&gt;
-            &lt;p&gt;&lt;strong&gt;Πότε το χρησιμοποιείς:&lt;/strong&gt; Όταν κάποιος επικαλείται είτε τυφλή αυθεντία (τίτλους, ονόματα) είτε «γυμνές» παρατηρήσεις χωρίς έλεγχο της μεθόδου.&lt;/p&gt;
-            &lt;p&gt;&lt;strong&gt;Ερώτηση-κλειδί:&lt;/strong&gt; &lt;em&gt;«Έχει δοκιμαστεί η μέθοδος ή το όργανο σε ανεξάρτητα επαληθεύσιμες συνθήκες;»&lt;/em&gt;&lt;/p&gt;
-          `);
-          Dialog.open();
-        &gt;&gt;
-      &lt;&lt;/link&gt;&gt;
-    &lt;/div&gt;
-  &lt;&lt;else&gt;&gt;
-    🔒 Φάκελος 1&lt;br&gt;
-  &lt;&lt;/if&gt;&gt;
-  &lt;&lt;if $artHume&gt;&gt;🔍 Φακός Αιτιότητας&lt;&lt;else&gt;&gt;🔒 Φάκελος 2&lt;&lt;/if&gt;&gt;&lt;br&gt;
-  &lt;&lt;if $artPopper&gt;&gt;⚖️ Κόσκινο Διαψευσιμότητας&lt;&lt;else&gt;&gt;🔒 Φάκελος 3&lt;&lt;/if&gt;&gt;&lt;br&gt;
-  &lt;&lt;if $artKuhn&gt;&gt;🌐 Πυρήνας Παραδείγματος&lt;&lt;else&gt;&gt;🔒 Φάκελος 4&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="Hub" tags="" position="825,400" size="100,100">&lt;&lt;nobr&gt;&gt;
+  &lt;div class=&quot;sidebar-menu&quot;&gt;
+    &lt;&lt;button &quot;📓 Ημερολόγιο&quot;&gt;&gt;&lt;&lt;run setup.Codex.openPanel(&quot;journal&quot;)&gt;&gt;&lt;&lt;/button&gt;&gt;
+    &lt;&lt;button `&quot;🗂️ Τεκμήρια (&quot; + setup.Codex.counts().evidence + &quot;)&quot;`&gt;&gt;&lt;&lt;run setup.Codex.openPanel(&quot;evidence&quot;)&gt;&gt;&lt;&lt;/button&gt;&gt;
+    &lt;&lt;button `&quot;🧰 Εργαλεία (&quot; + setup.Codex.counts().tools + &quot;)&quot;`&gt;&gt;&lt;&lt;run setup.Codex.openPanel(&quot;tools&quot;)&gt;&gt;&lt;&lt;/button&gt;&gt;
+    &lt;&lt;button `&quot;📜 Καταγραφή (&quot; + setup.Codex.counts().log + &quot;)&quot;`&gt;&gt;&lt;&lt;run setup.Codex.openPanel(&quot;log&quot;)&gt;&gt;&lt;&lt;/button&gt;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;&lt;/nobr&gt;&gt;
+</tw-passagedata><tw-passagedata pid="4" name="Hub" tags="" position="825,400" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.8em; margin-bottom: 5px;&quot;&gt;Γραφειο Ερευνητη&lt;/div&gt;
 &lt;p&gt;&lt;em&gt;Επίλεξε έναν σφραγισμένο Φάκελο Υπόθεσης για να ξεκινήσεις την αποκρυπτογράφηση:&lt;/em&gt;&lt;/p&gt;
 
@@ -545,7 +899,7 @@ Config.history.controls = false;
     &lt;div class=&quot;case-body&quot;&gt;
       &lt;div class=&quot;case-era&quot;&gt;ΦΑΚΕΛΟΣ 01 • 17ος ΑΙΩΝΑΣ&lt;/div&gt;
       &lt;div class=&quot;case-title&quot;&gt;[[Γαλιλαίος: Αυθεντία vs Παρατήρηση -&gt;Case1_Desk]]&lt;/div&gt;
-      &lt;div class=&quot;case-desc&quot;&gt;Όταν το τηλεσκόπιο συγκρούεται με το «έτσι γράφουν τα βιβλία». &lt;&lt;if $artGalileo&gt;&gt;&lt;br&gt;&lt;span style=&quot;color:#7ed957;&quot;&gt;✅ Ολοκληρώθηκε&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
+      &lt;div class=&quot;case-desc&quot;&gt;Όταν το τηλεσκόπιο συγκρούεται με το «έτσι γράφουν τα βιβλία». &lt;&lt;if setup.Codex.did(&quot;a_c1_completed&quot;)&gt;&gt;&lt;br&gt;&lt;span style=&quot;color:#7ed957;&quot;&gt;✅ Ολοκληρώθηκε&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
@@ -580,7 +934,7 @@ Config.history.controls = false;
 &lt;div class=&quot;codex-box&quot;&gt;
 🔒 &lt;em&gt;Μελλοντικές Επεκτάσεις Αρχείου (Προχωρημένο Επίπεδο): Φαινομενολογική Αναγωγή (Husserl) &amp; Συμμετοχική Αντικειμενοποίηση (Bourdieu).&lt;/em&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="8" name="Case1_Desk" tags="" position="825,650" size="100,100">&lt;&lt;set $returnCase = &quot;Case1_Desk&quot;&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="8" name="Case1_Desk" tags="" position="825,650" size="100,100">&lt;&lt;set $codex.nav.returnTo = &quot;Case1_Desk&quot;&gt;&gt;
 &lt;&lt;nobr&gt;&gt;
 &lt;div class=&quot;station-nav&quot;&gt;
   &lt;div class=&quot;station-tabs&quot;&gt;
@@ -591,17 +945,17 @@ Config.history.controls = false;
   &lt;/div&gt;
   &lt;div class=&quot;clue-badge&quot;&gt;
     Στοιχεία:
-    &lt;&lt;print ($c1LetterRead ? 1 : 0) + ($c1Calibrated ? 1 : 0) + ($c1TheoryRead ? 1 : 0)&gt;&gt; / 3
+    &lt;&lt;print (setup.Codex.hasEvidence(&quot;ev_c1_letter&quot;) ? 1 : 0) + (setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;) ? 1 : 0) + (setup.Codex.did(&quot;a_c1_library&quot;) ? 1 : 0)&gt;&gt; / 3
   &lt;/div&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;scene-stage&quot;&gt;
   &lt;img src=&quot;images/case1_desk.jpg&quot; alt=&quot;Γραφείο Γαλιλαίου&quot;&gt;
 
-  &lt;div @class=&quot;&#39;pin&#39; + ($c1LetterRead ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 72%; left: 21%;&quot;&gt;
+  &lt;div @class=&quot;&#39;pin&#39; + (setup.Codex.hasEvidence(&#39;ev_c1_letter&#39;) ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 72%; left: 21%;&quot;&gt;
     &lt;span class=&quot;pin-label&quot;&gt;Επιστολή C. Cremonini&lt;/span&gt;
     &lt;&lt;link &quot;✉️&quot;&gt;&gt;
-      &lt;&lt;set $c1LetterRead = true&gt;&gt;
+      &lt;&lt;run setup.Codex.collect(&quot;ev_c1_letter&quot;)&gt;&gt;
       &lt;&lt;run
         Dialog.setup(&quot;Σφραγισμένη Επιστολή — Cesare Cremonini (1610)&quot;, &quot;codex-dialog&quot;);
         Dialog.wiki(`
@@ -616,10 +970,10 @@ Config.history.controls = false;
     &lt;&lt;/link&gt;&gt;
   &lt;/div&gt;
 
-  &lt;div @class=&quot;&#39;pin&#39; + ($c1NotesRead ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 74%; left: 49%;&quot;&gt;
+  &lt;div @class=&quot;&#39;pin&#39; + (setup.Codex.hasEvidence(&#39;ev_c1_notes&#39;) ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 74%; left: 49%;&quot;&gt;
     &lt;span class=&quot;pin-label&quot;&gt;Σημειωματάριο Παρατηρήσεων&lt;/span&gt;
     &lt;&lt;link &quot;📖&quot;&gt;&gt;
-      &lt;&lt;set $c1NotesRead = true&gt;&gt;
+      &lt;&lt;run setup.Codex.collect(&quot;ev_c1_notes&quot;)&gt;&gt;
       &lt;&lt;run
         Dialog.setup(&quot;Σημειωματάριο Γαλιλαίου — Sidereus Nuncius&quot;, &quot;codex-dialog&quot;);
         Dialog.wiki(`
@@ -637,7 +991,7 @@ Config.history.controls = false;
 &lt;div class=&quot;confront-bar&quot;&gt;
   &lt;span class=&quot;confront-btn&quot;&gt;[[⚖️ Αντιπαράθεση με τον Cremonini-&gt;Case1_Debate]]&lt;/span&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="9" name="Case1_Table" tags="" position="700,775" size="100,100">&lt;&lt;set $returnCase = &quot;Case1_Table&quot;&gt;&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="9" name="Case1_Table" tags="" position="700,775" size="100,100">&lt;&lt;set $codex.nav.returnTo = &quot;Case1_Table&quot;&gt;&gt;
 &lt;&lt;nobr&gt;&gt;
 &lt;div class=&quot;station-nav&quot;&gt;
   &lt;div class=&quot;station-tabs&quot;&gt;
@@ -647,17 +1001,17 @@ Config.history.controls = false;
     [[🏛️ Hub-&gt;Hub]]
   &lt;/div&gt;
   &lt;div class=&quot;clue-badge&quot;&gt;
-    Μηχανισμός: &lt;&lt;print ($c1OrreryActive ? &quot;✅ Ενεργός&quot; : ($c1Calibrated ? &quot;⚙️ Έτοιμο για κούρδισμα&quot; : &quot;🔒 Αβαθμονόμητο&quot;))&gt;&gt;
+    Μηχανισμός: &lt;&lt;print (setup.Codex.did(&quot;a_c1_orrery&quot;) ? &quot;✅ Ενεργός&quot; : (setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;) ? &quot;⚙️ Έτοιμο για κούρδισμα&quot; : &quot;🔒 Αβαθμονόμητο&quot;))&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;scene-stage&quot;&gt;
   &lt;img src=&quot;images/case1_table.jpg&quot; alt=&quot;Τραπέζι Πειραμάτων Γαλιλαίου&quot;&gt;
 
-  &lt;div @class=&quot;&#39;pin&#39; + ($c1Calibrated ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 34%; left: 29%;&quot;&gt;
+  &lt;div @class=&quot;&#39;pin&#39; + (setup.Codex.hasEvidence(&#39;ev_c1_terrestrial&#39;) ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 34%; left: 29%;&quot;&gt;
     &lt;span class=&quot;pin-label&quot;&gt;Τηλεσκόπιο (Δοκιμή Βαθμονόμησης)&lt;/span&gt;
     &lt;&lt;link &quot;🔭&quot;&gt;&gt;
-      &lt;&lt;set $c1Calibrated = true&gt;&gt;
+      &lt;&lt;run setup.Codex.collect(&quot;ev_c1_terrestrial&quot;)&gt;&gt;
       &lt;&lt;run
         Dialog.setup(&quot;Πείραμα Βαθμονόμησης — Καμπαναριό Πάδοβας&quot;, &quot;codex-dialog&quot;);
         Dialog.wiki(`
@@ -686,11 +1040,11 @@ Config.history.controls = false;
     &lt;&lt;/link&gt;&gt;
   &lt;/div&gt;
 
-  &lt;div @class=&quot;&#39;pin&#39; + ($c1OrreryActive ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 47%; left: 82%;&quot;&gt;
+  &lt;div @class=&quot;&#39;pin&#39; + (setup.Codex.did(&#39;a_c1_orrery&#39;) ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 47%; left: 82%;&quot;&gt;
     &lt;span class=&quot;pin-label&quot;&gt;Μηχανικό Ορρέι Δία&lt;/span&gt;
     &lt;&lt;link &quot;⚙️&quot;&gt;&gt;
-      &lt;&lt;if $c1Calibrated&gt;&gt;
-        &lt;&lt;set $c1OrreryActive = true&gt;&gt;
+      &lt;&lt;if setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;)&gt;&gt;
+        &lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_orrery&quot;, &quot;Εργαστήριο&quot;, &quot;Ενεργοποίησες το μηχανικό μοντέλο του Δία.&quot;)&gt;&gt;
         &lt;&lt;run
           Dialog.setup(&quot;Μηχανικό Ορρέι — Ενεργοποίηση&quot;, &quot;codex-dialog&quot;);
           Dialog.wiki(`
@@ -717,7 +1071,7 @@ Config.history.controls = false;
 &lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="10" name="Library_Shelves" tags="" position="825,775" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;div class=&quot;station-nav&quot;&gt;
   &lt;div class=&quot;station-tabs&quot;&gt;
-    &lt;&lt;if $returnCase is &quot;Case1_Table&quot;&gt;&gt;
+    &lt;&lt;if $codex.nav.returnTo is &quot;Case1_Table&quot;&gt;&gt;
       [[↩️ Επιστροφή στο Τραπέζι Πειραμάτων-&gt;Case1_Table]]
     &lt;&lt;else&gt;&gt;
       [[↩️ Επιστροφή στο Γραφείο-&gt;Case1_Desk]]
@@ -731,10 +1085,10 @@ Config.history.controls = false;
 &lt;div class=&quot;scene-stage&quot;&gt;
   &lt;img src=&quot;images/library_shelves.jpg&quot; alt=&quot;Ράφια Βιβλιοθήκης&quot;&gt;
 
-  &lt;div @class=&quot;&#39;pin&#39; + ($c1TheoryRead ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 18%; left: 33%;&quot;&gt;
+  &lt;div @class=&quot;&#39;pin&#39; + (setup.Codex.did(&#39;a_c1_library&#39;) ? &#39; done&#39; : &#39;&#39;)&quot; style=&quot;top: 18%; left: 33%;&quot;&gt;
     &lt;span class=&quot;pin-label&quot;&gt;Φάκελος I: Γαλιλαίος (Σχεδιάγραμμα &amp; Πηγές)&lt;/span&gt;
     &lt;&lt;link &quot;📖&quot;&gt;&gt;
-      &lt;&lt;set $c1TheoryRead = true&gt;&gt;
+      &lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_library&quot;, &quot;Βιβλιοθήκη&quot;, &quot;Μελέτησες στη Βιβλιοθήκη το σχεδιάγραμμα για τη βαθμονόμηση του οργάνου και τις πηγές του.&quot;)&gt;&gt;
       &lt;&lt;run
         Dialog.setup(&quot;Φάκελος I: Γαλιλαίος — Οπτικοποίηση &amp; Βιβλιογραφία&quot;, &quot;codex-dialog&quot;);
         Dialog.wiki(`
@@ -795,7 +1149,8 @@ Config.history.controls = false;
     &lt;&lt;/link&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;
-&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="11" name="Case1_Debate" tags="" position="950,775" size="100,100">&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Αντιπαράθεση στην Πάδοβα: Cesare Cremonini&lt;/div&gt;
+&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="11" name="Case1_Debate" tags="" position="950,775" size="100,100">&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_debate&quot;, &quot;Αντιπαράθεση&quot;, &quot;Άνοιξες την αντιπαράθεση με τον Cremonini.&quot;)&gt;&gt;
+&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Αντιπαράθεση στην Πάδοβα: Cesare Cremonini&lt;/div&gt;
 
 &lt;div class=&quot;codex-box&quot;&gt;
 Ο καθηγητής Cremonini σταυρώνει τα χέρια του μπροστά στο τηλεσκόπιο:
@@ -807,13 +1162,13 @@ Config.history.controls = false;
 &lt;div class=&quot;codex-btn&quot;&gt;[[«Κοίτα απλώς μέσα από τον φακό! Τα μάτια δεν λένε ψέματα.»-&gt;Case1_Naive]]&lt;/div&gt;
 &lt;div class=&quot;codex-btn&quot;&gt;[[«Ο Κοπέρνικος και οι κορυφαίοι μαθηματικοί συμφωνούν μαζί μας — ο Αριστοτέλης είναι ξεπερασμένος.»-&gt;Case1_Authority]]&lt;/div&gt;
 
-&lt;&lt;if $c1Calibrated&gt;&gt;
+&lt;&lt;if setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;)&gt;&gt;
   &lt;div class=&quot;codex-btn&quot; style=&quot;border-color: #d4af37;&quot;&gt;[[🔭 «Βαθμονόμησα ήδη τον φακό στο καμπαναριό της Πάδοβας και επαληθεύσαμε την επιγραφή από κοντά — το όργανο δεν παραμορφώνει.»-&gt;Case1_Calibrate]]&lt;/div&gt;
 &lt;&lt;else&gt;&gt;
   &lt;div class=&quot;locked-choice&quot;&gt;🔒 [Κλειδωμένο Επιχείρημα] — Δεν έχεις ακόμα εμπειρική απόδειξη για την αξιοπιστία του φακού. Δοκίμασε πρώτα το τηλεσκόπιο στο &lt;strong&gt;Τραπέζι Πειραμάτων&lt;/strong&gt;.&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 
-&lt;div style=&quot;margin-top: 14px;&quot;&gt;[[↩️ Επιστροφή στο Γραφείο-&gt;Case1_Desk]] | [[🔭 Μετάβαση στο Τραπέζι Πειραμάτων-&gt;Case1_Table]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="12" name="Case1_Naive" tags="" position="825,900" size="100,100">&lt;&lt;set $c1Flaw = &quot;naive&quot;&gt;&gt;
+&lt;div style=&quot;margin-top: 14px;&quot;&gt;[[↩️ Επιστροφή στο Γραφείο-&gt;Case1_Desk]] | [[🔭 Μετάβαση στο Τραπέζι Πειραμάτων-&gt;Case1_Table]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="12" name="Case1_Naive" tags="" position="825,900" size="100,100">&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_debate_naive&quot;, &quot;Αντιπαράθεση&quot;, &quot;Επικαλέστηκες την άμεση όραση ως επιχείρημα.&quot;)&gt;&gt;
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Η Παγίδα του Αφελούς Εμπειρισμού&lt;/div&gt;
 
 &lt;div class=&quot;codex-box&quot;&gt;
@@ -829,12 +1184,12 @@ Config.history.controls = false;
 &lt;strong&gt;🔍 Γνωστική Συνέπεια (Alan Chalmers):&lt;/strong&gt; Το επιχείρημά σου κατέρρευσε. Η «γυμνή» παρατήρηση δεν είναι ποτέ αυταπόδεικτη — ειδικά όταν μεσολαβεί ένα νέο όργανο του οποίου την αξιοπιστία δεν έχεις ελέγξει.
 &lt;/div&gt;
 
-&lt;&lt;if $c1Calibrated&gt;&gt;
+&lt;&lt;if setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;)&gt;&gt;
   &lt;div class=&quot;codex-btn&quot;&gt;[[↩️ Αναθεώρηση: Παρουσίασε τη βαθμονόμηση του τηλεσκοπίου-&gt;Case1_Debate]]&lt;/div&gt;
 &lt;&lt;else&gt;&gt;
   &lt;div class=&quot;codex-btn&quot;&gt;[[🔭 Αναθεώρηση στρατηγικής: Πήγαινε στο Τραπέζι Πειραμάτων για να ελέγξεις τον φακό-&gt;Case1_Table]]&lt;/div&gt;
   &lt;div style=&quot;margin-top: 10px;&quot;&gt;[[↩️ Επιστροφή στη συζήτηση-&gt;Case1_Debate]]&lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="13" name="Case1_Authority" tags="" position="950,900" size="100,100">&lt;&lt;set $c1Flaw = &quot;authority&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="13" name="Case1_Authority" tags="" position="950,900" size="100,100">&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_debate_authority&quot;, &quot;Αντιπαράθεση&quot;, &quot;Επικαλέστηκες την αυθεντία του Κοπέρνικου και των μαθηματικών ως επιχείρημα.&quot;)&gt;&gt;
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Η Παγίδα της Αντι-Αυθεντίας&lt;/div&gt;
 
 &lt;div class=&quot;codex-box&quot;&gt;
@@ -851,12 +1206,13 @@ Config.history.controls = false;
 &lt;strong&gt;🔍 Γνωστική Συνέπεια:&lt;/strong&gt; Το να απορρίπτεις μια παλιά αυθεντία επικαλούμενος απλώς μια νεότερη αυθεντία είναι η ίδια λογική πλάνη (&lt;em&gt;Argumentum ad Verecundiam&lt;/em&gt;). Η επιστήμη δεν κερδίζει με ονόματα, αλλά με ελεγχόμενη μέθοδο.
 &lt;/div&gt;
 
-&lt;&lt;if $c1Calibrated&gt;&gt;
+&lt;&lt;if setup.Codex.hasEvidence(&quot;ev_c1_terrestrial&quot;)&gt;&gt;
   &lt;div class=&quot;codex-btn&quot;&gt;[[↩️ Αναθεώρηση: Παρουσίασε τη βαθμονόμηση του τηλεσκοπίου-&gt;Case1_Debate]]&lt;/div&gt;
 &lt;&lt;else&gt;&gt;
   &lt;div class=&quot;codex-btn&quot;&gt;[[🔭 Αναθεώρηση στρατηγικής: Πήγαινε στο Τραπέζι Πειραμάτων για να ελέγξεις τον φακό-&gt;Case1_Table]]&lt;/div&gt;
   &lt;div style=&quot;margin-top: 10px;&quot;&gt;[[↩️ Επιστροφή στη συζήτηση-&gt;Case1_Debate]]&lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="14" name="Case1_Calibrate" tags="" position="1075,900" size="100,100">&lt;&lt;set $artGalileo = true&gt;&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="14" name="Case1_Calibrate" tags="" position="1075,900" size="100,100">&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_debate_calibrate&quot;, &quot;Αντιπαράθεση&quot;, &quot;Παρουσίασες τη δοκιμή του τηλεσκοπίου στο καμπαναριό ως επιχείρημα.&quot;)&gt;&gt;
+&lt;&lt;run setup.Codex.grantTool(&quot;tool_galileo_calibration&quot;)&gt;&gt;
 
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Επίλυση: Η Δύναμη της Βαθμονόμησης&lt;/div&gt;
 
@@ -874,7 +1230,8 @@ Config.history.controls = false;
 
 &lt;/div&gt;
 
-&lt;div class=&quot;codex-btn&quot;&gt;[[🕰️ Μετάβαση στο Σήμερα: Η Σύγχρονη Υπόθεση-&gt;Case1_Modern]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="Case1_Modern" tags="" position="1075,1025" size="100,100">&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Επιστροφή στο Σήμερα: Ο Νέος «Φακός»&lt;/div&gt;
+&lt;div class=&quot;codex-btn&quot;&gt;[[🕰️ Μετάβαση στο Σήμερα: Η Σύγχρονη Υπόθεση-&gt;Case1_Modern]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="Case1_Modern" tags="" position="1075,1025" size="100,100">&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_modern&quot;, &quot;Σύγχρονη εφαρμογή&quot;, &quot;Άνοιξες την ομαδική συνομιλία του 2026 με το βίντεο από το TikTok.&quot;)&gt;&gt;
+&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Επιστροφή στο Σήμερα: Ο Νέος «Φακός»&lt;/div&gt;
 
 &lt;div class=&quot;codex-box&quot;&gt;
 &lt;strong&gt;Έτος 2026 — Ομαδική συνομιλία της τάξης.&lt;/strong&gt;
@@ -884,14 +1241,14 @@ Config.history.controls = false;
 Η ομαδική παίρνει φωτιά μέσα σε δύο λεπτά:
 //«Τέλος το follow! Το είδαμε με τα ίδια μας τα μάτια στο βίντεο — ακούγεται πεντακάθαρα τι λέει. Κάντε το όλοι story!»//
 
-*(Υπενθύμιση: Μπορείς να πατήσεις το εργαλείο &lt;strong&gt;🔭 Τηλεσκόπιο Παρατήρησης&lt;/strong&gt; στην αριστερή μπάρα αν θέλεις να θυμηθείς τον κανόνα του Γαλιλαίου.)*
+*(Υπενθύμιση: Μπορείς να ανοίξεις τα &lt;strong&gt;Εργαλεία&lt;/strong&gt; στην αριστερή μπάρα και να δεις το &lt;strong&gt;🔭 Τηλεσκόπιο Παρατήρησης&lt;/strong&gt;, αν θέλεις να θυμηθείς τον κανόνα του Γαλιλαίου.)*
 &lt;/div&gt;
 
 **Πώς αντιδράς;**
 
 &lt;div class=&quot;codex-btn&quot;&gt;[[«Το ανεβάζω story αμέσως — το βίντεο είναι καθαρό, δεν γίνεται να είναι ψέμα ό,τι βλέπουμε μπροστά μας.»-&gt;Case1_Mod_Naive]]&lt;/div&gt;
 &lt;div class=&quot;codex-btn&quot;&gt;[[«Πλέον τα πάντα στο ίντερνετ είναι AI και ψέματα. Δεν πιστεύω κανένα βίντεο, ό,τι κι αν δείχνει.»-&gt;Case1_Mod_Cynic]]&lt;/div&gt;
-&lt;div class=&quot;codex-btn&quot;&gt;[[🔭 «Πριν το κοινοποιήσω, ελέγχω τον “φακό”: ψάχνω το πλήρες αμοντάριστο βίντεο, ποιος λογαριασμός το ανέβασε και αν το επιβεβαιώνει ανεξάρτητη πηγή.»-&gt;Case1_End]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="16" name="Case1_Mod_Naive" tags="" position="950,1150" size="100,100">&lt;&lt;set $c1ModFlaw = true&gt;&gt;
+&lt;div class=&quot;codex-btn&quot;&gt;[[🔭 «Πριν το κοινοποιήσω, ελέγχω τον “φακό”: ψάχνω το πλήρες αμοντάριστο βίντεο, ποιος λογαριασμός το ανέβασε και αν το επιβεβαιώνει ανεξάρτητη πηγή.»-&gt;Case1_End]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="16" name="Case1_Mod_Naive" tags="" position="950,1150" size="100,100">&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_modern_naive&quot;, &quot;Σύγχρονη εφαρμογή&quot;, &quot;Ανέβασες το βίντεο ως story χωρίς να ελέγξεις την προέλευσή του.&quot;)&gt;&gt;
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Η Παγίδα της Οθόνης (Αφελής Εμπειρισμός)&lt;/div&gt;
 
 &lt;div class=&quot;codex-box&quot;&gt;
@@ -904,7 +1261,7 @@ Config.history.controls = false;
 &lt;strong&gt;🔍 Γνωστική Συνέπεια:&lt;/strong&gt; Έπεσες στην ίδια ακριβώς παγίδα που έστησε ο Cremonini το 1610. Το &lt;em&gt;«το είδα στο βίντεο, άρα ισχύει»&lt;/em&gt; είναι ο σύγχρονος &lt;strong&gt;αφελής εμπειρισμός&lt;/strong&gt;: η οθόνη του κινητού είναι ένας «φακός» που κόβει, μοντάρει και μπορεί να παραμορφώσει την πραγματικότητα αν δεν τον ελέγξεις.
 &lt;/div&gt;
 
-&lt;div class=&quot;codex-btn&quot;&gt;[[↩️ Επιστροφή στην ομαδική: Δοκίμασε άλλη προσέγγιση-&gt;Case1_Modern]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="17" name="Case1_Mod_Cynic" tags="" position="1075,1150" size="100,100">&lt;&lt;set $c1ModFlaw = true&gt;&gt;
+&lt;div class=&quot;codex-btn&quot;&gt;[[↩️ Επιστροφή στην ομαδική: Δοκίμασε άλλη προσέγγιση-&gt;Case1_Modern]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="17" name="Case1_Mod_Cynic" tags="" position="1075,1150" size="100,100">&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_modern_cynic&quot;, &quot;Σύγχρονη εφαρμογή&quot;, &quot;Απέρριψες το βίντεο χωρίς να ελέγξεις την προέλευσή του.&quot;)&gt;&gt;
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Η Παγίδα του Κυνισμού (Ο Σύγχρονος Cremonini)&lt;/div&gt;
 
 &lt;div class=&quot;codex-box&quot;&gt;
@@ -920,7 +1277,8 @@ Config.history.controls = false;
 &lt;strong&gt;🔍 Γνωστική Συνέπεια:&lt;/strong&gt; Έγινες ο σύγχρονος Cesare Cremonini. Το ότι ένα όργανο (ένας φακός το 1610 ή μια οθόνη σήμερα) &lt;em&gt;μπορεί&lt;/em&gt; να παραμορφώσει την πραγματικότητα δεν σημαίνει ότι πρέπει να το πετάξουμε — σημαίνει ότι πρέπει να το &lt;strong&gt;ελέγχουμε και να το βαθμονομούμε&lt;/strong&gt;.
 &lt;/div&gt;
 
-&lt;div class=&quot;codex-btn&quot;&gt;[[↩️ Επιστροφή στην ομαδική: Δοκίμασε άλλη προσέγγιση-&gt;Case1_Modern]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="18" name="Case1_End" tags="" position="1200,1150" size="100,100">&lt;&lt;set $c1Completed = true&gt;&gt;
+&lt;div class=&quot;codex-btn&quot;&gt;[[↩️ Επιστροφή στην ομαδική: Δοκίμασε άλλη προσέγγιση-&gt;Case1_Modern]]&lt;/div&gt;</tw-passagedata><tw-passagedata pid="18" name="Case1_End" tags="" position="1200,1150" size="100,100">&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_modern_check&quot;, &quot;Σύγχρονη εφαρμογή&quot;, &quot;Έλεγξες την προέλευση του βίντεο και βρήκες το πλήρες, αμοντάριστο υλικό.&quot;)&gt;&gt;
+&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_completed&quot;, &quot;Codex&quot;, &quot;Ολοκλήρωσες τον Φάκελο Ι.&quot;)&gt;&gt;
 
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Φάκελος I Ολοκληρώθηκε: Το Μάθημα του Γαλιλαίου&lt;/div&gt;
 
@@ -934,7 +1292,7 @@ Config.history.controls = false;
 
 &lt;div class=&quot;codex-box&quot; style=&quot;border-left: 3px solid #2f5d3e; background: rgba(47, 93, 62, 0.22);&quot;&gt;
 &lt;strong&gt;✅ Ολοκλήρωση Φακέλου I — Απολογισμός:&lt;/strong&gt;
-&lt;&lt;if not $c1ModFlaw&gt;&gt;
+&lt;&lt;if not (setup.Codex.did(&quot;a_c1_modern_naive&quot;) or setup.Codex.did(&quot;a_c1_modern_cynic&quot;))&gt;&gt;
   Εφάρμοσες αμέσως τη μέθοδο ελέγχου του μέσου στο παρόν.
 &lt;&lt;else&gt;&gt;
   Διόρθωσες πορεία και έλεγξες την πηγή πριν κοινοποιήσεις.

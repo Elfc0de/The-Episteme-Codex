@@ -1,4 +1,4 @@
-<<set $returnCase = "Case1_Desk">>
+<<set $codex.nav.returnTo = "Case1_Desk">>
 <<nobr>>
 <div class="station-nav">
   <div class="station-tabs">
@@ -9,17 +9,17 @@
   </div>
   <div class="clue-badge">
     Στοιχεία:
-    <<print ($c1LetterRead ? 1 : 0) + ($c1Calibrated ? 1 : 0) + ($c1TheoryRead ? 1 : 0)>> / 3
+    <<print (setup.Codex.hasEvidence("ev_c1_letter") ? 1 : 0) + (setup.Codex.hasEvidence("ev_c1_terrestrial") ? 1 : 0) + (setup.Codex.did("a_c1_library") ? 1 : 0)>> / 3
   </div>
 </div>
 
 <div class="scene-stage">
   <img src="images/case1_desk.jpg" alt="Γραφείο Γαλιλαίου">
 
-  <div @class="'pin' + ($c1LetterRead ? ' done' : '')" style="top: 72%; left: 21%;">
+  <div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_letter') ? ' done' : '')" style="top: 72%; left: 21%;">
     <span class="pin-label">Επιστολή C. Cremonini</span>
     <<link "✉️">>
-      <<set $c1LetterRead = true>>
+      <<run setup.Codex.collect("ev_c1_letter")>>
       <<run
         Dialog.setup("Σφραγισμένη Επιστολή — Cesare Cremonini (1610)", "codex-dialog");
         Dialog.wiki(`
@@ -34,10 +34,10 @@
     <</link>>
   </div>
 
-  <div @class="'pin' + ($c1NotesRead ? ' done' : '')" style="top: 74%; left: 49%;">
+  <div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_notes') ? ' done' : '')" style="top: 74%; left: 49%;">
     <span class="pin-label">Σημειωματάριο Παρατηρήσεων</span>
     <<link "📖">>
-      <<set $c1NotesRead = true>>
+      <<run setup.Codex.collect("ev_c1_notes")>>
       <<run
         Dialog.setup("Σημειωματάριο Γαλιλαίου — Sidereus Nuncius", "codex-dialog");
         Dialog.wiki(`

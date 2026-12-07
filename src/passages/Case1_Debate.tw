@@ -1,3 +1,4 @@
+<<run setup.Codex.logActivity("case1", "a_c1_debate", "Αντιπαράθεση", "Άνοιξες την αντιπαράθεση με τον Cremonini.")>>
 <div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Αντιπαράθεση στην Πάδοβα: Cesare Cremonini</div>
 
 <div class="codex-box">
@@ -10,7 +11,7 @@
 <div class="codex-btn">[[«Κοίτα απλώς μέσα από τον φακό! Τα μάτια δεν λένε ψέματα.»->Case1_Naive]]</div>
 <div class="codex-btn">[[«Ο Κοπέρνικος και οι κορυφαίοι μαθηματικοί συμφωνούν μαζί μας — ο Αριστοτέλης είναι ξεπερασμένος.»->Case1_Authority]]</div>
 
-<<if $c1Calibrated>>
+<<if setup.Codex.hasEvidence("ev_c1_terrestrial")>>
   <div class="codex-btn" style="border-color: #d4af37;">[[🔭 «Βαθμονόμησα ήδη τον φακό στο καμπαναριό της Πάδοβας και επαληθεύσαμε την επιγραφή από κοντά — το όργανο δεν παραμορφώνει.»->Case1_Calibrate]]</div>
 <<else>>
   <div class="locked-choice">🔒 [Κλειδωμένο Επιχείρημα] — Δεν έχεις ακόμα εμπειρική απόδειξη για την αξιοπιστία του φακού. Δοκίμασε πρώτα το τηλεσκόπιο στο <strong>Τραπέζι Πειραμάτων</strong>.</div>

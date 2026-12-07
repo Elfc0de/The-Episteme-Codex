@@ -1,4 +1,4 @@
-<<set $returnCase = "Case1_Table">>
+<<set $codex.nav.returnTo = "Case1_Table">>
 <<nobr>>
 <div class="station-nav">
   <div class="station-tabs">
@@ -8,17 +8,17 @@
     [[🏛️ Hub->Hub]]
   </div>
   <div class="clue-badge">
-    Μηχανισμός: <<print ($c1OrreryActive ? "✅ Ενεργός" : ($c1Calibrated ? "⚙️ Έτοιμο για κούρδισμα" : "🔒 Αβαθμονόμητο"))>>
+    Μηχανισμός: <<print (setup.Codex.did("a_c1_orrery") ? "✅ Ενεργός" : (setup.Codex.hasEvidence("ev_c1_terrestrial") ? "⚙️ Έτοιμο για κούρδισμα" : "🔒 Αβαθμονόμητο"))>>
   </div>
 </div>
 
 <div class="scene-stage">
   <img src="images/case1_table.jpg" alt="Τραπέζι Πειραμάτων Γαλιλαίου">
 
-  <div @class="'pin' + ($c1Calibrated ? ' done' : '')" style="top: 34%; left: 29%;">
+  <div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_terrestrial') ? ' done' : '')" style="top: 34%; left: 29%;">
     <span class="pin-label">Τηλεσκόπιο (Δοκιμή Βαθμονόμησης)</span>
     <<link "🔭">>
-      <<set $c1Calibrated = true>>
+      <<run setup.Codex.collect("ev_c1_terrestrial")>>
       <<run
         Dialog.setup("Πείραμα Βαθμονόμησης — Καμπαναριό Πάδοβας", "codex-dialog");
         Dialog.wiki(`
@@ -47,11 +47,11 @@
     <</link>>
   </div>
 
-  <div @class="'pin' + ($c1OrreryActive ? ' done' : '')" style="top: 47%; left: 82%;">
+  <div @class="'pin' + (setup.Codex.did('a_c1_orrery') ? ' done' : '')" style="top: 47%; left: 82%;">
     <span class="pin-label">Μηχανικό Ορρέι Δία</span>
     <<link "⚙️">>
-      <<if $c1Calibrated>>
-        <<set $c1OrreryActive = true>>
+      <<if setup.Codex.hasEvidence("ev_c1_terrestrial")>>
+        <<run setup.Codex.logActivity("case1", "a_c1_orrery", "Εργαστήριο", "Ενεργοποίησες το μηχανικό μοντέλο του Δία.")>>
         <<run
           Dialog.setup("Μηχανικό Ορρέι — Ενεργοποίηση", "codex-dialog");
           Dialog.wiki(`

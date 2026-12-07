@@ -1,26 +1,13 @@
+<<nobr>>
 <div class="sidebar-card">
-  <div style="font-size: 2.2em; text-align: center;">$avatar</div>
-  <div style="text-align: center; font-weight: bold; color: #d4af37;">$name</div>
+  <div class="sb-avatar"><<print $codex.profile.avatar>></div>
+  <div class="sb-name"><<codexName>></div>
   <hr style="border-color: #3d352b;">
-  <strong>Κειμήλια Γνώσης:</strong><br>
-  <<if $artGalileo>>
-    <div class="sidebar-tool">
-      <<link "🔭 Τηλεσκόπιο Παρατήρησης">>
-        <<run
-          Dialog.setup("Εργαλείο: Τηλεσκόπιο Παρατήρησης", "codex-dialog");
-          Dialog.wiki(`
-            <h3>🔭 Κανόνας Βαθμονόμησης (Γαλιλαίος, 1610)</h3>
-            <p><strong>Πότε το χρησιμοποιείς:</strong> Όταν κάποιος επικαλείται είτε τυφλή αυθεντία (τίτλους, ονόματα) είτε «γυμνές» παρατηρήσεις χωρίς έλεγχο της μεθόδου.</p>
-            <p><strong>Ερώτηση-κλειδί:</strong> <em>«Έχει δοκιμαστεί η μέθοδος ή το όργανο σε ανεξάρτητα επαληθεύσιμες συνθήκες;»</em></p>
-          `);
-          Dialog.open();
-        >>
-      <</link>>
-    </div>
-  <<else>>
-    🔒 Φάκελος 1<br>
-  <</if>>
-  <<if $artHume>>🔍 Φακός Αιτιότητας<<else>>🔒 Φάκελος 2<</if>><br>
-  <<if $artPopper>>⚖️ Κόσκινο Διαψευσιμότητας<<else>>🔒 Φάκελος 3<</if>><br>
-  <<if $artKuhn>>🌐 Πυρήνας Παραδείγματος<<else>>🔒 Φάκελος 4<</if>>
+  <div class="sidebar-menu">
+    <<button "📓 Ημερολόγιο">><<run setup.Codex.openPanel("journal")>><</button>>
+    <<button `"🗂️ Τεκμήρια (" + setup.Codex.counts().evidence + ")"`>><<run setup.Codex.openPanel("evidence")>><</button>>
+    <<button `"🧰 Εργαλεία (" + setup.Codex.counts().tools + ")"`>><<run setup.Codex.openPanel("tools")>><</button>>
+    <<button `"📜 Καταγραφή (" + setup.Codex.counts().log + ")"`>><<run setup.Codex.openPanel("log")>><</button>>
+  </div>
 </div>
+<</nobr>>

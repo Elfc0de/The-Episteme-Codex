@@ -1,17 +1,1 @@
-<<set $name = "Ερευνητής">>
-<<set $avatar = "🕵️">>
-<<set $artGalileo = false>>
-<<set $artHume = false>>
-<<set $artPopper = false>>
-<<set $artKuhn = false>>
-
-/* Μεταβλητές Έρευνας Φακέλου 1 */
-<<set $c1LetterRead = false>>
-<<set $c1NotesRead = false>>
-<<set $c1Calibrated = false>>
-<<set $c1OrreryActive = false>>
-<<set $c1TheoryRead = false>>
-<<set $c1Flaw = "none">>
-<<set $c1Completed = false>>
-<<set $c1ModFlaw = false>>
-<<set $returnCase = "Case1_Desk">>
+<<set $codex = setup.Codex.newState()>>
