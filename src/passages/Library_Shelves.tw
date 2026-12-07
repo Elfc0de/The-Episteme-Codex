@@ -17,7 +17,7 @@
 
   <div @class="'pin' + (setup.Codex.did('a_c1_library') ? ' done' : '')" style="top: 18%; left: 33%;">
     <span class="pin-label">Φάκελος I: Γαλιλαίος (Σχεδιάγραμμα & Πηγές)</span>
-    <<link "📖">>
+    <<button "📖">>
       <<run setup.Codex.logActivity("case1", "a_c1_library", "Βιβλιοθήκη", "Μελέτησες στη Βιβλιοθήκη το σχεδιάγραμμα για τη βαθμονόμηση του οργάνου και τις πηγές του.")>>
       <<run
         Dialog.setup("Φάκελος I: Γαλιλαίος — Οπτικοποίηση & Βιβλιογραφία", "codex-dialog");
@@ -49,34 +49,34 @@
         $(document).one(':dialogclosed', function () { Engine.show(); });
         Dialog.open();
       >>
-    <</link>>
+    <</button>>
   </div>
 
   <div class="pin" style="top: 42%; left: 66%;">
     <span class="pin-label">Φάκελος II: Ντέιβιντ Χιουμ</span>
-    <<link "🔒">>
+    <<button "🔒">>
       <<run Dialog.setup("Φάκελος II: Χιουμ (1748)", "codex-dialog");
       Dialog.wiki("<p>Ο φάκελος της Αιτιότητας και της Επαγωγής θα ανοίξει στη Φάση Β της έρευνας.</p>");
       Dialog.open();>>
-    <</link>>
+    <</button>>
   </div>
 
   <div class="pin" style="top: 66%; left: 33%;">
     <span class="pin-label">Φάκελος III: Καρλ Πόπερ</span>
-    <<link "🔒">>
+    <<button "🔒">>
       <<run Dialog.setup("Φάκελος III: Πόπερ (1934)", "codex-dialog");
       Dialog.wiki("<p>Ο φάκελος της Διαψευσιμότητας θα ανοίξει στη Φάση Β της έρευνας.</p>");
       Dialog.open();>>
-    <</link>>
+    <</button>>
   </div>
 
   <div class="pin" style="top: 89%; left: 56%;">
     <span class="pin-label">Φάκελος IV: Τόμας Κουν</span>
-    <<link "🔒">>
+    <<button "🔒">>
       <<run Dialog.setup("Φάκελος IV: Κουν (1962)", "codex-dialog");
       Dialog.wiki("<p>Ο φάκελος των Επιστημονικών Επαναστάσεων θα ανοίξει στη Φάση Β της έρευνας.</p>");
       Dialog.open();>>
-    <</link>>
+    <</button>>
   </div>
 </div>
 <</nobr>>

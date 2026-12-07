@@ -36,36 +36,81 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   await shot('02_hub');
   await clickLink('Γαλιλαίος: Αυθεντία vs Παρατήρηση');
   check('Case1_Desk', (await pname()) === 'Case1_Desk');
-  await page.locator('a.macro-link', { hasText: '✉️' }).click();
-  check('Επιστολή ανοίγει dialog', /Cremonini/.test(await dialogText()));
+  check('Τα pins είναι κουμπιά με όνομα (aria-label)', (await page.locator('.pin button[aria-label]').count()) === 2 && (await page.locator('.pin button').first().getAttribute('aria-label')) === 'Επιστολή C. Cremonini' && (await page.locator('.pin a').count()) === 0);
+  await page.locator('.pin button', { hasText: '✉️' }).focus();
+  await page.keyboard.press('Enter'); await page.waitForTimeout(200);
+  check('Επιστολή ανοίγει dialog (με πληκτρολόγιο)', /Cremonini/.test(await dialogText()));
   await closeDialog();
-  await page.locator('a.macro-link', { hasText: '📖' }).click();
+  await page.locator('.pin button', { hasText: '📖' }).click();
   check('Σημειωματάριο ανοίγει dialog', /Δορυφόρων/.test(await dialogText()));
   await closeDialog();
   await shot('03_desk');
   let v = await vars();
   check('Τεκμήρια επιστολής και σημειωματαρίου', ['ev_c1_letter', 'ev_c1_notes'].every(id => v.codex.cases.case1.evidence.includes(id)));
 
+  check('Το Γραφείο δείχνει την κατάσταση του σημειώματος', /Σημείωμα: υπόθεση: εκκρεμεί/.test(await text()));
   await clickLink('Τραπέζι Πειραμάτων');
   check('Case1_Table', (await pname()) === 'Case1_Table');
-  await page.locator('a.macro-link', { hasText: '⚙️' }).click();
+  await page.locator('.pin button', { hasText: '⚙️' }).click();
   check('Ορρέι μπλοκαρισμένο πριν τη βαθμονόμηση', /Μπλοκαρισμένα/.test(await dialogText()));
   await closeDialog();
-  await page.locator('a.macro-link', { hasText: '🔭' }).click();
+  await page.locator('.pin button', { hasText: '🔭' }).click();
+  check('Η δοκιμή τηλεσκοπίου μπλοκάρεται χωρίς πρόβλεψη', /Πρώτα η πρόβλεψη|Πριν δοκιμάσεις/.test(await dialogText()) && !(await vars()).codex.cases.case1.evidence.includes('ev_c1_terrestrial'));
   await closeDialog();
-  check('Τεκμήριο επίγειας δοκιμής', (await vars()).codex.cases.case1.evidence.includes('ev_c1_terrestrial'));
+
+  // Ερευνητικό Σημείωμα: υπόθεση -> πρόβλεψη
+  await clickLink('Ερευνητικό Σημείωμα');
+  check('Case1_Hypothesis', (await pname()) === 'Case1_Hypothesis');
+  check('Φόρμα υπόθεσης χωρίς πρόβλεψη ακόμη', (await page.locator('.cx-workbench label.cx-option').count()) === 3 && /Τι είναι τα φωτεινά σημεία/.test(await text()) && !/Κλείδωσε την πρόβλεψη/.test(await text()));
+  await page.locator('.cx-submit').click(); await page.waitForTimeout(150);
+  check('Υπόθεση χωρίς επιλογή δίνει μήνυμα σφάλματος', (await page.locator('.cx-error').count()) === 1 && !(await vars()).codex.cases.case1.journal.hypotheses.length);
+  await page.locator('label.cx-option', { hasText: 'τεχνουργήματα του οργάνου (φακός' }).click();
+  await page.locator('input[name="reason"]').fill('Ο Cremonini έχει δίκιο ότι ο φακός παραμορφώνει <i>κάτι</i>');
+  await page.locator('.cx-submit').click(); await page.waitForTimeout(250);
+  let j = (await vars()).codex.cases.case1.journal;
+  check('Υπόθεση καταγράφεται (έκδοση 1, με αιτιολόγηση)', j.hypotheses.length === 1 && j.hypotheses[0].choice === 'artifact' && j.hypotheses[0].rev === 1 && /παραμορφώνει/.test(j.hypotheses[0].reason));
+  check('Μήνυμα επιβεβαίωσης και φόρμα πρόβλεψης', /Η υπόθεσή σου καταγράφηκε/.test(await text()) && /Κλείδωσε την πρόβλεψη/.test(await text()));
+  await page.locator('.cx-submit', { hasText: 'Κλείδωσε' }).click(); await page.waitForTimeout(150);
+  check('Πρόβλεψη χωρίς επιλογή δεν καταγράφεται', !(await vars()).codex.cases.case1.journal.predictions.length);
+  await page.locator('label.cx-option', { hasText: 'Ο βοηθός θα βρει από κοντά την ίδια λεπτομέρεια' }).click();
+  await page.locator('.cx-submit', { hasText: 'Κλείδωσε' }).click(); await page.waitForTimeout(250);
+  j = (await vars()).codex.cases.case1.journal;
+  check('Πρόβλεψη κλειδώνει πριν τη δοκιμή', j.predictions.length === 1 && j.predictions[0].choice === 'match' && /κλειδωμένη/.test(await text()) && (await page.locator('.cx-workbench input[name="p"]').count()) === 0);
+  await shot('04a_notes_prediction');
+
+  // Δοκιμή τηλεσκοπίου (πλέον επιτρέπεται)
+  await clickLink('Τραπέζι Πειραμάτων');
+  await page.locator('.pin button', { hasText: '🔭' }).click();
+  check('Δοκιμή τηλεσκοπίου επιτρέπεται μετά την πρόβλεψη', /Επίγεια Επαλήθευση/.test(await dialogText()));
+  await closeDialog();
+  v = await vars();
+  check('Τεκμήριο επίγειας δοκιμής και παρατήρηση στο Journal', v.codex.cases.case1.evidence.includes('ev_c1_terrestrial') && v.codex.cases.case1.journal.observations.length === 1);
   await shot('04_table');
+
+  // Σύγκριση και αναθεώρηση
+  await clickLink('Ερευνητικό Σημείωμα');
+  const notesTxt = await text();
+  check('Σύγκριση πρόβλεψης-παρατήρησης (ουδέτερη διατύπωση)', /Η πρόβλεψή σου συμφώνησε με την παρατήρηση/.test(notesTxt) && /αφορά έναν επίγειο στόχο/.test(notesTxt) && /δεν υπάρχει «σωστή» επιλογή/.test(notesTxt));
+  check('Η σύγκριση καταγράφεται στο Activity Log', (await vars()).codex.activityLog.some(e => e.id === 'a_c1_compared'));
+  await shot('04b_notes_revision');
+  await page.locator('label.cx-option', { hasText: 'Μερικά σημεία είναι πραγματικά' }).click();
+  await page.locator('.cx-submit').click(); await page.waitForTimeout(250);
+  j = (await vars()).codex.cases.case1.journal;
+  check('Αναθεώρηση υπόθεσης (έκδοση 2) με διατήρηση της έκδοσης 1', j.hypotheses.length === 2 && j.hypotheses[1].rev === 2 && j.hypotheses[1].choice === 'mixed' && j.hypotheses[0].choice === 'artifact');
+  check('Αναθεώρηση μετά την παρατήρηση καταγράφεται ως τέτοια', (await vars()).codex.activityLog.some(e => e.id === 'a_c1_h_rev' && /μετά την παρατήρηση/.test(e.text)));
+  await page.locator('.cx-submit').click(); await page.waitForTimeout(250);
+  check('Διατήρηση υπόθεσης μετά την παρατήρηση καταγράφεται χωρίς νέα έκδοση', (await vars()).codex.cases.case1.journal.hypotheses.length === 2 && (await vars()).codex.activityLog.some(e => e.id === 'a_c1_h_kept'));
 
   await clickLink('Βιβλιοθήκη');
   check('Library_Shelves', (await pname()) === 'Library_Shelves');
-  await page.locator('a.macro-link', { hasText: '📖' }).click();
+  await page.locator('.pin button', { hasText: '📖' }).click();
   check('Σχεδιάγραμμα βιβλιοθήκης', /Αφελής Εμπειρισμός/.test(await dialogText()));
   await closeDialog();
   await shot('05_library');
-  for (const lock of await page.locator('a.macro-link', { hasText: '🔒' }).all()) { await lock.click(); await closeDialog(); }
+  for (const lock of await page.locator('.pin button', { hasText: '🔒' }).all()) { await lock.click(); await closeDialog(); }
 
-  await clickLink('Επιστροφή στο Τραπέζι');
-  await clickLink('Γραφείο');
+  await clickLink('Επιστροφή στο Γραφείο');
+  check('Επιστροφή από τη Βιβλιοθήκη στο Γραφείο', (await pname()) === 'Case1_Desk');
   await clickLink('Αντιπαράθεση με τον Cremonini');
   check('Case1_Debate', (await pname()) === 'Case1_Debate');
   const debateTxt = await text();
@@ -101,7 +146,7 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   await page.evaluate(() => SugarCube.Engine.play('Case1_Desk')); await page.waitForTimeout(150);
   const before = (await vars()).codex.activityLog.length;
   for (let i = 0; i < 3; i++) { await page.evaluate(() => SugarCube.Engine.show()); await page.waitForTimeout(100); }
-  await page.locator('a.macro-link', { hasText: '✉️' }).click(); await closeDialog();
+  await page.locator('.pin button', { hasText: '✉️' }).click(); await closeDialog();
   const logNow = (await vars()).codex.activityLog;
   check('Καμία διπλοκαταγραφή (Engine.show, ξανά άνοιγμα τεκμηρίου)', logNow.length === before && new Set(logNow.map(e => e.id)).size === logNow.length);
   check('Τα τεκμήρια έχουν μοναδικά ids', new Set((await vars()).codex.cases.case1.evidence).size === (await vars()).codex.cases.case1.evidence.length);
@@ -132,11 +177,14 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   await closeDialog();
   check('Το ψευδώνυμο εμφανίζεται ως κείμενο (όχι ως HTML)', (await page.locator('#ui-bar .sb-name').evaluate(e => e.textContent)) === 'Δοκιμή <b>x</b>' && (await page.locator('#ui-bar .sb-name b').count()) === 0);
 
-  // Journal: αναθεωρήσεις διατηρούν το ιστορικό
-  await page.evaluate(() => { const C = SugarCube.setup.Codex; C.recordEntry('case1', 'predictions', 'Τα σημεία ακολουθούν το όργανο.', 'p1'); C.recordEntry('case1', 'predictions', 'Τα σημεία δεν ακολουθούν το όργανο.', 'p1'); });
+  // Journal: υπόθεση (τελευταία έκδοση + ιστορικό), πρόβλεψη, παρατήρηση
   await openPanel('Ημερολόγιο');
   t = await dialogText();
-  check('Journal: τελευταία έκδοση και ιστορικό αναθεωρήσεων', /δεν ακολουθούν το όργανο/.test(t) && /Προηγούμενες εκδοχές \(1\)/.test(t) && /Έκδοση 1: Τα σημεία ακολουθούν/.test(t));
+  check('Journal: τελευταία έκδοση, ιστορικό αναθεωρήσεων, πρόβλεψη και παρατήρηση', /Μερικά σημεία είναι πραγματικά/.test(t) && /Προηγούμενες εκδοχές \(1\)/.test(t) && /Έκδοση 1: Τα φωτεινά σημεία είναι τεχνουργήματα/.test(t) && /Ο βοηθός θα βρει από κοντά/.test(t) && /M·D·C·X/.test(t));
+  await closeDialog();
+  await openPanel('Καταγραφή');
+  t = await dialogText();
+  check('Activity Log: «κατέγραψες πρόβλεψη πριν από τη δοκιμή»', /Κατέγραψες πρόβλεψη πριν από τη δοκιμή του τηλεσκοπίου/.test(t) && /Αναθεώρησες την υπόθεσή σου μετά την παρατήρηση/.test(t));
   await closeDialog();
 
   // Εναλλακτικές διαδρομές

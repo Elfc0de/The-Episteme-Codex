@@ -29,7 +29,21 @@ setup.Codex = (function () {
 
   var catalog = deepFreeze({
     cases: {
-      case1: { id: 'case1', title: 'Φάκελος I: Γαλιλαίος (Πάδοβα, 1610)' }
+      case1: {
+        id: 'case1', title: 'Φάκελος I: Γαλιλαίος (Πάδοβα, 1610)',
+        mystery: 'Δίπλα στον Δία φαίνονται μικρά φωτεινά σημεία που αλλάζουν θέση από νύχτα σε νύχτα. Είναι πραγματικά σώματα ή αποτέλεσμα του οργάνου;',
+        hypotheses: [
+          { id: 'celestial', text: 'Τα φωτεινά σημεία είναι πραγματικά σώματα κοντά στον Δία.' },
+          { id: 'artifact', text: 'Τα φωτεινά σημεία είναι τεχνουργήματα του οργάνου (φακός, ανακλάσεις).' },
+          { id: 'mixed', text: 'Μερικά σημεία είναι πραγματικά και μερικά είναι τεχνουργήματα του οργάνου.' }
+        ],
+        predictions: [
+          { id: 'match', text: 'Ο βοηθός θα βρει από κοντά την ίδια λεπτομέρεια που θα δω στο τηλεσκόπιο.' },
+          { id: 'differ', text: 'Το τηλεσκόπιο θα δείξει λεπτομέρειες που ο βοηθός δεν θα βρει από κοντά.' },
+          { id: 'unsure', text: 'Δεν έχω βάση για πρόβλεψη· θα δω τι θα συμβεί.' }
+        ],
+        observation: { id: 'o1', text: 'Στον επίγειο στόχο το τηλεσκόπιο έδειξε την επιγραφή «M·D·C·X» και μια ρωγμή στο τρίτο τόξο· ο βοηθός βρήκε τα ίδια από κοντά.' }
+      }
     },
     evidence: {
       ev_c1_letter: {
@@ -147,15 +161,24 @@ setup.Codex = (function () {
   }
 
   /* ---------- Journal ---------- */
-  /* Κάθε αναθεώρηση ίδιου id προστίθεται ως νέα έκδοση· οι παλιές διατηρούνται. */
-  function recordEntry(caseId, type, text, id) {
+  /* Κάθε αναθεώρηση ίδιου id προστίθεται ως νέα έκδοση· οι παλιές διατηρούνται.
+     Το extra (π.χ. {choice, reason}) αντιγράφεται στην εγγραφή. */
+  function recordEntry(caseId, type, text, id, extra) {
     var j = cs(caseId).journal;
     if (!j[type]) { throw new Error('Άγνωστος τύπος καταγραφής: ' + type); }
     var s = st();
     var rev = j[type].filter(function (e) { return e.id === id; }).length + 1;
     s.seq += 1;
-    j[type].push({ n: s.seq, id: id, rev: rev, text: text });
+    var entry = { n: s.seq, id: id, rev: rev, text: text };
+    if (extra) { Object.keys(extra).forEach(function (k) { entry[k] = extra[k]; }); }
+    j[type].push(entry);
     return rev;
+  }
+  /* Τελευταία έκδοση μιας καταγραφής ή null. */
+  function latest(caseId, type, id) {
+    var list = cs(caseId).journal[type] || [];
+    var versions = list.filter(function (e) { return e.id === id; });
+    return versions.length ? versions[versions.length - 1] : null;
   }
 
   /* ---------- Προφίλ ---------- */
@@ -209,13 +232,14 @@ setup.Codex = (function () {
       entries.forEach(function (e) { if (ids.indexOf(e.id) === -1) { ids.push(e.id); } });
       ids.forEach(function (id) {
         var versions = entries.filter(function (e) { return e.id === id; });
-        var latest = versions[versions.length - 1];
+        var last = versions[versions.length - 1];
         var card = h('div', 'cx-card');
-        card.appendChild(h('div', null, latest.text));
+        card.appendChild(h('div', null, last.text));
+        if (last.reason) { card.appendChild(h('div', 'cx-muted', 'Αιτιολόγηση: ' + last.reason)); }
         if (versions.length > 1) {
           var d = h('details');
           d.appendChild(h('summary', null, 'Προηγούμενες εκδοχές (' + (versions.length - 1) + ')'));
-          versions.slice(0, -1).forEach(function (v) { d.appendChild(h('p', 'cx-old', 'Έκδοση ' + v.rev + ': ' + v.text)); });
+          versions.slice(0, -1).forEach(function (v) { d.appendChild(h('p', 'cx-old', 'Έκδοση ' + v.rev + ': ' + v.text + (v.reason ? ' (Αιτιολόγηση: ' + v.reason + ')' : ''))); });
           card.appendChild(d);
         }
         root.appendChild(card);
@@ -326,7 +350,7 @@ setup.Codex = (function () {
     did: did, logActivity: logActivity,
     hasEvidence: hasEvidence, addEvidence: addEvidence, collect: collect,
     hasTool: hasTool, grantTool: grantTool,
-    recordEntry: recordEntry,
+    recordEntry: recordEntry, latest: latest,
     displayName: displayName, acceptTransparency: acceptTransparency,
     counts: counts, logAsText: logAsText,
     openPanel: openPanel
@@ -338,4 +362,255 @@ Macro.add('codexName', {
   handler: function () {
     this.output.appendChild(document.createTextNode(setup.Codex.displayName()));
   }
+});
+
+/* === Φάκελος Ι: Ερευνητικό Σημείωμα (υπόθεση, πρόβλεψη, σύγκριση, αναθεώρηση) ===
+   Η φάση της έρευνας ΔΕΝ αποθηκεύεται ως μεταβλητή· προκύπτει από το Journal και τα τεκμήρια:
+   - υπόθεση h1: ελεύθερα αναθεωρήσιμη (κάθε αλλαγή = νέα έκδοση)
+   - πρόβλεψη p1: κλειδώνει όταν καταγραφεί, πριν από τη δοκιμή του τηλεσκοπίου
+   - παρατήρηση o1: καταγράφεται αυτόματα όταν γίνει η επίγεια δοκιμή */
+setup.Case1 = (function () {
+  'use strict';
+  var C = setup.Codex;
+  var CASE = 'case1';
+  var cat = C.catalog.cases.case1;
+  var flashMsg = '';
+  var pendingFocus = null;
+
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+  function find(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
+    return null;
+  }
+
+  /* ---------- Παράγωγη κατάσταση ---------- */
+  function docsRead() { return C.hasEvidence('ev_c1_letter') && C.hasEvidence('ev_c1_notes'); }
+  function tested() { return C.hasEvidence('ev_c1_terrestrial'); }
+  function hypothesis() { return C.latest(CASE, 'hypotheses', 'h1'); }
+  function prediction() { return C.latest(CASE, 'predictions', 'p1'); }
+  function hasPrediction() { return !!prediction(); }
+
+  /* ---------- Ενέργειες ---------- */
+  function flash(msg) { flashMsg = msg; }
+
+  function saveHypothesis(choice, reason) {
+    var opt = find(cat.hypotheses, choice);
+    if (!opt) { return false; }
+    reason = String(reason || '').trim().slice(0, 140);
+    var cur = hypothesis();
+    var after = tested();
+    if (cur && cur.choice === choice && (cur.reason || '') === reason) {
+      if (after) {
+        C.logActivity(CASE, 'a_c1_h_kept', 'Ημερολόγιο', 'Διατήρησες την υπόθεσή σου μετά την παρατήρηση.');
+        flash('Η υπόθεσή σου παραμένει ίδια και καταγράφηκε ότι την διατήρησες.');
+      } else {
+        flash('Δεν άλλαξε κάτι στην υπόθεσή σου.');
+      }
+      return true;
+    }
+    C.recordEntry(CASE, 'hypotheses', opt.text, 'h1', { choice: choice, reason: reason });
+    if (!cur) {
+      C.logActivity(CASE, 'a_c1_h_new', 'Ημερολόγιο', 'Κατέγραψες την υπόθεσή σου για τα φωτεινά σημεία.');
+      flash('Η υπόθεσή σου καταγράφηκε.');
+    } else {
+      C.logActivity(CASE, 'a_c1_h_rev', 'Ημερολόγιο',
+        after ? 'Αναθεώρησες την υπόθεσή σου μετά την παρατήρηση.' : 'Άλλαξες την υπόθεσή σου πριν από τη δοκιμή.', true);
+      flash('Η υπόθεσή σου αναθεωρήθηκε. Η προηγούμενη εκδοχή παραμένει στο Ημερολόγιο.');
+    }
+    return true;
+  }
+
+  function savePrediction(choice) {
+    var opt = find(cat.predictions, choice);
+    if (!opt || !hypothesis() || hasPrediction() || tested()) { return false; }
+    C.recordEntry(CASE, 'predictions', opt.text, 'p1', { choice: choice });
+    C.logActivity(CASE, 'a_c1_prediction', 'Ημερολόγιο', 'Κατέγραψες πρόβλεψη πριν από τη δοκιμή του τηλεσκοπίου.');
+    flash('Η πρόβλεψή σου κλείδωσε. Μπορείς να δοκιμάσεις το τηλεσκόπιο στο Τραπέζι Πειραμάτων.');
+    return true;
+  }
+
+  /* Καλείται από το Τραπέζι Πειραμάτων μετά την επίγεια δοκιμή. */
+  function recordObservation() {
+    if (C.latest(CASE, 'observations', cat.observation.id)) { return false; }
+    C.recordEntry(CASE, 'observations', cat.observation.text, cat.observation.id);
+    return true;
+  }
+
+  function comparisonText() {
+    var p = prediction();
+    if (!p) { return ''; }
+    if (p.choice === 'match') { return 'Η πρόβλεψή σου συμφώνησε με την παρατήρηση.'; }
+    if (p.choice === 'differ') { return 'Η πρόβλεψή σου δεν συμφώνησε με την παρατήρηση.'; }
+    return 'Δεν είχες καταγράψει συγκεκριμένη πρόβλεψη, οπότε δεν υπάρχει κάτι να συγκριθεί.';
+  }
+
+  /* Σύντομη κατάσταση για το Γραφείο. */
+  function status() {
+    if (!docsRead()) { return 'εξέτασε πρώτα την επιστολή και το σημειωματάριο'; }
+    if (!hypothesis()) { return 'υπόθεση: εκκρεμεί'; }
+    if (!hasPrediction()) { return 'πρόβλεψη: εκκρεμεί'; }
+    if (!tested()) { return 'έτοιμο για δοκιμή στο Τραπέζι Πειραμάτων'; }
+    return 'η δοκιμή έγινε· μπορείς να αναθεωρήσεις την υπόθεσή σου';
+  }
+
+  /* ---------- Φόρμες (DOM, χωρίς wiki markup) ---------- */
+  function radioGroup(name, legend, options, checkedId) {
+    var fs = h('fieldset', 'cx-fieldset');
+    fs.appendChild(h('legend', null, legend));
+    options.forEach(function (o) {
+      var label = h('label', 'cx-option');
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = name; inp.value = o.id;
+      if (o.id === checkedId) { inp.checked = true; }
+      label.appendChild(inp);
+      label.appendChild(h('span', null, o.text));
+      fs.appendChild(label);
+    });
+    return fs;
+  }
+  function chosen(form, name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function submitButton(text) {
+    var b = h('button', 'cx-submit', text);
+    b.type = 'submit';
+    return b;
+  }
+  function error(form, msg) {
+    var e = form.querySelector('.cx-error');
+    if (!e) { e = h('p', 'cx-error'); e.setAttribute('role', 'alert'); form.insertBefore(e, form.lastChild); }
+    e.textContent = msg;
+  }
+  function refresh() { Engine.show(); }
+
+  function hypothesisForm(cur, after) {
+    var form = h('form', 'cx-form');
+    form.setAttribute('novalidate', '');
+    form.appendChild(radioGroup('h', after ? 'Η υπόθεσή σου τώρα' : 'Τι είναι τα φωτεινά σημεία;', cat.hypotheses, cur && cur.choice));
+    var field = h('label', 'cx-field');
+    field.appendChild(h('span', null, 'Γιατί; (προαιρετικό, έως 140 χαρακτήρες)'));
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.name = 'reason'; inp.maxLength = 140; inp.value = (cur && cur.reason) || '';
+    field.appendChild(inp);
+    form.appendChild(field);
+    form.appendChild(submitButton(!cur ? 'Καταγραφή υπόθεσης' : (after ? 'Κράτα ή αναθεώρησε την υπόθεση' : 'Ενημέρωση υπόθεσης')));
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var c = chosen(form, 'h');
+      if (!c) { error(form, 'Επίλεξε μία από τις επιλογές.'); return; }
+      saveHypothesis(c, form.querySelector('input[name="reason"]').value);
+      refresh();
+    });
+    return form;
+  }
+
+  function predictionForm() {
+    var form = h('form', 'cx-form');
+    form.setAttribute('novalidate', '');
+    form.appendChild(radioGroup('p', 'Τι περιμένεις να συμβεί όταν δοκιμάσεις το τηλεσκόπιο σε έναν επίγειο στόχο, που ο βοηθός θα ελέγξει και από κοντά;', cat.predictions, ''));
+    form.appendChild(submitButton('Κλείδωσε την πρόβλεψη'));
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var c = chosen(form, 'p');
+      if (!c) { error(form, 'Επίλεξε μία από τις επιλογές.'); return; }
+      savePrediction(c);
+      refresh();
+    });
+    return form;
+  }
+
+  function record(title, text, reason) {
+    var box = h('div', 'cx-record');
+    box.appendChild(h('strong', null, title));
+    box.appendChild(h('div', null, text));
+    if (reason) { box.appendChild(h('div', 'cx-muted', 'Αιτιολόγηση: ' + reason)); }
+    return box;
+  }
+
+  /* ---------- Σελίδα ---------- */
+  function render() {
+    var root = h('div', 'cx-workbench');
+    if (flashMsg) {
+      var f = h('p', 'cx-flash', flashMsg);
+      f.setAttribute('role', 'status'); f.tabIndex = -1;
+      root.appendChild(f);
+      pendingFocus = f; flashMsg = '';
+    }
+    root.appendChild(h('p', 'cx-mystery', cat.mystery));
+
+    if (!docsRead()) {
+      root.appendChild(h('p', null, 'Πριν γράψεις υπόθεση, εξέτασε στο Γραφείο:'));
+      var ul = h('ul');
+      ul.appendChild(h('li', null, (C.hasEvidence('ev_c1_letter') ? '✔ ' : '☐ ') + 'την επιστολή του Cremonini'));
+      ul.appendChild(h('li', null, (C.hasEvidence('ev_c1_notes') ? '✔ ' : '☐ ') + 'το σημειωματάριο παρατηρήσεων'));
+      root.appendChild(ul);
+      return root;
+    }
+
+    var cur = hypothesis();
+    var after = tested();
+
+    if (!after) {
+      root.appendChild(h('h4', 'cx-sub', '1. Υπόθεση'));
+      root.appendChild(hypothesisForm(cur, false));
+      if (cur) {
+        root.appendChild(h('h4', 'cx-sub', '2. Πρόβλεψη'));
+        if (!hasPrediction()) {
+          root.appendChild(h('p', 'cx-muted', 'Η δοκιμή θα ελέγξει το όργανο σε έναν επίγειο στόχο. Μπορείς να τη συνδέσεις με την υπόθεσή σου, αλλά δεν θα απαντήσει από μόνη της τι είναι τα σημεία γύρω από τον Δία. Αφού κλειδώσει, η πρόβλεψη δεν αλλάζει.'));
+          root.appendChild(predictionForm());
+        } else {
+          var p = prediction();
+          root.appendChild(record('Η πρόβλεψή σου (κλειδωμένη)', p.text));
+          root.appendChild(h('p', null, 'Επόμενο βήμα: δοκίμασε το τηλεσκόπιο στο Τραπέζι Πειραμάτων.'));
+        }
+      }
+      return root;
+    }
+
+    /* Μετά τη δοκιμή */
+    root.appendChild(h('h4', 'cx-sub', 'Η πορεία σου'));
+    root.appendChild(record('Υπόθεση', cur ? cur.text : '—', cur && cur.reason));
+    var pr = prediction();
+    root.appendChild(record('Πρόβλεψη (κλειδωμένη πριν από τη δοκιμή)', pr ? pr.text : '—'));
+    var ob = C.latest(CASE, 'observations', cat.observation.id);
+    root.appendChild(record('Παρατήρηση', ob ? ob.text : cat.observation.text));
+    C.logActivity(CASE, 'a_c1_compared', 'Ημερολόγιο', 'Συνέκρινες την πρόβλεψή σου με την παρατήρηση.');
+    root.appendChild(h('p', 'cx-comparison', comparisonText()));
+    root.appendChild(h('p', 'cx-muted', 'Το αποτέλεσμα αφορά έναν επίγειο στόχο, όχι ακόμη τα σημεία γύρω από τον Δία. Τι σημαίνει για την υπόθεσή σου; Μπορείς να την κρατήσεις ή να την αναθεωρήσεις· δεν υπάρχει «σωστή» επιλογή σε αυτό το σημείο.'));
+    root.appendChild(h('h4', 'cx-sub', 'Αναθεώρηση'));
+    root.appendChild(hypothesisForm(cur, true));
+    return root;
+  }
+
+  return {
+    render: render, status: status, hasPrediction: hasPrediction, docsRead: docsRead,
+    saveHypothesis: saveHypothesis, savePrediction: savePrediction, recordObservation: recordObservation,
+    takePendingFocus: function () { var f = pendingFocus; pendingFocus = null; return f; }
+  };
+}());
+
+/* <<c1notes>>: σχεδιάζει το Ερευνητικό Σημείωμα του Φακέλου Ι. */
+Macro.add('c1notes', {
+  handler: function () {
+    this.output.appendChild(setup.Case1.render());
+    setTimeout(function () { var f = setup.Case1.takePendingFocus(); if (f) { f.focus(); } }, 0);
+  }
+});
+/* <<c1status>>: σύντομη κατάσταση υπόθεσης/πρόβλεψης (απλό κείμενο). */
+Macro.add('c1status', {
+  handler: function () { this.output.appendChild(document.createTextNode(setup.Case1.status())); }
+});
+
+/* Προσβασιμότητα: κάθε pin παίρνει το όνομά του από την ετικέτα του. */
+jQuery(document).on(':passagedisplay', function () {
+  jQuery('#passages .pin').each(function () {
+    var label = jQuery(this).find('.pin-label').text();
+    jQuery(this).find('button').attr('aria-label', label);
+  });
 });

@@ -4,6 +4,7 @@
   <div class="station-tabs">
     [[📜 Γραφείο (Πάδοβα)->Case1_Desk]]
     <span class="station-active">🔭 Τραπέζι Πειραμάτων</span>
+    [[✍️ Ερευνητικό Σημείωμα->Case1_Hypothesis]]
     [[📚 Βιβλιοθήκη->Library_Shelves]]
     [[🏛️ Hub->Hub]]
   </div>
@@ -17,7 +18,17 @@
 
   <div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_terrestrial') ? ' done' : '')" style="top: 34%; left: 29%;">
     <span class="pin-label">Τηλεσκόπιο (Δοκιμή Βαθμονόμησης)</span>
-    <<link "🔭">>
+    <<button "🔭">>
+      <<if not setup.Case1.hasPrediction()>>
+        <<run
+          Dialog.setup("Πρώτα η πρόβλεψη", "codex-dialog");
+          Dialog.wiki(`
+            <h3>Πριν δοκιμάσεις το τηλεσκόπιο</h3>
+            <p>Κατάγραψε πρώτα στο <strong>Ερευνητικό Σημείωμα</strong> (Γραφείο) την υπόθεσή σου και τι περιμένεις να δεις. Έτσι, το αποτέλεσμα της δοκιμής θα έχει νόημα ως έλεγχος.</p>
+          `);
+          Dialog.open();
+        >>
+      <<else>>
       <<run setup.Codex.collect("ev_c1_terrestrial")>>
       <<run
         Dialog.setup("Πείραμα Βαθμονόμησης — Καμπαναριό Πάδοβας", "codex-dialog");
@@ -30,12 +41,14 @@
         $(document).one(':dialogclosed', function () { Engine.show(); });
         Dialog.open();
       >>
-    <</link>>
+        <<run setup.Case1.recordObservation()>>
+      <</if>>
+    <</button>>
   </div>
 
   <div class="pin" style="top: 81%; left: 51%;">
     <span class="pin-label">Σχέδια Φακών & Διάθλασης</span>
-    <<link "📐">>
+    <<button "📐">>
       <<run
         Dialog.setup("Οπτικά Σχεδιαγράμματα", "codex-dialog");
         Dialog.wiki(`
@@ -44,12 +57,12 @@
         `);
         Dialog.open();
       >>
-    <</link>>
+    <</button>>
   </div>
 
   <div @class="'pin' + (setup.Codex.did('a_c1_orrery') ? ' done' : '')" style="top: 47%; left: 82%;">
     <span class="pin-label">Μηχανικό Ορρέι Δία</span>
-    <<link "⚙️">>
+    <<button "⚙️">>
       <<if setup.Codex.hasEvidence("ev_c1_terrestrial")>>
         <<run setup.Codex.logActivity("case1", "a_c1_orrery", "Εργαστήριο", "Ενεργοποίησες το μηχανικό μοντέλο του Δία.")>>
         <<run
@@ -72,7 +85,7 @@
           Dialog.open();
         >>
       <</if>>
-    <</link>>
+    <</button>>
   </div>
 </div>
 <</nobr>>

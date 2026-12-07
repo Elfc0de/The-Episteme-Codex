@@ -169,7 +169,7 @@ a:hover {
   z-index: 10;
 }
 
-.pin a {
+.pin a, .pin button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -187,13 +187,13 @@ a:hover {
   cursor: pointer;
 }
 
-.pin a:hover {
+.pin a:hover, .pin button:hover {
   transform: scale(1.16);
   box-shadow: 0 0 22px rgba(255, 226, 130, 1);
 }
 
 /* Όταν ένα στοιχείο έχει ήδη εξεταστεί */
-.pin.done a {
+.pin.done a, .pin.done button {
   background: radial-gradient(circle, #6da37a 0%, #2f5d3e 80%);
   border-color: #d6f5de;
   color: #ffffff !important;
@@ -220,7 +220,7 @@ a:hover {
   box-shadow: 0 4px 10px rgba(0,0,0,0.6);
 }
 
-.pin:hover .pin-label {
+.pin:hover .pin-label, .pin:focus-within .pin-label {
   opacity: 1;
 }
 
@@ -288,6 +288,7 @@ a:hover {
 
 .confront-btn a {
   display: inline-block;
+  margin: 4px 6px;
   padding: 11px 22px;
   background: linear-gradient(135deg, #6b2d2c, #421817);
   border: 1px solid #d4af37;
@@ -399,4 +400,38 @@ a:hover {
 #ui-dialog-body.codex-dialog .cx-log li { margin: 6px 0; }
 #ui-dialog-body.codex-dialog .cx-cat { display: inline-block; background: #8b6b2e; color: #fff8e6; border-radius: 10px; padding: 0 9px; font-size: 0.78em; margin-right: 4px; }
 #ui-dialog-body.codex-dialog .cx-copy { margin-top: 12px; padding: 8px 14px; background: #2b2318; color: #f3e6c8; border: 1px solid #8b6b2e; border-radius: 4px; cursor: pointer; font-family: inherit; }
+
+/* === PINS ΩΣ ΚΟΥΜΠΙΑ (πληκτρολόγιο, αναγνώστες οθόνης) === */
+.pin button {
+  padding: 0;
+  font-family: inherit;
+  line-height: 1;
+  appearance: none;
+}
+.pin button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* === ΕΡΕΥΝΗΤΙΚΟ ΣΗΜΕΙΩΜΑ (Φάκελος Ι) === */
+.notes-status { flex-basis: 100%; font-size: 0.88em; color: #cdbf9f; margin-top: 4px; }
+.cx-workbench .cx-mystery { font-style: italic; }
+.cx-workbench .cx-sub { margin: 18px 0 6px; font-family: 'Cinzel', serif; color: #e5c158; letter-spacing: 1px; text-transform: uppercase; font-size: 1em; }
+.cx-workbench .cx-muted { color: #cdbf9f; font-size: 0.92em; }
+.cx-workbench .cx-fieldset { border: 1px solid #5c4928; border-radius: 6px; padding: 8px 14px 12px; margin: 10px 0; background: rgba(20, 17, 14, 0.7); }
+.cx-workbench .cx-fieldset legend { color: #e5c158; padding: 0 8px; }
+.cx-workbench .cx-option { display: flex; gap: 12px; align-items: flex-start; padding: 10px 6px; border-radius: 4px; cursor: pointer; }
+.cx-workbench .cx-option:hover { background: rgba(212, 175, 55, 0.08); }
+.cx-workbench .cx-option input { flex: none; width: 20px; height: 20px; margin-top: 4px; accent-color: #d4af37; }
+.cx-workbench .cx-field { display: block; margin: 12px 0; }
+.cx-workbench .cx-field span { display: block; margin-bottom: 4px; font-size: 0.92em; color: #cdbf9f; }
+.cx-workbench .cx-field input[type="text"] { width: 100%; max-width: 560px; box-sizing: border-box; padding: 9px 10px; background: #14110e; color: #e8e0d5; border: 1px solid #5c4928; border-radius: 4px; font: inherit; }
+.cx-workbench .cx-submit { padding: 10px 18px; background: #2b2318; color: #f3e6c8; border: 1px solid #d4af37; border-radius: 4px; font: inherit; cursor: pointer; }
+.cx-workbench .cx-submit:hover { background: #473822; }
+.cx-workbench .cx-submit:focus-visible, .cx-workbench .cx-option input:focus-visible, .cx-workbench .cx-field input:focus-visible, .cx-workbench .cx-flash:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+.cx-workbench .cx-flash { background: rgba(47, 93, 62, 0.25); border-left: 3px solid #2f5d3e; padding: 8px 12px; border-radius: 4px; }
+.cx-workbench .cx-error { color: #ff9b8f; margin: 6px 0; }
+.cx-workbench .cx-record { background: rgba(30, 26, 22, 0.85); border-left: 4px solid #d4af37; padding: 10px 16px; margin: 10px 0; border-radius: 6px; }
+.cx-workbench .cx-record strong { display: block; color: #e5c158; margin-bottom: 2px; }
+.cx-workbench .cx-comparison { font-weight: bold; }
 

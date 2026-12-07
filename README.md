@@ -39,7 +39,8 @@
 | `grantTool(toolId)` / `hasTool(toolId)` | Παραχώρηση και έλεγχος εργαλείου |
 | `logActivity(caseId, id, category, text, repeatable)` | Εγγραφή στο Activity Log (μία φορά ανά `id`, εκτός αν `repeatable`) |
 | `did(id)` | Έλεγχος αν έχει καταγραφεί ένα ορόσημο |
-| `recordEntry(caseId, type, text, id)` | Καταγραφή στο Ημερολόγιο· ίδιο `id` = νέα έκδοση, οι παλιές μένουν |
+| `recordEntry(caseId, type, text, id, extra)` | Καταγραφή στο Ημερολόγιο· ίδιο `id` = νέα έκδοση, οι παλιές μένουν· το `extra` προσθέτει πεδία (π.χ. `choice`, `reason`) |
+| `latest(caseId, type, id)` | Τελευταία έκδοση μιας καταγραφής ή `null` |
 | `openPanel('journal' \| 'evidence' \| 'tools' \| 'log')` | Ανοίγει το αντίστοιχο panel |
 
 Νέα τεκμήρια και εργαλεία προστίθενται μόνο στο `catalog` του `src/story.js`.

@@ -18,7 +18,7 @@
 
   <div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_letter') ? ' done' : '')" style="top: 72%; left: 21%;">
     <span class="pin-label">Επιστολή C. Cremonini</span>
-    <<link "✉️">>
+    <<button "✉️">>
       <<run setup.Codex.collect("ev_c1_letter")>>
       <<run
         Dialog.setup("Σφραγισμένη Επιστολή — Cesare Cremonini (1610)", "codex-dialog");
@@ -31,12 +31,12 @@
         $(document).one(':dialogclosed', function () { Engine.show(); });
         Dialog.open();
       >>
-    <</link>>
+    <</button>>
   </div>
 
   <div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_notes') ? ' done' : '')" style="top: 74%; left: 49%;">
     <span class="pin-label">Σημειωματάριο Παρατηρήσεων</span>
-    <<link "📖">>
+    <<button "📖">>
       <<run setup.Codex.collect("ev_c1_notes")>>
       <<run
         Dialog.setup("Σημειωματάριο Γαλιλαίου — Sidereus Nuncius", "codex-dialog");
@@ -48,11 +48,13 @@
         $(document).one(':dialogclosed', function () { Engine.show(); });
         Dialog.open();
       >>
-    <</link>>
+    <</button>>
   </div>
 </div>
 
 <div class="confront-bar">
+  <span class="confront-btn">[[✍️ Ερευνητικό Σημείωμα->Case1_Hypothesis]]</span>
   <span class="confront-btn">[[⚖️ Αντιπαράθεση με τον Cremonini->Case1_Debate]]</span>
+  <div class="notes-status">Σημείωμα: <<c1status>></div>
 </div>
 <</nobr>>
