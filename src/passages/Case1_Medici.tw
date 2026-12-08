@@ -1,0 +1,17 @@
+<<set $codex.nav.returnTo = "Case1_Table">>
+<<nobr>>
+<div class="station-nav">
+  <div class="station-tabs">
+    [[📜 Γραφείο (Πάδοβα)->Case1_Desk]]
+    [[🔭 Τραπέζι Πειραμάτων->Case1_Table]]
+    <span class="station-active">🪐 Πίνακας Μεδίκειων άστρων</span>
+    [[✍️ Ερευνητικό Σημείωμα->Case1_Hypothesis]]
+    [[📚 Βιβλιοθήκη->Library_Shelves]]
+    [[🏛️ Hub->Hub]]
+  </div>
+</div>
+<</nobr>>
+
+<div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Πίνακας των Μεδίκειων άστρων</div>
+
+<<nobr>><div class="codex-box"><<c1medici>></div><</nobr>>

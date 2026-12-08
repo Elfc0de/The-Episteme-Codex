@@ -360,6 +360,13 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   // Στο κινητό η πλαϊνή μπάρα, όταν είναι ανοιχτή, καλύπτει την οθόνη: την κλείνουμε όπως θα έκανε ο παίκτης.
   if (!(await page.locator('#ui-bar.stowed').count())) { await page.locator('#ui-bar-toggle').click(); await page.waitForTimeout(300); }
   check('Τραπέζι: ένδειξη νυχτών', /Νύχτες: 3 από 3/.test(await text()));
+  // --- Πίνακας Μεδίκειων άστρων: κλειδωμένος μέχρι να γίνει μία νυχτερινή παρατήρηση (Increment 4a) ---
+  const mediciPin = page.locator('.pin button[aria-label^="Πίνακας Μεδίκειων"]');
+  check('Τραπέζι: pin του πίνακα με όνομα και δήλωση σχεδιαστικής μυθοπλασίας, και το 🌙 στα κεριά', (await mediciPin.count()) === 1 && /σχεδιαστική μυθοπλασία/.test(await mediciPin.getAttribute('aria-label')) && (await page.locator('.pin button[aria-label^="Νυχτερινές"]').count()) === 1);
+  await mediciPin.click(); await page.waitForTimeout(250);
+  check('Πίνακας: χωρίς νυχτερινή παρατήρηση δεν ανοίγει (διάλογος, μένει στο Τραπέζι)', (await pname()) === 'Case1_Table' && /Ο πίνακας ρυθμίζεται με σημεία που έχεις δει/.test(await dialogText()));
+  await closeDialog();
+  check('Πίνακας: δεν υπάρχει τεκμήριο ούτε ρύθμιση πριν την παρατήρηση', !(await vars()).codex.cases.case1.evidence.includes('ev_c1_medici') && !(await vars()).codex.cases.case1.medici.locked);
   await page.locator('.pin button', { hasText: '🌙' }).click(); await page.waitForTimeout(250);
   check('Case1_Night ανοίγει μετά τη δοκιμή του οργάνου', (await pname()) === 'Case1_Night');
   check('Κεντρική οθόνη: 3 νύχτες, 4 κάρτες, καμία χρησιμοποιημένη', /Νύχτες που απομένουν: 3 από 3/.test(await text()) && (await page.locator('.nt-card').count()) === 4 && (await page.locator('.nt-slot').count()) === 3 && (await nightState()).used.length === 0);
@@ -508,6 +515,135 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   check('Journal: οι παρατηρήσεις της νύχτας εμφανίζονται', /Περιστροφή σωλήνα/.test(t) && /Δεύτερος παρατηρητής/.test(t) && /Σύγκριση δύο νυχτών/.test(t));
   await closeDialog();
   check('Δεν υπάρχει $score ούτε πόντοι στο εργαστήριο', !('score' in (await vars())));
+
+
+  // ===== Πίνακας Μεδίκειων άστρων (Increment 4a) =====
+  await page.evaluate(() => SugarCube.Engine.play('Case1_Table')); await page.waitForTimeout(200);
+  await stowBar();
+  check('Τραπέζι: το pin του πίνακα δεν είναι ακόμη ολοκληρωμένο', (await page.locator('.pin.done button[aria-label^="Πίνακας Μεδίκειων"]').count()) === 0);
+  await page.locator('.pin button[aria-label^="Πίνακας Μεδίκειων"]').click(); await page.waitForTimeout(300);
+  check('Πίνακας ανοίγει μετά από νυχτερινή παρατήρηση: 4 δείκτες, 4 ολισθητές, δεν είναι κλειδωμένος', (await pname()) === 'Case1_Medici' && (await page.locator('.md-marker').count()) === 4 && (await page.locator('.md-row input[type=range]').count()) === 4 && !(await c1()).medici.locked && /Βήμα 1/.test(await text()));
+  check('Δήλωση σχεδιαστικής μυθοπλασίας και μη τεκμηριωμένου ιστορικού οργάνου', /Σχεδιαστική μυθοπλασία/.test(await text()) && /δεν είναι τεκμηριωμένο ιστορικό όργανο/.test(await text()) && /μυθοπλαστική προσομοίωση/.test(await text()));
+  check('Ο πίνακας έχει περιγραφή, ολισθητές με όνομα και πίνακα δεδομένων', /τέσσερις δείκτες/.test(await page.locator('.md-board').getAttribute('aria-label')) && (await page.locator('.md-row label').count()) === 4 && (await page.locator('details.nt-data').count()) === 1);
+  check('Ο πίνακας δεν ξοδεύει νύχτα και ξεκινά με 0 από 4', (await nightState()).used.length === 4 && /Ταιριάζουν 0 από 4/.test(await page.locator('.md-status').textContent()));
+  await shot('13_medici_setup');
+  const svgPt = async x => { await page.locator('.md-board').scrollIntoViewIfNeeded(); return page.evaluate(x => { const sv = document.querySelector('.md-board'); const p = sv.createSVGPoint(); p.x = x; p.y = 12; const q = p.matrixTransform(sv.getScreenCTM()); return { x: q.x, y: q.y }; }, x); };
+  const mpos = async () => (await c1()).medici.pos;
+  const dragMarker = async (id, toX) => {
+    const cur = (await mpos())[id]; const a = await svgPt(cur), b = await svgPt(toX);
+    await page.mouse.move(a.x, a.y); await page.mouse.down();
+    for (let i = 1; i <= 8; i++) { await page.mouse.move(a.x + (b.x - a.x) * i / 8, a.y); }
+    await page.mouse.up(); await page.waitForTimeout(60);
+  };
+  // Κλείδωμα πριν ταιριάξουν: μήνυμα, δεν κλειδώνει
+  check('Το κλείδωμα είναι aria-disabled όσο δεν ταιριάζουν', (await page.locator('.md-lock .cx-submit').getAttribute('aria-disabled')) === 'true');
+  await page.locator('.md-lock .cx-submit').click({ force: true });
+  check('Κλείδωμα πριν ταιριάξουν: μήνυμα σφάλματος, δεν κλειδώνει, δεν υπάρχει εγγραφή', (await page.locator('.md-lock .cx-error').count()) === 1 && !(await c1()).medici.locked && !(await logIds()).includes('a_c1_medici_set'));
+  // Σύρσιμο ενός δείκτη
+  await dragMarker('1', -60);
+  check('Σύρσιμο δείκτη: η θέση αλλάζει, ο ολισθητής ακολουθεί και ο δείκτης ταιριάζει (✔)', (await mpos())['1'] === -60 && (await page.locator('#md-in-1').inputValue()) === '-60' && /Ταιριάζουν 1 από 4/.test(await page.locator('.md-status').textContent()) && (await page.locator('.md-marker.md-ok').count()) === 1);
+  // Πληκτρολόγιο στον ολισθητή
+  await page.locator('#md-in-2').focus();
+  for (let i = 0; i < 3; i++) { await page.keyboard.press('ArrowRight'); }
+  check('Ολισθητής με πληκτρολόγιο: τα βελάκια αλλάζουν τη θέση και το aria-valuetext', (await mpos())['2'] === 3 && /Δ 3/.test(await page.locator('#md-in-2').getAttribute('aria-valuetext')));
+  await dragMarker('2', -30);
+  for (const [id, v] of [['4', 13], ['5', 29]]) { await page.locator('#md-in-' + id).fill(String(v)); await page.waitForTimeout(40); }
+  check('Και οι τέσσερις δείκτες ταιριάζουν: μήνυμα και ενεργό κλείδωμα', /Και οι τέσσερις δείκτες ταιριάζουν/.test(await page.locator('.md-status').textContent()) && (await page.locator('.md-lock .cx-submit').getAttribute('aria-disabled')) === 'false' && (await page.locator('.md-marker.md-ok').count()) === 4);
+  await shot('13_medici_matched');
+  check('Χωρίς οριζόντια υπερχείλιση (πίνακας, βήμα 1)', await noOverflow());
+  await page.locator('.md-lock .cx-submit').click(); await page.waitForTimeout(500);
+  let md = (await c1()).medici;
+  check('Κλείδωμα: οι δείκτες κουμπώνουν στη ρύθμιση της νύχτας 1, μία εγγραφή καταγραφής', md.locked && JSON.stringify(md.pos) === '{"1":-62,"2":-28,"4":12,"5":30}' && (await logIds()).filter(i => i === 'a_c1_medici_set').length === 1 && /Βήμα 2/.test(await text()) && (await page.locator('.md-row').count()) === 0);
+  await page.waitForTimeout(900);
+  await shot('13_medici_locked');
+  check('Ο μοχλός χωρίς επιλογή δίνει μήνυμα και δεν προβλέπει', (await (async () => { await page.locator('.md-controls .cx-submit').click(); return page.locator('.md-controls .cx-error').count(); })()) === 1 && (await page.locator('.md-pred').count()) === 0);
+  check('Βήμα 2: δύο μηχανισμοί, τρεις νύχτες, το σημειωματάριο φαίνεται κλειστό και δεν υπάρχει ακόμη σύγκριση', (await page.locator('input[name="md_mech"]').count()) === 2 && (await page.locator('input[name="md_night"]').count()) === 3 && /κλειστό/.test(await page.locator('.md-board').evaluate(e => e.textContent)) && (await page.locator('.md-ink-dot').count()) === 0);
+  const mdBoard = () => page.locator('.md-board').evaluate(e => e.getAttribute('aria-label'));
+  const pickMech = async m => { await page.locator('.cx-option', { hasText: 'Κάμα ' + m }).click(); };
+  const pickNight = async n => { await page.locator('.nt-pill', { hasText: 'Νύχτα ' + n }).click(); };
+  const crank = async () => { await page.locator('.md-controls .cx-submit').click(); await page.waitForTimeout(150); };
+  const compare = async () => { await page.locator('.md-readout .cx-submit').click(); await page.waitForTimeout(400); };
+  // Κάμα Α, νύχτα 4
+  await pickMech('Α'); await pickNight(4); await crank();
+  const predA = await page.locator('.md-pred').textContent();
+  check('Κάμα Α, νύχτα 4: πρόβλεψη πριν ανοίξει το σημειωματάριο (χωρίς καταγραφή)', /δείκτης 1: Α 77/.test(predA) && /δείκτης 4: Α 3/.test(predA) && /δείκτης 5: Δ 15/.test(predA) && (await page.locator('.md-ink-dot').count()) === 0 && (await page.locator('.md-tablebox table').count()) === 0 && (await c1()).medici.tests.length === 0);
+  await page.waitForTimeout(900);
+  await shot('13_medici_predA');
+  await compare();
+  check('Κάμα Α, νύχτα 4: 0 από 4, πίνακας σύγκρισης με ✖ και τέσσερις τελείες καταγραφής', /0 από 4 δείκτες εντός ανοχής/.test(await page.locator('.md-result').textContent()) && (await page.locator('.md-tablebox tbody tr').count()) === 4 && (await page.locator('.md-tablebox td', { hasText: '✖' }).count()) === 4 && (await page.locator('.md-ink-dot').count()) === 4 && (await page.locator('.md-marker.md-miss').count()) === 4);
+  md = (await c1()).medici;
+  check('Σύγκριση Α4: καταγράφεται μία φορά (state και Activity Log)', md.tests.length === 1 && md.tests[0].mech === 'A' && md.tests[0].night === 4 && md.tests[0].hits === 0 && (await logIds()).filter(i => i === 'a_c1_medici_A_4').length === 1);
+  check('Δεν προσφέρεται ακόμη καταγραφή στο Journal (δοκιμάστηκε μόνο ο ένας μηχανισμός)', (await page.locator('.md-summary .cx-submit').count()) === 0 && /Δοκίμασε και τους δύο μηχανισμούς/.test(await page.locator('.md-summary').textContent()));
+  await shot('13_medici_compareA');
+  // Κάμα Β, νύχτα 4
+  await pickMech('Β'); 
+  check('Η αλλαγή μηχανισμού επαναφέρει τον πίνακα στη νύχτα 1 και κρύβει τη σύγκριση', (await page.locator('.md-pred').count()) === 0 && (await page.locator('.md-tablebox table').count()) === 0 && (await page.locator('.md-ink-dot').count()) === 0);
+  await crank();
+  const predB = await page.locator('.md-pred').textContent();
+  check('Κάμα Β, νύχτα 4: πρόβλεψη', /δείκτης 1: Δ 39/.test(predB) && /δείκτης 2: Δ 47/.test(predB) && /δείκτης 4: Α 20/.test(predB) && /δείκτης 5: Δ 4/.test(predB));
+  await compare();
+  check('Κάμα Β, νύχτα 4: 4 από 4 και ✔', /4 από 4 δείκτες εντός ανοχής/.test(await page.locator('.md-result').textContent()) && (await page.locator('.md-tablebox td', { hasText: '✔' }).count()) === 4 && (await page.locator('.md-marker.md-ok').count()) === 4);
+  await shot('13_medici_compareB');
+  // Επανάληψη της ίδιας σύγκρισης: δεν διπλογράφεται
+  await crank(); await compare();
+  md = (await c1()).medici;
+  check('Επανάληψη της ίδιας σύγκρισης δεν δημιουργεί διπλή εγγραφή', md.tests.length === 2 && (await logIds()).filter(i => i === 'a_c1_medici_B_4').length === 1);
+  check('Μετά και από τους δύο μηχανισμούς προσφέρεται η καταγραφή στο Journal και δεν υπάρχει τεκμήριο ακόμη', (await page.locator('.md-summary .cx-submit', { hasText: 'Κατάγραψε' }).count()) === 1 && !(await c1()).evidence.includes('ev_c1_medici'));
+  check('Χωρίς οριζόντια υπερχείλιση (πίνακας, βήμα 2)', await noOverflow());
+  await page.locator('.md-summary .cx-submit').click(); await page.waitForTimeout(400);
+  cc = await c1();
+  check('Journal: τεκμήριο ev_c1_medici με αποτέλεσμα, παρατήρηση o_medici και εγγραφές', cc.evidence.includes('ev_c1_medici') && /Κάμα Α.*νύχτα 4, 0 από 4/.test(cc.notes.ev_c1_medici) && /Κάμα Β.*νύχτα 4, 4 από 4/.test(cc.notes.ev_c1_medici) && cc.journal.observations.filter(o => o.id === 'o_medici').length === 1 && /σχεδιαστική μυθοπλασία/.test(cc.journal.observations.find(o => o.id === 'o_medici').text) && (await logIds()).filter(i => i === 'got_ev_c1_medici').length === 1);
+  check('Τα όρια του τεκμηρίου εμφανίζονται και λένε ότι δεν αποδεικνύει ηλιοκεντρισμό ή τι είναι τα σημεία', /Τι δείχνει και τι όχι/.test(await text()) && /δεν αποδεικνύει ηλιοκεντρισμό/i.test(await text()) && /Δεν λέει τι είναι τα σημεία/.test(await text()));
+  const mediciConds = await page.evaluate(() => SugarCube.setup.Codex.catalog.evidence.ev_c1_medici.conditions);
+  check('Τεκμήριο: η μηχανική κίνηση δεν λογίζεται τεκμήριο (συνθήκες)', /δεν είναι τεκμήριο/.test(mediciConds));
+  check('Ο μοχλός γυρίζει τα γρανάζια (στυλ περιστροφής)', /rotate\(/.test(await page.locator('.md-gear').first().evaluate(e => e.style.transform)));
+  await shot('13_medici_recorded');
+  // Επιπλέον νύχτες, ενημέρωση παρατήρησης (αναθεώρηση)
+  await pickMech('Β'); await pickNight(6); await crank(); await compare();
+  await pickMech('Α'); await pickNight(2); await crank(); await compare();
+  md = (await c1()).medici;
+  check('Επιπλέον συγκρίσεις: Β6 = 4 από 4, Α2 = 0 από 4', md.tests.some(t => t.mech === 'B' && t.night === 6 && t.hits === 4) && md.tests.some(t => t.mech === 'A' && t.night === 2 && t.hits === 0) && md.tests.length === 4);
+  check('Προσφέρεται ενημέρωση της παρατήρησης (όχι νέο τεκμήριο)', (await page.locator('.md-summary .cx-submit', { hasText: 'Ενημέρωσε' }).count()) === 1);
+  await page.locator('.md-summary .cx-submit', { hasText: 'Ενημέρωσε' }).click(); await page.waitForTimeout(400);
+  cc = await c1();
+  check('Ενημέρωση: νέα έκδοση (rev 2) της παρατήρησης, το τεκμήριο μένει ένα', cc.journal.observations.filter(o => o.id === 'o_medici').length === 2 && cc.journal.observations.filter(o => o.id === 'o_medici')[1].rev === 2 && /νύχτα 2, 0 από 4/.test(cc.journal.observations.filter(o => o.id === 'o_medici')[1].text) && cc.evidence.filter(e => e === 'ev_c1_medici').length === 1 && (await page.locator('.md-summary .cx-submit').count()) === 0);
+  // Save/Load και επιστροφή
+  await page.evaluate(() => SugarCube.Save.slots.save(2));
+  await page.evaluate(() => SugarCube.Engine.play('Start'));
+  await page.evaluate(() => SugarCube.Save.slots.load(2)); await page.waitForTimeout(300);
+  await page.evaluate(() => SugarCube.Engine.show()); await page.waitForTimeout(300);
+  await stowBar();
+  md = (await c1()).medici;
+  check('Save/Load: ο πίνακας μένει κλειδωμένος με τις δοκιμές του και δείχνει το Βήμα 2', md.locked && md.tests.length === 4 && (await pname()) === 'Case1_Medici' && /Βήμα 2/.test(await text()) && (await page.locator('.md-summary li').count()) === 4);
+  await page.evaluate(() => SugarCube.Engine.play('Case1_Table')); await page.waitForTimeout(250);
+  check('Τραπέζι: το pin του πίνακα είναι ολοκληρωμένο', (await page.locator('.pin.done button[aria-label^="Πίνακας Μεδίκειων"]').count()) === 1);
+  await page.locator('.pin button[aria-label^="Πίνακας Μεδίκειων"]').click(); await page.waitForTimeout(300);
+  check('Επιστροφή στον πίνακα: ξεκινά από το Βήμα 2 με κλειστό σημειωματάριο', (await pname()) === 'Case1_Medici' && /Βήμα 2/.test(await text()) && (await page.locator('.md-pred').count()) === 0 && (await page.locator('.md-ink-dot').count()) === 0);
+  // --- Επιμονή αλλαγών μέσα στο passage (ανανέωση σελίδας και Save χωρίς πλοήγηση) ---
+  await page.evaluate(() => SugarCube.Engine.play('Case1_Notebook')); await page.waitForTimeout(500);
+  const pinsBefore = (await pinnedIds()).length;
+  await page.locator('.dc-pin[aria-pressed="false"]').first().click(); await page.waitForTimeout(600);
+  check('Καρφίτσωμα μέσα στο passage αλλάζει το state', (await pinnedIds()).length === pinsBefore + 1);
+  await page.reload(); await page.waitForSelector('#passages .passage'); await page.waitForTimeout(500);
+  check('Ανανέωση σελίδας: ο παίκτης μένει στο passage και το καρφίτσωμα διατηρείται', (await pname()) === 'Case1_Notebook' && (await pinnedIds()).length === pinsBefore + 1);
+  await stowBar();
+  await page.locator('.dc-pin[aria-pressed="false"]').first().click();
+  await page.evaluate(() => SugarCube.Save.slots.save(2));
+  await page.evaluate(() => SugarCube.Engine.play('Start')); await page.waitForTimeout(200);
+  await page.evaluate(() => { SugarCube.Save.slots.load(2); SugarCube.Engine.show(); }); await page.waitForTimeout(400);
+  check('Save αμέσως μετά από ενέργεια μέσα στο passage διατηρεί την ενέργεια', (await pname()) === 'Case1_Notebook' && (await pinnedIds()).length === pinsBefore + 2);
+  check('Το state του Medici επιβιώνει της ανανέωσης', (await c1()).medici.locked && (await c1()).medici.tests.length === 4 && (await c1()).evidence.includes('ev_c1_medici'));
+  // Panels
+  await page.evaluate(() => SugarCube.Engine.play('Hub')); await page.waitForTimeout(150);
+  await openPanel('Τεκμήρια');
+  t = await dialogText();
+  check('Panel Τεκμήρια: 8 τεκμήρια με όρια, ο πίνακας με τύπο «Μοντέλο» και αποτέλεσμα', (t.match(/Όρια:/g) || []).length === 8 && /Πίνακας Μεδίκειων άστρων: δύο μηχανισμοί/.test(t) && /Μοντέλο/.test(t) && /νύχτα 4, 4 από 4/.test(t));
+  await closeDialog();
+  await openPanel('Ημερολόγιο');
+  t = await dialogText();
+  check('Journal: η παρατήρηση του πίνακα εμφανίζεται', /Πίνακας Μεδίκειων άστρων \(σχεδιαστική μυθοπλασία\)/.test(t));
+  await closeDialog();
+  check('Δεν υπάρχει $score ούτε πόντοι στον πίνακα', !('score' in (await vars())));
 
   check('Χωρίς σφάλματα JS στο console', errors.length === 0, errors.join(' | '));
   await browser.close();

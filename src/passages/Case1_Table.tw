@@ -35,7 +35,7 @@
     <</button>>
   </div>
 
-  <div @class="'pin' + (setup.Night.usedActivities().length ? ' done' : '')" style="top: 47%; left: 82%;">
+  <div @class="'pin' + (setup.Night.usedActivities().length ? ' done' : '')" style="top: 57%; left: 39%;">
     <span class="pin-label">Νυχτερινές παρατηρήσεις του Δία</span>
     <<button "🌙">>
       <<if not setup.Codex.hasEvidence("ev_c1_terrestrial")>>
@@ -49,6 +49,24 @@
         >>
       <<else>>
         <<goto "Case1_Night">>
+      <</if>>
+    <</button>>
+  </div>
+
+  <div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_medici') ? ' done' : '')" style="top: 45%; left: 82%;">
+    <span class="pin-label">Πίνακας Μεδίκειων άστρων (σχεδιαστική μυθοπλασία)</span>
+    <<button "🪐">>
+      <<if not setup.Medici.unlocked()>>
+        <<run
+          Dialog.setup("Πρώτα μία παρατήρηση", "codex-dialog");
+          Dialog.wiki(`
+            <h3>Ο πίνακας ρυθμίζεται με σημεία που έχεις δει</h3>
+            <p>Ο πίνακας ανασυνθέτει κινήσεις που έχεις ήδη παρατηρήσει στον ουρανό. Κάνε πρώτα τουλάχιστον μία <strong>νυχτερινή παρατήρηση</strong> (🌙, στα κεριά) και γύρισε εδώ.</p>
+          `);
+          Dialog.open();
+        >>
+      <<else>>
+        <<goto "Case1_Medici">>
       <</if>>
     <</button>>
   </div>

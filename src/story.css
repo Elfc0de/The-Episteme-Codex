@@ -611,3 +611,66 @@ a:hover {
 .dc-go:hover { background: #473822; }
 @media (prefers-reduced-motion: reduce) { .dc-half { transition: none; } .dc-broken .dc-wax-mark, .dc-broken .dc-wax-ring { transition: none; } }
 @media (max-width: 600px) { .dc-paper { padding: 12px; } .dc-pin { display: block; margin: 6px 0 12px; } }
+
+
+/* === ΠΙΝΑΚΑΣ ΜΕΔΙΚΕΙΩΝ ΑΣΤΡΩΝ (Increment 4a) === */
+.md-wrap { max-width: 980px; }
+.md-sub { margin: 0 0 4px; }
+.md-note { margin-top: 18px; }
+.md-board-wrap { display: flex; justify-content: center; margin: 10px 0; }
+.md-stage { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px 22px; align-items: start; }
+.md-stage-board { position: sticky; top: 8px; align-self: start; padding: 4px; }
+.md-stage-side { min-width: 0; }
+.md-tablebox { margin-top: 8px; }
+.md-board { width: 100%; max-width: 620px; height: auto; border-radius: 10px; box-shadow: 0 0 0 3px #8b6b2e, 0 0 0 6px #3d3326, 0 10px 26px rgba(0, 0, 0, 0.65); user-select: none; -webkit-user-select: none; }
+.md-plate { stroke: #5c4928; stroke-width: 1; }
+.md-rail { stroke: #d4af37; stroke-width: 2; stroke-linecap: round; }
+.md-tick { stroke: #a8892f; stroke-width: 1.2; }
+.md-end { fill: #e5c158; font: bold 11px 'Cinzel', serif; }
+.md-cap { fill: #8a7647; font: 7.5px sans-serif; }
+.md-jup { stroke: #5a4630; stroke-width: 0.8; }
+.md-gear { fill: #8b6b2e; stroke: #d4af37; stroke-width: 1.2; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transition: transform 0.9s cubic-bezier(0.4, 0.1, 0.2, 1); }
+.md-gear-hub { fill: #2b2318; stroke: #f3d98b; stroke-width: 1; }
+.md-marker { transition: transform 0.9s cubic-bezier(0.4, 0.1, 0.2, 1); }
+.md-draggable .md-marker { transition: none; cursor: ew-resize; touch-action: none; }
+.md-hit { fill: transparent; }
+.md-pin { stroke: #5a4630; stroke-width: 1.5; }
+.md-pin-n { fill: #2b2318; font: bold 9px sans-serif; pointer-events: none; }
+.md-marker.md-ok .md-pin { stroke: #fff2b2; stroke-width: 2.2; filter: drop-shadow(0 0 3px rgba(255, 242, 178, 0.9)); }
+.md-marker.md-miss .md-pin { stroke: #d97a66; stroke-width: 2.2; }
+.md-ink-base { stroke: rgba(233, 220, 192, 0.35); stroke-width: 0.8; stroke-dasharray: 2 3; }
+.md-ink-label { fill: #cdbf9f; font: italic 7.5px sans-serif; }
+.md-ink-dot { fill: none; stroke: #e9dcc0; stroke-width: 1.4; }
+.md-ink-n { fill: #e9dcc0; font: bold 7.5px sans-serif; }
+.md-guide { stroke: rgba(233, 220, 192, 0.35); stroke-width: 0.8; stroke-dasharray: 1.5 2.5; }
+.md-rows { margin: 8px 0; display: grid; gap: 4px; }
+.md-row { display: grid; grid-template-columns: 96px 1fr 62px 22px; gap: 10px; align-items: center; }
+.md-lab { color: #e5c158; }
+.md-row input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; min-height: 32px; background: transparent; padding: 0; border: 0; margin: 0; accent-color: #d4af37; }
+.md-row input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #3d3326, #8b6b2e); border: 1px solid #d4af37; }
+.md-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d98b, #b8892c); border: 2px solid #5a4630; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
+.md-row input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #3d3326, #8b6b2e); border: 1px solid #d4af37; }
+.md-row input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d98b, #b8892c); border: 2px solid #5a4630; }
+.md-row input[type="range"]:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+.md-val { font-variant-numeric: tabular-nums; color: #f3e6c8; }
+.md-chk { color: #7fd69a; font-weight: bold; }
+.md-status { min-height: 1.4em; color: #cdbf9f; }
+.md-lock { margin: 10px 0; }
+.md-wrap .cx-submit[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.md-controls .cx-submit { margin-top: 8px; }
+.md-readout { margin-top: 12px; }
+.md-readout .cx-sub, .md-summary .cx-sub { margin-top: 12px; }
+.md-result { font-weight: bold; color: #fff2b2; }
+.md-pred { color: #f3e6c8; }
+@media (max-width: 860px) {
+  .md-stage { grid-template-columns: minmax(0, 1fr); }
+  .md-stage-board { top: 0; z-index: 4; background: rgba(20, 17, 14, 0.97); border-bottom: 1px solid #5c4928; margin: 0 -6px; padding: 4px 6px 6px; }
+  .md-stage-board .md-board-wrap { margin: 2px 0; }
+  .md-board { max-width: 460px; }
+}
+@media (max-width: 600px) {
+  .md-row { grid-template-columns: 74px 1fr 50px 16px; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-gear, .md-marker { transition: none; }
+}
