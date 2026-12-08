@@ -21,6 +21,7 @@ setup.Codex = (function () {
   }
 
   var JOURNAL_SECTIONS = [
+    ['notes', 'Καρφιτσωμένες σημειώσεις', 'Δεν έχεις καρφιτσώσει ακόμη φράσεις από τα έγγραφα του Γραφείου.'],
     ['hypotheses', 'Υποθέσεις'],
     ['predictions', 'Προβλέψεις'],
     ['observations', 'Παρατηρήσεις'],
@@ -43,6 +44,44 @@ setup.Codex = (function () {
           { id: 'unsure', text: 'Δεν έχω βάση για πρόβλεψη· θα δω τι θα συμβεί.' }
         ],
         observation: { id: 'o1' },
+        /* Τα έγγραφα του Γραφείου (μυθοπλαστική προσομοίωση). Κάθε segment με pin μπορεί να καρφιτσωθεί στο Ημερολόγιο.
+           Το κείμενο δεν λέει ποια σημεία είναι «πραγματικά» και ποια όχι. */
+        pinLimit: 5,
+        documents: {
+          letter: {
+            title: 'Επιστολή του Cesare Cremonini (Πάδοβα, 1610)',
+            source: 'Επιστολή Cremonini',
+            blocks: [
+              { kind: 'p', segs: [
+                { text: 'Προς τον Ερευνητή της Πάδοβας: αρνούμαι να συμμετάσχω σε θεάματα με μεταλλικούς σωλήνες. ' },
+                { pin: 'l_stick', text: 'Ξέρεις καλά ότι ένα ίσιο ραβδί φαίνεται σπασμένο στο νερό και οι γυάλινοι φακοί παραμορφώνουν το φως.' }
+              ] },
+              { kind: 'p', segs: [
+                { pin: 'l_illusion', text: 'Πώς μπορείς να μου εγγυηθείς ότι αυτά τα έξι «φωτάκια» γύρω από τον Δία δεν είναι οφθαλμαπάτες του γυαλιού, αφού κανείς δεν μπορεί να ανέβει στον ουρανό να τα αγγίξει;' },
+                { text: ' ' },
+                { pin: 'l_stay', text: 'Μέχρι να μου αποδείξεις ότι το ίδιο το όργανο είναι αξιόπιστο, μένω στο αριστοτελικό σύστημα.' }
+              ] },
+              { kind: 'sign', text: 'Cesare Cremonini, Καθηγητής Φυσικής Φιλοσοφίας' }
+            ]
+          },
+          notebook: {
+            title: 'Σημειωματάριο παρατηρήσεων (Ιανουάριος 1610)',
+            source: 'Σημειωματάριο',
+            blocks: [
+              { kind: 'p', segs: [
+                { pin: 'n_six', text: 'Επί επτά συνεχόμενες νύχτες, το σημειωματάριο καταγράφει έξι μικρά φωτεινά σημεία κοντά στον Δία, σχεδιασμένα σαν μικρά αστέρια γύρω του, χωρίς να βρίσκονται όλα στην ίδια ευθεία.' },
+                { text: ' ' },
+                { pin: 'n_move', text: 'Μερικά φαίνεται να αλλάζουν θέση από νύχτα σε νύχτα· για άλλα η καταγραφή δεν είναι σαφής.' },
+                { text: ' ' },
+                { pin: 'n_unknown', text: 'Το σημειωματάριο δεν λέει ποια είναι ποια.' }
+              ] },
+              { kind: 'p', segs: [
+                { pin: 'n_aristotle', text: 'Μια τέτοια κίνηση γύρω από τον Δία δύσκολα χωρά στην αριστοτελική εικόνα, όπου όλα περιστρέφονται γύρω από τη Γη.' }
+              ] },
+              { kind: 'aside', label: 'Σημείωση ερευνητή', text: 'Αν απλώς πω στον Cremonini «κοίτα με τα μάτια σου», θα με παγιδεύσει. Πρέπει να πάω στο Τραπέζι Πειραμάτων για να δοκιμάσω την αξιοπιστία του τηλεσκοπίου.' }
+            ]
+          }
+        },
         /* Δοκιμή στο καμπαναριό (Increment 3a): η ευκρίνεια είναι μέγιστη στο sweetSpot του ρυθμιστικού (0–100). */
         tower: {
           sweetSpot: 62, sharpTolerance: 5,
@@ -174,7 +213,7 @@ setup.Codex = (function () {
 
   /* ---------- State ---------- */
   function newCase() {
-    return { evidence: [], journal: { hypotheses: [], predictions: [], observations: [], conclusions: [] }, tower: { attempts: [] }, night: { used: [], sessions: {}, supplementary: 0 }, notes: {} };
+    return { evidence: [], journal: { notes: [], hypotheses: [], predictions: [], observations: [], conclusions: [] }, tower: { attempts: [] }, night: { used: [], sessions: {}, supplementary: 0 }, notes: {} };
   }
   function newState() {
     return {
@@ -239,12 +278,86 @@ setup.Codex = (function () {
         c.notes[evId] = String(note);
       }
       logActivity(def.caseId, 'got_' + evId, def.logCategory, def.logText);
+      notify('Νέο τεκμήριο: ' + def.title, 'evidence');
     }
     return added;
   }
   function evidenceNote(evId) {
     var c = cs(evidenceDef(evId).caseId);
     return (c.notes && c.notes[evId]) || '';
+  }
+
+  /* ---------- Ειδοποιήσεις (toast) και ένδειξη «νέο» στα κουμπιά της sidebar ----------
+     Το toast είναι περιοχή aria-live που δεν παίρνει εστίαση· ό,τι λέει υπάρχει και στα panels. Η ένδειξη «νέο» δεν αποθηκεύεται (UI μόνο). */
+  var fresh = {};
+  var toastTimer = null;
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function applyFresh() {
+    var btns = document.querySelectorAll('[data-cx-panel]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], on = !!fresh[b.getAttribute('data-cx-panel')];
+      b.classList.toggle('cx-fresh', on);
+      var tag = b.querySelector('.cx-new');
+      if (on && !tag) { tag = document.createElement('span'); tag.className = 'cx-new'; tag.textContent = ' · νέο'; b.appendChild(tag); }
+      if (!on && tag) { b.removeChild(tag); }
+    }
+  }
+  function notify(text, panel) {
+    if (panel) { fresh[panel] = true; applyFresh(); }
+    if (typeof document === 'undefined' || !document.body) { return; }
+    var t = document.getElementById('cx-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'cx-toast'; t.className = 'cx-toast';
+      t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
+      document.body.appendChild(t);
+    }
+    t.textContent = text;
+    /* μικρή καθυστέρηση ώστε να ανακοινωθεί και όταν το κείμενο αλλάζει γρήγορα */
+    setTimeout(function () { t.classList.add('show'); }, 20);
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, reducedMotion() ? 6000 : 4500);
+  }
+  function clearFresh(panel) { delete fresh[panel]; applyFresh(); }
+
+  /* ---------- Καρφιτσωμένες σημειώσεις ---------- */
+  var pinIndex = {};
+  Object.keys(catalog.cases.case1.documents).forEach(function (docId) {
+    var d = catalog.cases.case1.documents[docId];
+    d.blocks.forEach(function (b) {
+      (b.segs || []).forEach(function (seg) {
+        if (seg.pin) { pinIndex[seg.pin] = { id: seg.pin, docId: docId, source: d.source, text: seg.text }; }
+      });
+    });
+  });
+  function pinLimit(caseId) { return catalog.cases[caseId || 'case1'].pinLimit; }
+  function pinned(caseId) {
+    var j = cs(caseId || 'case1').journal;
+    return (j.notes || []).map(function (e) { return pinIndex[e.id]; }).filter(Boolean);
+  }
+  function isPinned(noteId) { return pinned().some(function (p) { return p.id === noteId; }); }
+  function noteLine(p) { return '«' + p.text + '» (' + p.source + ')'; }
+  /* Επιστρέφει 'pinned', 'already' ή 'full'. */
+  function pinNote(noteId) {
+    var p = pinIndex[noteId];
+    if (!p) { throw new Error('Άγνωστη σημείωση: ' + noteId); }
+    if (isPinned(noteId)) { return 'already'; }
+    if (pinned().length >= pinLimit()) { return 'full'; }
+    var j = cs('case1').journal;
+    if (!j.notes) { j.notes = []; }
+    recordEntry('case1', 'notes', noteLine(p), noteId);
+    logActivity('case1', 'a_c1_pin_' + noteId, 'Σημείωση', 'Καρφίτσωσες στο Ημερολόγιο μια φράση από: ' + p.source + '.');
+    notify('Καρφιτσώθηκε στο Ημερολόγιο (' + pinned().length + ' από ' + pinLimit() + ').', 'journal');
+    return 'pinned';
+  }
+  function unpinNote(noteId) {
+    if (!isPinned(noteId)) { return false; }
+    var j = cs('case1').journal;
+    j.notes = j.notes.filter(function (e) { return e.id !== noteId; });
+    notify('Η σημείωση αφαιρέθηκε από το Ημερολόγιο (' + pinned().length + ' από ' + pinLimit() + ').', null);
+    return true;
   }
 
   /* ---------- Tools ---------- */
@@ -327,9 +440,9 @@ setup.Codex = (function () {
     root.appendChild(h('p', 'cx-muted', 'Εδώ κρατάς τις υποθέσεις, τις προβλέψεις, τις παρατηρήσεις και τα συμπεράσματά σου. Όταν αλλάζεις γνώμη, η παλιά εκδοχή παραμένει ορατή.'));
     var j = cs(st().activeCase).journal;
     JOURNAL_SECTIONS.forEach(function (sec) {
-      var entries = j[sec[0]];
+      var entries = j[sec[0]] || [];
       root.appendChild(h('h4', 'cx-sub', sec[1]));
-      if (!entries.length) { root.appendChild(emptyNote('Δεν υπάρχει ακόμη καταγραφή.')); return; }
+      if (!entries.length) { root.appendChild(emptyNote(sec[2] || 'Δεν υπάρχει ακόμη καταγραφή.')); return; }
       var ids = [];
       entries.forEach(function (e) { if (ids.indexOf(e.id) === -1) { ids.push(e.id); } });
       ids.forEach(function (id) {
@@ -338,10 +451,11 @@ setup.Codex = (function () {
         var card = h('div', 'cx-card');
         card.appendChild(h('div', null, last.text));
         if (last.reason) { card.appendChild(h('div', 'cx-muted', 'Αιτιολόγηση: ' + last.reason)); }
+        if (last.noteText) { card.appendChild(h('div', 'cx-muted', 'Στηρίζεται στη σημείωση: ' + last.noteText)); }
         if (versions.length > 1) {
           var d = h('details');
           d.appendChild(h('summary', null, 'Προηγούμενες εκδοχές (' + (versions.length - 1) + ')'));
-          versions.slice(0, -1).forEach(function (v) { d.appendChild(h('p', 'cx-old', 'Έκδοση ' + v.rev + ': ' + v.text + (v.reason ? ' (Αιτιολόγηση: ' + v.reason + ')' : ''))); });
+          versions.slice(0, -1).forEach(function (v) { d.appendChild(h('p', 'cx-old', 'Έκδοση ' + v.rev + ': ' + v.text + (v.reason ? ' (Αιτιολόγηση: ' + v.reason + ')' : '') + (v.noteText ? ' (Σημείωση: ' + v.noteText + ')' : ''))); });
           card.appendChild(d);
         }
         root.appendChild(card);
@@ -446,6 +560,7 @@ setup.Codex = (function () {
   function openPanel(name) {
     var p = PANELS[name];
     if (!p) { throw new Error('Άγνωστο panel: ' + name); }
+    clearFresh(name);
     openDialog(p[0], p[1]());
   }
 
@@ -456,6 +571,8 @@ setup.Codex = (function () {
     hasEvidence: hasEvidence, addEvidence: addEvidence, collect: collect, evidenceNote: evidenceNote,
     hasTool: hasTool, grantTool: grantTool,
     recordEntry: recordEntry, latest: latest,
+    notify: notify, applyFresh: applyFresh, clearFresh: clearFresh,
+    pinNote: pinNote, unpinNote: unpinNote, isPinned: isPinned, pinned: pinned, pinLimit: pinLimit, noteLine: noteLine,
     displayName: displayName, acceptTransparency: acceptTransparency,
     counts: counts, logAsText: logAsText,
     openPanel: openPanel

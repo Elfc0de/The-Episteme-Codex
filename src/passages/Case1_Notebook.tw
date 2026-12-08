@@ -1,0 +1,16 @@
+<<set $codex.nav.returnTo = "Case1_Desk">>
+<<nobr>>
+<div class="station-nav">
+  <div class="station-tabs">
+    [[📜 Γραφείο (Πάδοβα)->Case1_Desk]]
+    [[✉️ Επιστολή->Case1_Letter]]
+    <span class="station-active">📖 Σημειωματάριο</span>
+    [[🔭 Τραπέζι Πειραμάτων->Case1_Table]]
+    [[🏛️ Hub->Hub]]
+  </div>
+</div>
+<</nobr>>
+
+<div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Το σημειωματάριο</div>
+
+<<nobr>><div class="codex-box"><<c1doc "notebook">></div><</nobr>>

@@ -4,10 +4,10 @@
   <div class="sb-name"><<codexName>></div>
   <hr style="border-color: #3d352b;">
   <div class="sidebar-menu">
-    <<button "📓 Ημερολόγιο">><<run setup.Codex.openPanel("journal")>><</button>>
-    <<button `"🗂️ Τεκμήρια (" + setup.Codex.counts().evidence + ")"`>><<run setup.Codex.openPanel("evidence")>><</button>>
-    <<button `"🧰 Εργαλεία (" + setup.Codex.counts().tools + ")"`>><<run setup.Codex.openPanel("tools")>><</button>>
-    <<button `"📜 Καταγραφή (" + setup.Codex.counts().log + ")"`>><<run setup.Codex.openPanel("log")>><</button>>
+    <button type="button" data-cx-panel="journal">📓 Ημερολόγιο</button>
+    <button type="button" data-cx-panel="evidence">🗂️ Τεκμήρια (<<print setup.Codex.counts().evidence>>)</button>
+    <button type="button" data-cx-panel="tools">🧰 Εργαλεία (<<print setup.Codex.counts().tools>>)</button>
+    <button type="button" data-cx-panel="log">📜 Καταγραφή (<<print setup.Codex.counts().log>>)</button>
   </div>
 </div>
 <</nobr>>

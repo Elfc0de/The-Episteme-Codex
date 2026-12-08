@@ -27,13 +27,17 @@ setup.Case1 = (function () {
   /* ---------- Ενέργειες ---------- */
   function flash(msg) { flashMsg = msg; }
 
-  function saveHypothesis(choice, reason) {
+  /* noteId: προαιρετική καρφιτσωμένη σημείωση που στηρίζει την υπόθεση (αποθηκεύεται και ως κείμενο, για το ιστορικό). */
+  function saveHypothesis(choice, reason, noteId) {
     var opt = find(cat.hypotheses, choice);
     if (!opt) { return false; }
     reason = String(reason || '').trim().slice(0, 140);
+    var note = null;
+    C.pinned().forEach(function (p) { if (p.id === noteId) { note = p; } });
+    noteId = note ? note.id : '';
     var cur = hypothesis();
     var after = tested();
-    if (cur && cur.choice === choice && (cur.reason || '') === reason) {
+    if (cur && cur.choice === choice && (cur.reason || '') === reason && (cur.noteId || '') === noteId) {
       if (after) {
         C.logActivity(CASE, 'a_c1_h_kept', 'Ημερολόγιο', 'Διατήρησες την υπόθεσή σου μετά την παρατήρηση.');
         flash('Η υπόθεσή σου παραμένει ίδια και καταγράφηκε ότι την διατήρησες.');
@@ -42,7 +46,7 @@ setup.Case1 = (function () {
       }
       return true;
     }
-    C.recordEntry(CASE, 'hypotheses', opt.text, 'h1', { choice: choice, reason: reason });
+    C.recordEntry(CASE, 'hypotheses', opt.text, 'h1', { choice: choice, reason: reason, noteId: noteId, noteText: note ? C.noteLine(note) : '' });
     if (!cur) {
       C.logActivity(CASE, 'a_c1_h_new', 'Ημερολόγιο', 'Κατέγραψες την υπόθεσή σου για τα φωτεινά σημεία.');
       flash('Η υπόθεσή σου καταγράφηκε.');
@@ -89,6 +93,14 @@ setup.Case1 = (function () {
     var form = h('form', 'cx-form');
     form.setAttribute('novalidate', '');
     form.appendChild(radioGroup('h', after ? 'Η υπόθεσή σου τώρα' : 'Τι είναι τα φωτεινά σημεία;', cat.hypotheses, cur && cur.choice));
+    var pins = C.pinned();
+    if (pins.length) {
+      var sel = cur && cur.noteId && C.isPinned(cur.noteId) ? cur.noteId : 'none';
+      var opts = [{ id: 'none', text: 'Καμία συγκεκριμένη σημείωση' }].concat(pins.map(function (p) { return { id: p.id, text: C.noteLine(p) }; }));
+      form.appendChild(radioGroup('note', 'Ποια καρφιτσωμένη σημείωση στηρίζει την υπόθεσή σου; (προαιρετικό)', opts, sel));
+    } else {
+      form.appendChild(h('p', 'cx-muted', 'Μπορείς να στηρίξεις την υπόθεσή σου σε μια φράση από την επιστολή ή το σημειωματάριο: καρφίτσωσέ την πρώτα στο Γραφείο.'));
+    }
     var field = h('label', 'cx-field');
     field.appendChild(h('span', null, 'Γιατί; (προαιρετικό, έως 140 χαρακτήρες)'));
     var inp = document.createElement('input');
@@ -100,7 +112,8 @@ setup.Case1 = (function () {
       ev.preventDefault();
       var c = chosen(form, 'h');
       if (!c) { error(form, 'Επίλεξε μία από τις επιλογές.'); return; }
-      saveHypothesis(c, form.querySelector('input[name="reason"]').value);
+      var nid = chosen(form, 'note');
+      saveHypothesis(c, form.querySelector('input[name="reason"]').value, nid === 'none' ? '' : nid);
       refresh();
     });
     return form;
@@ -121,11 +134,12 @@ setup.Case1 = (function () {
     return form;
   }
 
-  function record(title, text, reason) {
+  function record(title, text, reason, noteText) {
     var box = h('div', 'cx-record');
     box.appendChild(h('strong', null, title));
     box.appendChild(h('div', null, text));
     if (reason) { box.appendChild(h('div', 'cx-muted', 'Αιτιολόγηση: ' + reason)); }
+    if (noteText) { box.appendChild(h('div', 'cx-muted', 'Στηρίζεται στη σημείωση: ' + noteText)); }
     return box;
   }
 
@@ -171,7 +185,7 @@ setup.Case1 = (function () {
 
     /* Μετά τη δοκιμή */
     root.appendChild(h('h4', 'cx-sub', 'Η πορεία σου'));
-    root.appendChild(record('Υπόθεση', cur ? cur.text : '—', cur && cur.reason));
+    root.appendChild(record('Υπόθεση', cur ? cur.text : '—', cur && cur.reason, cur && cur.noteText));
     var pr = prediction();
     root.appendChild(record('Πρόβλεψη (κλειδωμένη πριν από τη δοκιμή)', pr ? pr.text : '—'));
     var ob = C.latest(CASE, 'observations', cat.observation.id);

@@ -26,6 +26,9 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   const clickLink = async (txt) => { await page.locator('#passages a', { hasText: txt }).first().click(); await page.waitForTimeout(150); };
   const closeDialog = async () => { await page.locator('#ui-dialog-close').click(); await page.waitForTimeout(200); };
   const dialogText = () => page.locator('#ui-dialog-body').evaluate(e => e.textContent);
+  const openSidebar = async () => { if (await page.locator('#ui-bar.stowed').count()) { await page.locator('#ui-bar-toggle').click(); await page.waitForTimeout(300); } };
+  const openPanel = async label => { await openSidebar(); await page.locator('#ui-bar button', { hasText: label }).click(); await page.waitForTimeout(250); };
+  let t;
 
   check('Start φορτώνει', (await pname()) === 'Start');
   await shot('01_start');
@@ -37,14 +40,75 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   await clickLink('Γαλιλαίος: Αυθεντία vs Παρατήρηση');
   check('Case1_Desk', (await pname()) === 'Case1_Desk');
   check('Τα pins είναι κουμπιά με όνομα (aria-label)', (await page.locator('.pin button[aria-label]').count()) === 2 && (await page.locator('.pin button').first().getAttribute('aria-label')) === 'Επιστολή C. Cremonini' && (await page.locator('.pin a').count()) === 0);
-  await page.locator('.pin button', { hasText: '✉️' }).focus();
-  await page.keyboard.press('Enter'); await page.waitForTimeout(200);
-  check('Επιστολή ανοίγει dialog (με πληκτρολόγιο)', /Cremonini/.test(await dialogText()));
-  await closeDialog();
-  await page.locator('.pin button', { hasText: '📖' }).click();
-  check('Σημειωματάριο ανοίγει dialog', /Δορυφόρων/.test(await dialogText()));
-  await closeDialog();
+  // ===== Επιστολή με βουλοκέρι, σημειωματάριο, καρφιτσώματα, toast (Increment 3c) =====
+  const stowBar = async () => { if (!(await page.locator('#ui-bar.stowed').count())) { await page.locator('#ui-bar-toggle').click(); await page.waitForTimeout(300); } };
+  const pinnedIds = async () => (await vars()).codex.cases.case1.journal.notes.map(n => n.id);
+  const logIds = async () => (await vars()).codex.activityLog.map(e => e.id);
+  const twistSeal = async (toDeg, steps) => {
+    await page.locator('.dc-seal-hit').scrollIntoViewIfNeeded();
+    const b = await page.locator('.dc-seal-hit').boundingBox();
+    const cx = b.x + b.width / 2, cy = b.y + b.height / 2, r = b.width / 2 * 0.6;
+    await page.mouse.move(cx + r, cy); await page.mouse.down();
+    for (let i = 1; i <= steps; i++) { const a = (toDeg * i / steps) * Math.PI / 180; await page.mouse.move(cx + r * Math.cos(a), cy + r * Math.sin(a)); }
+    await page.mouse.up(); await page.waitForTimeout(100);
+  };
+  await stowBar();
   await shot('03_desk');
+  await page.evaluate(() => SugarCube.Save.slots.save(3));
+
+  // (α) Σπάσιμο με κουμπί, πληκτρολόγιο, καρφιτσώματα και όριο
+  await page.locator('.pin button', { hasText: '✉️' }).focus();
+  await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+  check('Η επιστολή ανοίγει ως passage (πληκτρολόγιο) και είναι σφραγισμένη', (await pname()) === 'Case1_Letter' && (await page.locator('.dc-seal-hit').count()) === 1 && (await page.locator('.dc-seg').count()) === 0);
+  check('Σφραγισμένη επιστολή: ούτε το κείμενο ούτε το τεκμήριο', !/οφθαλμαπάτες/.test(await text()) && !(await vars()).codex.cases.case1.evidence.includes('ev_c1_letter') && !(await logIds()).includes('a_c1_letter_open'));
+  check('Η σφραγίδα έχει περιγραφή και εναλλακτικό κουμπί', /Σφραγισμένη επιστολή/.test(await page.locator('.dc-letter-art').getAttribute('aria-label')) && (await page.locator('.dc-go', { hasText: 'Σπάσε το βουλοκέρι' }).count()) === 1);
+  await shot('03a_letter_sealed');
+  await page.locator('.dc-go', { hasText: 'Σπάσε το βουλοκέρι' }).click(); await page.waitForTimeout(100);
+  check('Σπάσιμο με κουμπί: τεκμήριο, μία εγγραφή καταγραφής και εικόνα σπασμένου κεριού', (await vars()).codex.cases.case1.evidence.includes('ev_c1_letter') && (await logIds()).filter(i => i === 'a_c1_letter_open').length === 1 && (await page.locator('.dc-letter-art.dc-broken').count()) === 1);
+  check('Το toast ανακοινώνει το νέο τεκμήριο και τα Τεκμήρια δείχνουν «νέο»', /Νέο τεκμήριο/.test(await page.locator('#cx-toast').textContent()) && (await page.locator('#cx-toast').getAttribute('role')) === 'status' && (await page.locator('[data-cx-panel="evidence"].cx-fresh').count()) === 1 && /νέο/.test(await page.locator('[data-cx-panel="evidence"]').textContent()));
+  await shot('03b_letter_breaking');
+  await page.waitForTimeout(1100);
+  check('Η επιστολή ανοίγει: 3 φράσεις με καρφίτσωμα, πρόκληση και ανταμοιβή', (await page.locator('.dc-seg').count()) === 3 && (await page.locator('.dc-pin').count()) === 3 && /Πρόκληση από τον Cremonini/.test(await text()) && /Ανταμοιβή/.test(await text()) && /οφθαλμαπάτες/.test(await text()));
+  const pinBtn = i => page.locator('.dc-pin').nth(i);
+  check('Τα κουμπιά καρφιτσώματος έχουν όνομα και κατάσταση', /Καρφίτσωμα στο Ημερολόγιο/.test(await pinBtn(0).getAttribute('aria-label')) && (await pinBtn(0).getAttribute('aria-pressed')) === 'false' && /Καρφιτσωμένες σημειώσεις: 0 από 5/.test(await text()));
+  await pinBtn(0).click();
+  check('Καρφίτσωμα: κατάσταση, επισήμανση, Journal, toast και «νέο» στο Ημερολόγιο', (await pinBtn(0).getAttribute('aria-pressed')) === 'true' && /Καρφιτσώθηκε/.test(await pinBtn(0).textContent()) && (await page.locator('.dc-seg.is-pinned').count()) === 1 && JSON.stringify(await pinnedIds()) === '["l_stick"]' && /1 από 5/.test(await page.locator('#cx-toast').textContent()) && (await page.locator('[data-cx-panel="journal"].cx-fresh').count()) === 1);
+  await pinBtn(0).click();
+  check('Ξεκαρφίτσωμα: η σημείωση φεύγει από το Ημερολόγιο', (await pinBtn(0).getAttribute('aria-pressed')) === 'false' && (await pinnedIds()).length === 0 && (await page.locator('.dc-seg.is-pinned').count()) === 0);
+  for (const i of [0, 1, 2]) { await pinBtn(i).click(); }
+  check('Τρεις φράσεις της επιστολής καρφιτσωμένες, μία εγγραφή καταγραφής για καθεμία', (await pinnedIds()).length === 3 && (await logIds()).filter(i => /^a_c1_pin_l_/.test(i)).length === 3);
+  await shot('03c_letter_open');
+  await page.locator('.dc-go', { hasText: 'Σημειωματάριο' }).click(); await page.waitForTimeout(350);
+  check('Σημειωματάριο: ανοίγει, δίνει τεκμήριο και ο τίτλος δεν προδίδει ότι είναι δορυφόροι', (await pname()) === 'Case1_Notebook' && (await vars()).codex.cases.case1.evidence.includes('ev_c1_notes') && (await page.locator('.dc-seg').count()) === 4 && !/Δορυφόρων|δορυφόρων/.test(await text()) && /3 από 5/.test(await text()));
+  check('Σημειωματάριο: οι υπάρχουσες σημειώσεις εμφανίζονται ως καρφιτσωμένες', (await page.locator('.dc-seg.is-pinned').count()) === 0 && (await pinnedIds()).length === 3);
+  await pinBtn(0).click(); await pinBtn(1).click();
+  check('Όριο 5: οι πέντε θέσεις γεμίζουν', (await pinnedIds()).length === 5 && /5 από 5/.test(await text()));
+  await pinBtn(2).click({ force: true });   // το aria-disabled δεν μπλοκάρει το κλικ· εμφανίζει το μήνυμα
+  check('Όριο 5: η έκτη δεν μπαίνει, εμφανίζεται μήνυμα και τα κουμπιά σημαίνονται aria-disabled', (await pinnedIds()).length === 5 && /χωράει 5 σημειώσεις/.test(await page.locator('.dc-msg').first().textContent()) && (await pinBtn(2).getAttribute('aria-disabled')) === 'true' && (await pinBtn(2).getAttribute('aria-pressed')) === 'false' && (await pinBtn(0).getAttribute('aria-disabled')) === 'false');
+  await shot('03d_notebook_full');
+  check('Καμία διπλή εγγραφή σε Activity Log για το ίδιο καρφίτσωμα', new Set((await logIds()).filter(i => /^a_c1_pin_/.test(i))).size === (await logIds()).filter(i => /^a_c1_pin_/.test(i)).length);
+  await openPanel('Ημερολόγιο');
+  t = await dialogText();
+  check('Panel Ημερολόγιο: ενότητα καρφιτσωμένων σημειώσεων με πηγή, και σβήνει το «νέο»', /Καρφιτσωμένες σημειώσεις/.test(t) && /Επί επτά συνεχόμενες νύχτες/.test(t) && /\(Επιστολή Cremonini\)/.test(t) && (await page.locator('[data-cx-panel="journal"].cx-fresh').count()) === 0);
+  await closeDialog();
+
+  // (β) Επαναφορά πριν το άνοιγμα της επιστολής: δοκιμή με σύρσιμο της σφραγίδας
+  await page.evaluate(() => { SugarCube.Save.slots.load(3); SugarCube.Engine.show(); }); await page.waitForTimeout(450);
+  check('Επαναφορά: Γραφείο, η επιστολή ξανά σφραγισμένη, χωρίς σημειώσεις', (await pname()) === 'Case1_Desk' && !(await logIds()).includes('a_c1_letter_open') && (await pinnedIds()).length === 0 && !(await vars()).codex.cases.case1.evidence.includes('ev_c1_letter'));
+  await stowBar();
+  await page.locator('.pin button', { hasText: '✉️' }).click(); await page.waitForTimeout(300);
+  await twistSeal(30, 6);
+  check('Μικρή στροφή: το κερί δεν σπάει και η σφραγίδα επιστρέφει', !(await logIds()).includes('a_c1_letter_open') && (await page.locator('.dc-letter-art.dc-broken').count()) === 0 && /^rotate\(0(\.0)? /.test((await page.locator('.dc-seal-body').getAttribute('transform')) || 'rotate(0 '));
+  await twistSeal(110, 14);
+  check('Στροφή με σύρσιμο: το κερί σπάει (τεκμήριο και εγγραφή)', (await vars()).codex.cases.case1.evidence.includes('ev_c1_letter') && (await logIds()).filter(i => i === 'a_c1_letter_open').length === 1 && (await page.locator('.dc-letter-art.dc-broken').count()) === 1);
+  await page.waitForTimeout(1100);
+  check('Μετά το σύρσιμο η επιστολή ανοίγει και ο τίτλος παίρνει εστίαση', (await page.locator('.dc-seg').count()) === 3 && (await page.evaluate(() => document.activeElement && document.activeElement.tagName)) === 'H3');
+  await pinBtn(1).click();     // l_illusion
+  await page.locator('.dc-go', { hasText: 'Σημειωματάριο' }).click(); await page.waitForTimeout(300);
+  await pinBtn(2).click();     // n_unknown
+  check('Δύο σημειώσεις καρφιτσωμένες για την υπόθεση', JSON.stringify(await pinnedIds()) === '["l_illusion","n_unknown"]');
+  await page.locator('.dc-go', { hasText: 'Πίσω στο Γραφείο' }).click(); await page.waitForTimeout(300);
+  check('Επιστροφή στο Γραφείο από το έγγραφο', (await pname()) === 'Case1_Desk');
   let v = await vars();
   check('Τεκμήρια επιστολής και σημειωματαρίου', ['ev_c1_letter', 'ev_c1_notes'].every(id => v.codex.cases.case1.evidence.includes(id)));
 
@@ -62,14 +126,16 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   // Ερευνητικό Σημείωμα: υπόθεση -> πρόβλεψη
   await clickLink('Ερευνητικό Σημείωμα');
   check('Case1_Hypothesis', (await pname()) === 'Case1_Hypothesis');
-  check('Φόρμα υπόθεσης χωρίς πρόβλεψη ακόμη', (await page.locator('.cx-workbench label.cx-option').count()) === 3 && /Τι είναι τα φωτεινά σημεία/.test(await text()) && !/Κλείδωσε την πρόβλεψη/.test(await text()));
+  check('Φόρμα υπόθεσης: 3 υποθέσεις και επιλογή στήριξης από τις δύο καρφιτσωμένες σημειώσεις', (await page.locator('.cx-workbench input[name="h"]').count()) === 3 && (await page.locator('.cx-workbench input[name="note"]').count()) === 3 && (await page.locator('.cx-workbench input[name="note"]:checked').getAttribute('value')) === 'none' && /Τι είναι τα φωτεινά σημεία/.test(await text()) && !/Κλείδωσε την πρόβλεψη/.test(await text()));
   await page.locator('.cx-submit').click(); await page.waitForTimeout(150);
   check('Υπόθεση χωρίς επιλογή δίνει μήνυμα σφάλματος', (await page.locator('.cx-error').count()) === 1 && !(await vars()).codex.cases.case1.journal.hypotheses.length);
   await page.locator('label.cx-option', { hasText: 'τεχνουργήματα του οργάνου (φακός' }).click();
+  await page.locator('label.cx-option', { hasText: 'οφθαλμαπάτες του γυαλιού' }).click();
   await page.locator('input[name="reason"]').fill('Ο Cremonini έχει δίκιο ότι ο φακός παραμορφώνει <i>κάτι</i>');
   await page.locator('.cx-submit').click(); await page.waitForTimeout(250);
   let j = (await vars()).codex.cases.case1.journal;
   check('Υπόθεση καταγράφεται (έκδοση 1, με αιτιολόγηση)', j.hypotheses.length === 1 && j.hypotheses[0].choice === 'artifact' && j.hypotheses[0].rev === 1 && /παραμορφώνει/.test(j.hypotheses[0].reason));
+  check('Η υπόθεση στηρίζεται στη σημείωση που διάλεξε ο παίκτης (και το Ημερολόγιο το δείχνει)', j.hypotheses[0].noteId === 'l_illusion' && /οφθαλμαπάτες/.test(j.hypotheses[0].noteText));
   check('Μήνυμα επιβεβαίωσης και φόρμα πρόβλεψης', /Η υπόθεσή σου καταγράφηκε/.test(await text()) && /Κλείδωσε την πρόβλεψη/.test(await text()));
   await page.locator('.cx-submit', { hasText: 'Κλείδωσε' }).click(); await page.waitForTimeout(150);
   check('Πρόβλεψη χωρίς επιλογή δεν καταγράφεται', !(await vars()).codex.cases.case1.journal.predictions.length);
@@ -148,6 +214,7 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   await clickLink('Ερευνητικό Σημείωμα');
   const notesTxt = await text();
   check('Σύγκριση πρόβλεψης-παρατήρησης (ουδέτερη διατύπωση)', /Η πρόβλεψή σου συμφώνησε με την παρατήρηση/.test(notesTxt) && /αφορά έναν επίγειο στόχο/.test(notesTxt) && /δεν υπάρχει «σωστή» επιλογή/.test(notesTxt));
+  check('Μετά τη δοκιμή, η υπόθεση δείχνει τη σημείωση στήριξης', /Στηρίζεται στη σημείωση/.test(notesTxt));
   check('Η σύγκριση καταγράφεται στο Activity Log', (await vars()).codex.activityLog.some(e => e.id === 'a_c1_compared'));
   await shot('04b_notes_revision');
   await page.locator('label.cx-option', { hasText: 'Μερικά σημεία είναι πραγματικά' }).click();
@@ -203,18 +270,18 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   await page.evaluate(() => SugarCube.Engine.play('Case1_Desk')); await page.waitForTimeout(150);
   const before = (await vars()).codex.activityLog.length;
   for (let i = 0; i < 3; i++) { await page.evaluate(() => SugarCube.Engine.show()); await page.waitForTimeout(100); }
-  await page.locator('.pin button', { hasText: '✉️' }).click(); await closeDialog();
+  await page.locator('.pin button', { hasText: '✉️' }).click(); await page.waitForTimeout(300);
+  check('Ο επανέλεγχος της ανοιγμένης επιστολής δείχνει το κείμενο, όχι σφραγίδα', (await pname()) === 'Case1_Letter' && (await page.locator('.dc-seal-hit').count()) === 0 && (await page.locator('.dc-seg').count()) === 3);
+  await page.evaluate(() => SugarCube.Engine.play('Case1_Desk')); await page.waitForTimeout(150);
   const logNow = (await vars()).codex.activityLog;
   check('Καμία διπλοκαταγραφή (Engine.show, ξανά άνοιγμα τεκμηρίου)', logNow.length === before && new Set(logNow.filter(e => !e.rev).map(e => e.id)).size === logNow.filter(e => !e.rev).length);
   check('Τα τεκμήρια έχουν μοναδικά ids', new Set((await vars()).codex.cases.case1.evidence).size === (await vars()).codex.cases.case1.evidence.length);
 
   // Sidebar: τα τέσσερα panels
   await page.evaluate(() => SugarCube.Engine.play('Hub')); await page.waitForTimeout(150);
-  const openSidebar = async () => { if (await page.locator('#ui-bar.stowed').count()) { await page.locator('#ui-bar-toggle').click(); await page.waitForTimeout(300); } };
-  const openPanel = async label => { await openSidebar(); await page.locator('#ui-bar button', { hasText: label }).click(); await page.waitForTimeout(250); };
   await openSidebar(); await shot('09b_sidebar');
   await openPanel('Ημερολόγιο');
-  let t = await dialogText();
+  t = await dialogText();
   check('Panel Ημερολόγιο (άδειο, με οδηγία)', /Υποθέσεις/.test(t) && /Προβλέψεις/.test(t) && /Παρατηρήσεις/.test(t) && /Συμπεράσματα/.test(t) && /Δεν υπάρχει ακόμη καταγραφή/.test(t));
   await closeDialog();
   await openPanel('Τεκμήρια');

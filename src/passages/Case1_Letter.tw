@@ -1,0 +1,16 @@
+<<set $codex.nav.returnTo = "Case1_Desk">>
+<<nobr>>
+<div class="station-nav">
+  <div class="station-tabs">
+    [[📜 Γραφείο (Πάδοβα)->Case1_Desk]]
+    <span class="station-active">✉️ Επιστολή</span>
+    [[📖 Σημειωματάριο->Case1_Notebook]]
+    [[🔭 Τραπέζι Πειραμάτων->Case1_Table]]
+    [[🏛️ Hub->Hub]]
+  </div>
+</div>
+<</nobr>>
+
+<div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Η επιστολή του Cremonini</div>
+
+<<nobr>><div class="codex-box"><<c1doc "letter">></div><</nobr>>

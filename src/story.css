@@ -555,3 +555,59 @@ a:hover {
   .nt-seg { gap: 6px; }
   .nt-pill { flex: 1 1 100%; }
 }
+
+
+/* === ΕΙΔΟΠΟΙΗΣΕΙΣ, ΕΝΔΕΙΞΗ «ΝΕΟ», ΕΓΓΡΑΦΑ ΓΡΑΦΕΙΟΥ (Increment 3c) === */
+.cx-toast { position: fixed; left: 50%; top: 12px; transform: translate(-50%, -16px); max-width: min(92vw, 520px); padding: 10px 16px; border: 1px solid #d4af37; border-radius: 8px; background: #1b1610; color: #f3d98b; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; z-index: 9000; transition: opacity 0.25s ease, transform 0.25s ease; font-size: 0.95em; text-align: center; }
+.cx-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.cx-toast:empty { display: none; }
+.sidebar-menu button.cx-fresh { border-color: #fff2b2; box-shadow: 0 0 0 2px rgba(255, 242, 178, 0.55), 0 0 14px rgba(255, 242, 178, 0.45); animation: cxFresh 1.6s ease-in-out 3; }
+.cx-new { font-weight: bold; color: #fff2b2; }
+@keyframes cxFresh { 50% { box-shadow: 0 0 0 3px rgba(255, 242, 178, 0.9), 0 0 22px rgba(255, 242, 178, 0.8); } }
+@media (prefers-reduced-motion: reduce) {
+  .cx-toast { transition: none; }
+  .sidebar-menu button.cx-fresh { animation: none; }
+}
+
+.dc-wrap { max-width: 860px; }
+.dc-stage { margin: 8px 0; }
+.dc-intro { margin: 0 0 8px; }
+.dc-sealed-art { display: flex; justify-content: center; margin: 10px 0; }
+.dc-letter-art { width: 100%; max-width: 420px; height: auto; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6)); }
+.dc-paper-bg { fill: #dcc99f; stroke: #8b6b2e; stroke-width: 2; }
+.dc-flap { fill: #cdb78a; stroke: #8b6b2e; stroke-width: 1.5; }
+.dc-fold { stroke: rgba(92, 73, 40, 0.5); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.dc-ink { stroke: rgba(70, 52, 28, 0.45); stroke-width: 2; stroke-linecap: round; }
+.dc-wax { fill: #a3231c; stroke: #5e100c; stroke-width: 1.2; }
+.dc-wax-ring { fill: none; stroke: rgba(255, 190, 170, 0.55); stroke-width: 1.4; }
+.dc-wax-mark { fill: rgba(255, 210, 190, 0.8); font: bold 24px 'Cinzel', serif; }
+.dc-crack { fill: none; stroke: #2b0603; stroke-width: 1.6; stroke-linejoin: round; opacity: 0; }
+.dc-seal-hit { fill: transparent; cursor: grab; touch-action: none; }
+.dc-seal-hit:active { cursor: grabbing; }
+.dc-half { transition: transform 0.6s ease; transform-box: fill-box; transform-origin: center; }
+.dc-broken .dc-half-l { transform: translate(-18px, 10px) rotate(-14deg); }
+.dc-broken .dc-half-r { transform: translate(18px, 8px) rotate(12deg); }
+.dc-broken .dc-wax-mark, .dc-broken .dc-wax-ring { opacity: 0; transition: opacity 0.3s ease; }
+.dc-broken .dc-crack { opacity: 1; }
+.dc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.dc-paper { background: rgba(222, 205, 165, 0.1); border: 1px solid #5c4928; border-radius: 6px; padding: 14px 18px; margin: 10px 0; }
+.dc-paper p { margin: 0 0 12px; line-height: 1.75; }
+.dc-seg { border-radius: 3px; padding: 1px 0; }
+.dc-seg.is-pinned { background: rgba(212, 175, 55, 0.2); box-shadow: inset 0 -2px 0 #d4af37; }
+.dc-pin { display: inline-block; margin: 0 6px 2px 4px; padding: 4px 10px; min-height: 32px; border: 1px solid #8b6b2e; border-radius: 999px; background: #1b1610; color: #e5c158; font: inherit; font-size: 0.82em; cursor: pointer; vertical-align: baseline; }
+.dc-pin:hover { background: #2b2318; }
+.dc-pin[aria-pressed="true"] { border-color: #d4af37; background: rgba(212, 175, 55, 0.22); color: #fff2b2; font-weight: bold; }
+.dc-pin[aria-disabled="true"] { opacity: 0.55; }
+.dc-pin:focus-visible, .dc-go:focus-visible { outline: 3px solid #fff2b2; outline-offset: 2px; }
+.dc-sign { text-align: right; font-style: italic; color: #e5c158; margin: 4px 0 0; }
+.dc-aside { margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid #d4af37; background: rgba(30, 26, 22, 0.85); border-radius: 4px; }
+.dc-aside strong { color: #e5c158; }
+.dc-count { margin: 6px 0; color: #cdbf9f; }
+.dc-msg { margin: 4px 0 8px; color: #f3d98b; min-height: 1.2em; }
+.dc-quest { margin: 14px 0; padding: 12px 16px; border: 2px solid #d4af37; border-radius: 8px; background: rgba(40, 32, 20, 0.9); }
+.dc-quest h4 { margin: 0 0 6px; font-family: 'Cinzel', serif; color: #e5c158; }
+.dc-quest p { margin: 4px 0; }
+.dc-go { padding: 8px 14px; min-height: 40px; border: 1px solid #d4af37; border-radius: 6px; background: #2b2318; color: #f3d98b; font: inherit; cursor: pointer; }
+.dc-go:hover { background: #473822; }
+@media (prefers-reduced-motion: reduce) { .dc-half { transition: none; } .dc-broken .dc-wax-mark, .dc-broken .dc-wax-ring { transition: none; } }
+@media (max-width: 600px) { .dc-paper { padding: 12px; } .dc-pin { display: block; margin: 6px 0 12px; } }
