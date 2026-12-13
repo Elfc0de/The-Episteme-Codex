@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πίνακας συσχετίσεων · Πάδοβα 1610</title>
+<link rel="stylesheet" href="board.css">
+<body><header><span>ΠΑΔΟΒΑ · 1610</span><nav aria-label="Εργαστήριο">
+<button>Όργανο</button><button>Τραπέζι<sup id="new"></sup></button><button>Πίνακας<sup id="links"></sup></button><button>Ημερολόγιο</button></nav></header>
+<main id="lab" class="view">
+<section id="bench"><div id="machine"><canvas id="outer" width="1300" height="1300"></canvas><svg class="hit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38.5" stroke="transparent" stroke-width="25" fill="none"/></svg><div id="housing"><div id="glass"><canvas id="scene" width="760" height="760" role="img"></canvas></div><canvas id="ring" width="1040" height="1040"></canvas><canvas id="lens" width="1040" height="1040"></canvas></div><canvas id="gearL" class="gear" width="340" height="340"></canvas><canvas id="gearR" class="gear" width="340" height="340"></canvas></div>
+<aside>
+<div id="window"><canvas id="vista" width="600" height="200"></canvas><button id="sky">Δίας</button><button id="tower">Φανός</button></div>
+<div class="control"><button id="less" aria-label="Μείωση εστίασης">−</button><label>Εσωτερικός δακτύλιος<input type="range" min="0" max="100" value="20" id="focus"></label><button id="more" aria-label="Αύξηση εστίασης">+</button></div>
+<div class="control"><button id="ccw" aria-label="Αριστερόστροφη περιστροφή">↶</button><label for="rotation"><span>Εξωτερικός δακτύλιος <output id="degrees" for="rotation">0°</output></span><input type="range" min="0" max="360" value="0" id="rotation"></label><button id="cw" aria-label="Δεξιόστροφη περιστροφή">↷</button></div>
+<div id="case" role="group" aria-label="Θήκη φακών"></div>
+<div class="row" id="actions"><button id="take" class="gold">Καταγραφή</button><button id="guest">Δεύτερος παρατηρητής</button></div>
+<p role="status" id="note">Οι καταγραφές του Testimonium βρίσκονται στο συρτάρι.</p></aside></section>
+<footer><span>Πώς συνδέεται η εικόνα με το όργανο που κρατάς;</span><div class="row"><button id="sound" aria-pressed="false">Ήχος</button><button id="vibrate" aria-pressed="false">Δόνηση</button></div></footer>
+
+<details><summary>Χειρισμός</summary>Σύρε τα στεφάνια ή χρησιμοποίησε τις δύο ράβδους και τα πλήκτρα τους. Η θήκη αλλάζει τον φακό. Ο δεύτερος παρατηρητής καταγράφει την εικόνα με τις ίδιες ρυθμίσεις. Οι εισαγόμενες λήψεις προέρχονται από το Testimonium και επανασχεδιάζονται στο κοινό πλαίσιο του εργαστηρίου. Εκπαιδευτική προσομοίωση.</details></main>
+<section class="view" id="table" hidden>
+<div id="middle">
+<div id="drawer"><select id="filter" aria-label="Φίλτρο στόχου"><option value="">Όλα</option><option value="tower">Φανός</option><option value="sky">Δίας</option></select><div id="strip"></div></div>
+<div class="tools"><button id="a">Α</button><button id="b">Β</button><button id="super">Υπέρθεση</button><input id="mix" type="range" aria-label="Διαφάνεια δεύτερης εικόνας" hidden><button id="swap">Α↔Β</button><button id="clean">Καθαρισμός επιλογών</button><button id="empty">Άδειασμα τραπεζιού</button></div>
+<div id="glassTable"><article></article><article></article></div></div>
+<div id="dock"><section id="binding" aria-label="Δέσιμο σχέσης">
+<div class="question" id="factorRow">
+<p id="factorTitle">Τι άλλαξε ανάμεσα στα δύο φύλλα;</p>
+<div id="factor" role="radiogroup" aria-labelledby="factorTitle"></div>
+</div>
+<div class="question" id="relationRow">
+<p id="relationTitle">Τι παρατηρείς στα σημεία που διάλεξες;</p>
+<div id="relation" role="radiogroup" aria-labelledby="relationTitle"></div>
+</div>
+<div id="summary"></div><button id="bind" class="gold">Δέσε</button><div id="feedback" role="status" aria-live="polite"></div><button id="ask">Ζητώ βοήθεια</button></section>
+<div id="support" aria-live="polite"><div id="meaning"></div><div id="reminder" hidden><p id="hintText"></p><button id="dismiss" aria-label="Κλείσιμο υπενθύμισης">✕</button></div></div></div></section>
+<section class="view ledger" hidden><h1>Πίνακας συσχετίσεων</h1><p id="complete" hidden>Η τεκμηρίωση της παρατήρησης ολοκληρώθηκε.</p><div id="threads"></div><details><summary>Δηλώσεις του παίκτη</summary><div id="folder"></div></details></section>
+<section class="view ledger" hidden><div class="row"><h1>Ερευνητικό ημερολόγιο</h1><button id="reset">Νέο εργαστήριο</button></div><div id="teacher"></div><label class="filterLabel">Προβολή <select id="logFilter"></select></label><div id="log"></div></section>
+<div id="shade" hidden><section id="popup" tabindex="-1" role="dialog" aria-modal="true" aria-label="Λεπτομέρειες"><button id="close" aria-label="Κλείσιμο">×</button><div id="panel"></div></section></div>
+<script src="engine.js"></script><script src="feedback.js"></script><script src="hints.js"></script><script src="teacher.js"></script><script src="store.js"></script><script src="instrument.js"></script><script src="board.js"></script><script src="bridge.js"></script></body></html>

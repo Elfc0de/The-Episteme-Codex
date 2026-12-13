@@ -145,5 +145,54 @@
   "tags": "",
   "position": "1200,900",
   "size": "100,100"
+ },
+ {
+  "name": "Case1_Atlas",
+  "pid": "25",
+  "tags": "",
+  "position": "700,650",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Prism",
+  "pid": "26",
+  "tags": "",
+  "position": "1375,900",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Library",
+  "pid": "27",
+  "tags": "",
+  "position": "1500,1025",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Illustratio",
+  "pid": "28",
+  "tags": "",
+  "position": "1625,1025",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Scriptorium",
+  "pid": "29",
+  "tags": "",
+  "position": "1750,1025",
+  "size": "100,100"
+ },
+ {
+  "name": "Mind_Codex",
+  "pid": "30",
+  "tags": "",
+  "position": "950,400",
+  "size": "100,100"
+ },
+ {
+  "name": "Case1_Concordantia",
+  "pid": "31",
+  "tags": "",
+  "position": "1050,250",
+  "size": "100,100"
  }
 ]

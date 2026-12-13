@@ -21,8 +21,8 @@ setup.Codex = (function () {
   }
 
   var JOURNAL_SECTIONS = [
-    ['notes', 'Καρφιτσωμένες σημειώσεις', 'Δεν έχεις καρφιτσώσει ακόμη φράσεις από τα έγγραφα του Γραφείου.'],
-    ['hypotheses', 'Υποθέσεις'],
+    ['notes', 'Σημεία σύγκρουσης & σημειώσεις', 'Δεν έχεις καρφιτσώσει ακόμη φράσεις από τα έγγραφα του Γραφείου.'],
+    ['hypotheses', 'Προσωπικές εκτιμήσεις'],
     ['predictions', 'Προβλέψεις'],
     ['observations', 'Παρατηρήσεις'],
     ['conclusions', 'Συμπεράσματα']
@@ -32,8 +32,9 @@ setup.Codex = (function () {
     cases: {
       case1: {
         id: 'case1', title: 'Φάκελος I: Γαλιλαίος (Πάδοβα, 1610)',
-        mystery: 'Δίπλα στον Δία φαίνονται μικρά φωτεινά σημεία που αλλάζουν θέση από νύχτα σε νύχτα. Είναι πραγματικά σώματα ή αποτέλεσμα του οργάνου;',
+        mystery: 'Γιατί διαφέρουν οι καταγραφές κοντά στον Δία; Τι μπορείς να ελέγξεις;',
         hypotheses: [
+          { id: 'open', text: 'Δική μου υπόθεση' },
           { id: 'celestial', text: 'Τα φωτεινά σημεία είναι πραγματικά σώματα κοντά στον Δία.' },
           { id: 'artifact', text: 'Τα φωτεινά σημεία είναι τεχνουργήματα του οργάνου (φακός, ανακλάσεις).' },
           { id: 'mixed', text: 'Μερικά σημεία είναι πραγματικά και μερικά είναι τεχνουργήματα του οργάνου.' }
@@ -53,7 +54,7 @@ setup.Codex = (function () {
             source: 'Επιστολή Cremonini',
             blocks: [
               { kind: 'p', segs: [
-                { text: 'Προς τον Ερευνητή της Πάδοβας: αρνούμαι να συμμετάσχω σε θεάματα με μεταλλικούς σωλήνες. ' },
+                { text: 'Προς τον Παρατηρητή της Πάδοβας: δεν αμφισβητώ ότι οι παρατηρητές είδαν κάτι. Αμφισβητώ ότι γνωρίζουμε ακόμη τι είδαν. ' },
                 { pin: 'l_stick', text: 'Ξέρεις καλά ότι ένα ίσιο ραβδί φαίνεται σπασμένο στο νερό και οι γυάλινοι φακοί παραμορφώνουν το φως.' }
               ] },
               { kind: 'p', segs: [
@@ -69,16 +70,13 @@ setup.Codex = (function () {
             source: 'Σημειωματάριο',
             blocks: [
               { kind: 'p', segs: [
-                { pin: 'n_six', text: 'Επί επτά συνεχόμενες νύχτες, το σημειωματάριο καταγράφει έξι μικρά φωτεινά σημεία κοντά στον Δία, σχεδιασμένα σαν μικρά αστέρια γύρω του, χωρίς να βρίσκονται όλα στην ίδια ευθεία.' },
+                { pin: 'n_six', text: 'Στην πρώτη καταγραφή σημειώνονται μικρά φωτεινά σημεία κοντά στον Δία, σχεδιασμένα όπως εμφανίζονται μέσα από το τηλεσκόπιο.' },
                 { text: ' ' },
-                { pin: 'n_move', text: 'Μερικά φαίνεται να αλλάζουν θέση από νύχτα σε νύχτα· για άλλα η καταγραφή δεν είναι σαφής.' },
+                { pin: 'n_move', text: 'Η καταγραφή δίνει τη θέση κάθε σημείου σε σχέση με τον δίσκο του Δία.' },
                 { text: ' ' },
-                { pin: 'n_unknown', text: 'Το σημειωματάριο δεν λέει ποια είναι ποια.' }
+                { pin: 'n_unknown', text: 'Η φύση των σημείων παραμένει άγνωστη.' }
               ] },
-              { kind: 'p', segs: [
-                { pin: 'n_aristotle', text: 'Μια τέτοια κίνηση γύρω από τον Δία δύσκολα χωρά στην αριστοτελική εικόνα, όπου όλα περιστρέφονται γύρω από τη Γη.' }
-              ] },
-              { kind: 'aside', label: 'Σημείωση ερευνητή', text: 'Αν απλώς πω στον Cremonini «κοίτα με τα μάτια σου», θα με παγιδεύσει. Πρέπει να πάω στο Τραπέζι Πειραμάτων για να δοκιμάσω την αξιοπιστία του τηλεσκοπίου.' }
+              { kind: 'aside', label: 'Σημείωση αρχείου', text: 'Τα σχέδια αποτυπώνουν όσα καταγράφηκαν· δεν προσδιορίζουν τη φύση των σημείων.' }
             ]
           }
         },
@@ -113,10 +111,10 @@ setup.Codex = (function () {
           points: [
             { id: '1', kind: 'moon', body: 'cal' },
             { id: '2', kind: 'moon', body: 'gan' },
-            { id: '3', kind: 'ghost', r: 38, phi: -35 },
+            { id: '3', kind: 'ghost', r: 50, phi: -35 },
             { id: '4', kind: 'moon', body: 'io' },
             { id: '5', kind: 'moon', body: 'eur' },
-            { id: '6', kind: 'ghost', r: 58, phi: 145 }
+            { id: '6', kind: 'ghost', r: 82, phi: 45 }
           ],
           activities: [
             { id: 'rotation', icon: '🧭', title: 'Περιστροφή του σωλήνα', evidence: 'ev_c1_rotation',
@@ -157,61 +155,71 @@ setup.Codex = (function () {
       }
     },
     evidence: {
+      ev_c1_concord: {id:'ev_c1_concord',caseId:'case1',type:'Σύγκριση',title:'Οι δύο καταγραφές του Δία',origin:'Επινοημένες καταγραφές: φύλλο Α ενός συναδέλφου φυσικού φιλοσόφου, φύλλο Β του Γαλιλαίου. Δεν είναι ιστορικά έγγραφα.',conditions:'Ίδιο πλαίσιο αναφοράς. Τέσσερα σημεία συμπίπτουν· δύο όχι.',limits:'Η ασυμφωνία δεν εξηγεί την αιτία της ούτε αποδεικνύει ποια καταγραφή είναι πληρέστερη.',logCategory:'Έρευνα',logText:'Ευθυγράμμισες τις δύο καταγραφές και εντόπισες την ασυμφωνία.'},
       ev_c1_letter: {
         id: 'ev_c1_letter', caseId: 'case1', type: 'Έγγραφο',
         title: 'Επιστολή του Cesare Cremonini',
         origin: 'Επινοημένη επιστολή (μυθοπλαστική προσομοίωση) που αποδίδει την ένσταση των φυσικών φιλοσόφων της εποχής.',
         conditions: 'Γράφεται πριν από οποιαδήποτε κοινή δοκιμή του οργάνου.',
-        limits: 'Εκφράζει μια ένσταση για το όργανο· δεν περιέχει παρατηρήσεις για τον Δία.',
+        limits: 'Θέτει δύο ζητήματα: την αξιοπιστία του οργάνου και τη δυνατότητα ελέγχου μιας παρατήρησης χωρίς άμεση πρόσβαση στο αντικείμενο. Δεν αποτελεί καταγραφή του ουρανού.',
         logCategory: 'Έρευνα', logText: 'Διάβασες την επιστολή του Cremonini.'
       },
       ev_c1_notes: {
         id: 'ev_c1_notes', caseId: 'case1', type: 'Καταγραφή',
         title: 'Σημειωματάριο παρατηρήσεων του Γαλιλαίου',
         origin: 'Αναπαράσταση σημειώσεων με βάση τις παρατηρήσεις του Ιανουαρίου 1610 (μυθοπλαστική προσομοίωση).',
-        conditions: 'Επτά διαδοχικές νύχτες, με το ίδιο όργανο και τον ίδιο παρατηρητή.',
-        limits: 'Μία μόνο πηγή παρατήρησης, χωρίς ανεξάρτητο έλεγχο· περιέχει και την ερμηνεία του παρατηρητή.',
+        conditions: 'Αρχική καταγραφή του πεδίου του Δία με ένα τηλεσκόπιο.',
+        limits: 'Μία μόνο πηγή παρατήρησης, χωρίς ανεξάρτητο έλεγχο· δεν καθορίζει τη φύση των σημείων.',
         logCategory: 'Έρευνα', logText: 'Διάβασες το σημειωματάριο παρατηρήσεων του Γαλιλαίου.'
       },
       ev_c1_terrestrial: {
-        id: 'ev_c1_terrestrial', caseId: 'case1', type: 'Δοκιμή',
-        title: 'Δοκιμή του τηλεσκοπίου σε επίγειο στόχο',
-        origin: 'Επινοημένη δοκιμή στο καμπαναριό της Πάδοβας (μυθοπλαστική προσομοίωση).',
-        conditions: 'Επίγειος στόχος, φως ημέρας. Η καταγραφή σου έγινε με καθαρή εικόνα και πριν ανοίξει η σφραγισμένη καταγραφή ενός βοηθού που εξέτασε το ίδιο αντικείμενο από κοντά· οι δύο καταγραφές συμφώνησαν.',
-        limits: 'Δείχνει ότι, με σωστή εστίαση, το όργανο αποδίδει σε επίγειο στόχο λεπτομέρειες που επιβεβαιώνονται από κοντά. Δεν δοκιμάζει το όργανο σε φωτεινό ουράνιο στόχο, όπου μπορεί να εμφανιστούν άλλα σφάλματα, και δεν αποδεικνύει ότι τα σημεία γύρω από τον Δία είναι ουράνια σώματα.',
-        logCategory: 'Εργαστήριο', logText: 'Δοκίμασες το τηλεσκόπιο σε επίγειο στόχο (καμπαναριό)· η καταγραφή σου συμφώνησε με του βοηθού.'
+        id:'ev_c1_terrestrial', caseId:'case1', type:'Δοκιμή',
+        title:'Επίγειος στόχος: καταγραφή και μαρτυρία',
+        origin:'Επινοημένη επίγεια παρατήρηση στην Πάδοβα (μυθοπλαστική προσομοίωση).',
+        conditions:'Φως ημέρας. Η καταγραφή του Παρατηρητή προηγήθηκε της αποκάλυψης της ανεξάρτητης μαρτυρίας.',
+        limits:'', logCategory:'Εργαστήριο', logText:'Αποθήκευσες καταγραφή και μαρτυρία για επίγειο στόχο.'
+      },
+      ev_c1_inconclusive: {
+        id:'ev_c1_inconclusive', caseId:'case1', type:'Δοκιμή',
+        title:'Καταγραφές με τη μαρτυρία του βοηθού',
+        origin:'Παρατηρητής και βοηθός (μυθοπλαστική προσομοίωση).',
+        conditions:'Η καταγραφή προηγήθηκε της αποκάλυψης της μαρτυρίας.',
+        limits:'', logCategory:'Εργαστήριο', logText:'Αποθήκευσες δύο καταγραφές.'
+      },
+      ev_c1_lantern: {
+        id:'ev_c1_lantern', caseId:'case1', type:'Δοκιμή',
+        title:'Νυχτερινός φανός: καταγραφή και μαρτυρία',
+        origin:'Επινοημένη νυχτερινή παρατήρηση στην Πάδοβα (μυθοπλαστική προσομοίωση).',
+        conditions:'Νύχτα. Η καταγραφή προηγήθηκε της αποκάλυψης της μαρτυρίας.',
+        limits:'', logCategory:'Εργαστήριο', logText:'Αποθήκευσες τη νυχτερινή καταγραφή και τη μαρτυρία του βοηθού.'
       },
       ev_c1_rotation: {
-        id: 'ev_c1_rotation', caseId: 'case1', type: 'Δοκιμή',
-        title: 'Σύγκριση προσανατολισμών του σωλήνα (0°, 90°, 180°)',
-        origin: 'Επινοημένες παρατηρήσεις μιας νύχτας (μυθοπλαστική προσομοίωση, όχι ιστορικά δεδομένα).',
-        conditions: 'Ίδια νύχτα, ίδιο όργανο, τρεις προσανατολισμοί του σωλήνα. Οι καταγραφές σχεδιάστηκαν στο ίδιο πλαίσιο αναφοράς (βορράς πάνω, ανατολή αριστερά).',
-        limits: 'Η περιστροφή ανιχνεύει μόνο σφάλματα που ακολουθούν τον σωλήνα. Δεν δείχνει τι είναι τα σημεία που έμειναν στη θέση τους (σώματα κοντά στον Δία, μακρινά αστέρια ή κάτι άλλο) και δεν ελέγχει άλλο όργανο.',
-        logCategory: 'Εργαστήριο', logText: 'Στρέψες τον σωλήνα σε τρεις προσανατολισμούς και σύγκρινες τις καταγραφές.'
+        id:'ev_c1_rotation',caseId:'case1',type:'Συσχέτιση',title:'Μετατόπιση σημείων με περιστροφή του σωλήνα',
+        origin:'Δικές σου συγκρίσεις στο εργαστήριο (εκπαιδευτική προσομοίωση).',conditions:'Ίδιο πεδίο, φακός και παρατηρητής· επαρκής ευκρίνεια και διαφορετικός προσανατολισμός.',
+        limits:'Η συσχέτιση αφορά τα επιλεγμένα σημεία, όχι όλα τα ουράνια σώματα.',logCategory:'Εργαστήριο',logText:'Τεκμηρίωσες μετατόπιση σημείων με περιστροφή του σωλήνα.'
+      },
+      ev_c1_jupiter_roll: {
+        id:'ev_c1_jupiter_roll',caseId:'case1',type:'Συσχέτιση',title:'Σταθερές θέσεις στο πεδίο του Δία',
+        origin:'Δικές σου συγκρίσεις στο εργαστήριο (εκπαιδευτική προσομοίωση).',conditions:'Ίδιο πεδίο του Δία, φακός και παρατηρητής· δύο επαρκώς ευκρινείς καταγραφές με διαφορετική περιστροφή.',
+        limits:'Η ανεξαρτησία από αυτή τη μεταβολή δεν αποδεικνύει από μόνη της τη φύση ή την τροχιά των σημείων.',logCategory:'Εργαστήριο',logText:'Τεκμηρίωσες ότι τέσσερα σημεία διατηρούν τη θέση τους με την περιστροφή.'
       },
       ev_c1_nights: {
         id: 'ev_c1_nights', caseId: 'case1', type: 'Δοκιμή',
         title: 'Σύγκριση δύο διαδοχικών νυχτών',
         origin: 'Επινοημένες παρατηρήσεις δύο νυχτών (μυθοπλαστική προσομοίωση, όχι ιστορικά δεδομένα).',
         conditions: 'Δύο νύχτες, ίδιο όργανο και ίδιος προσανατολισμός του σωλήνα (0°).',
-        limits: 'Σημεία που μένουν ακίνητα μπορεί να είναι τεχνουργήματα του οργάνου, αλλά και μακρινά αστέρια. Δύο νύχτες δεν αρκούν για να δείξουν ότι τα κινούμενα σημεία συνοδεύουν τον Δία. Η σύγκριση δεν ελέγχει άλλο όργανο.',
+        limits: 'Δύο καταγραφές δείχνουν τι άλλαξε και τι παρέμεινε σταθερό στο ίδιο πλαίσιο αναφοράς. Δεν αρκούν για να καθορίσουμε την προέλευση των σημείων ή μια γενική εξήγηση της μεταβολής.',
         logCategory: 'Εργαστήριο', logText: 'Σύγκρινες τις καταγραφές δύο διαδοχικών νυχτών με τον ίδιο προσανατολισμό.'
       },
       ev_c1_lens: {
-        id: 'ev_c1_lens', caseId: 'case1', type: 'Δοκιμή',
-        title: 'Δοκιμή με ισχυρότερο φακό ματιού',
-        origin: 'Επινοημένη δοκιμή (μυθοπλαστική προσομοίωση).',
-        conditions: 'Μία νύχτα, ίδιο όργανο, προσανατολισμός 0°, ένας φακός ματιού της επιλογής σου.',
-        limits: 'Δείχνει διαφορά εμφάνισης, όχι προέλευσης. Ένα διάχυτο σημείο μπορεί να είναι τεχνούργημα του οργάνου, αλλά και αμυδρό ή εκτεταμένο αντικείμενο. Η μεγαλύτερη μεγέθυνση μεγεθύνει και τα σφάλματα του οργάνου.',
-        logCategory: 'Εργαστήριο', logText: 'Δοκίμασες έναν ισχυρότερο φακό ματιού και κατέγραψες πώς εμφανίζονται τα σημεία.'
+        id:'ev_c1_lens',caseId:'case1',type:'Συσχέτιση',title:'Μεταβολή ορατότητας με αλλαγή φακού',
+        origin:'Δικές σου συγκρίσεις στο εργαστήριο (εκπαιδευτική προσομοίωση).',conditions:'Ίδιο πεδίο, παρατηρητής και προσανατολισμός· διαφορετικός φακός.',
+        limits:'Η μεταβολή ορατότητας δεν αποδεικνύει από μόνη της την προέλευση. Ένα αμυδρό αντικείμενο μπορεί επίσης να μη διακρίνεται.',logCategory:'Εργαστήριο',logText:'Τεκμηρίωσες τη σχέση ορατότητας σημείων με αλλαγή φακού.'
       },
       ev_c1_observer: {
-        id: 'ev_c1_observer', caseId: 'case1', type: 'Καταγραφή',
-        title: 'Καταγραφή δεύτερου παρατηρητή με άλλο τηλεσκόπιο',
-        origin: 'Επινοημένη καταγραφή (μυθοπλαστική προσομοίωση).',
-        conditions: 'Ίδια νύχτα, διαφορετικό όργανο και ανεξάρτητος παρατηρητής. Η καταγραφή του έμεινε σφραγισμένη μέχρι να δηλώσεις τι περιμένεις.',
-        limits: 'Ένα άλλο όργανο μπορεί να μην εμφανίζει ένα αμυδρό αντικείμενο, άρα η απουσία ενός σημείου δεν αποδεικνύει από μόνη της ότι είναι τεχνούργημα. Η ένδειξη ισχυροποιείται όταν συμφωνεί με άλλες δοκιμές.',
-        logCategory: 'Εργαστήριο', logText: 'Συνέκρινες τη δική σου καταγραφή με του δεύτερου παρατηρητή (άλλο τηλεσκόπιο).'
+        id:'ev_c1_observer',caseId:'case1',type:'Συσχέτιση',title:'Σύγκριση δύο παρατηρητών',
+        origin:'Δικές σου συγκρίσεις στο εργαστήριο (εκπαιδευτική προσομοίωση).',conditions:'Το ίδιο όργανο και οι ίδιες συνθήκες· διαφορετικός παρατηρητής.',
+        limits:'Η συμφωνία δύο παρατηρητών που χρησιμοποιούν το ίδιο μέσο δεν αποκλείει κοινό σφάλμα του μέσου.',logCategory:'Εργαστήριο',logText:'Τεκμηρίωσες σύγκριση με δεύτερο παρατηρητή.'
       },
       ev_c1_medici: {
         id: 'ev_c1_medici', caseId: 'case1', type: 'Μοντέλο',
@@ -225,8 +233,8 @@ setup.Codex = (function () {
     tools: {
       tool_galileo_calibration: {
         id: 'tool_galileo_calibration', caseId: 'case1', icon: '🔭',
-        name: 'Τηλεσκόπιο Παρατήρησης',
-        title: 'Κανόνας Βαθμονόμησης (Γαλιλαίος, 1610)',
+        name: 'Πρίσμα Ι · Έλεγχος του μέσου',
+        title: 'Το Πρίσμα της Παρατήρησης (Γαλιλαίος)',
         when: 'Όταν κάποιος επικαλείται είτε τυφλή αυθεντία (τίτλους, ονόματα) είτε «γυμνές» παρατηρήσεις χωρίς έλεγχο της μεθόδου.',
         question: '«Έχει δοκιμαστεί η μέθοδος ή το όργανο σε ανεξάρτητα επαληθεύσιμες συνθήκες;»'
       }
@@ -269,6 +277,7 @@ setup.Codex = (function () {
     var entry = { n: s.seq, id: id, caseId: caseId, category: category, text: text };
     if (repeatable) { entry.rev = rev; }
     s.activityLog.push(entry);
+    if (setup.AudioDirector) { try { setup.AudioDirector.milestone(id); } catch (e) {} }
     return true;
   }
 
@@ -327,7 +336,7 @@ setup.Codex = (function () {
     }
   }
   function notify(text, panel) {
-    if (panel) { fresh[panel] = true; applyFresh(); }
+    if (panel) { if(['journal','evidence','log'].indexOf(panel)!==-1)panel='folder';if(panel==='tools')panel='mind';fresh[panel] = true; applyFresh(); }
     if (typeof document === 'undefined' || !document.body) { return; }
     var t = document.getElementById('cx-toast');
     if (!t) {
@@ -371,14 +380,14 @@ setup.Codex = (function () {
     if (!j.notes) { j.notes = []; }
     recordEntry('case1', 'notes', noteLine(p), noteId);
     logActivity('case1', 'a_c1_pin_' + noteId, 'Σημείωση', 'Καρφίτσωσες στο Ημερολόγιο μια φράση από: ' + p.source + '.');
-    notify('Καρφιτσώθηκε στο Ημερολόγιο (' + pinned().length + ' από ' + pinLimit() + ').', 'journal');
+    notify('Καρφιτσώθηκε στον Φάκελο (' + pinned().length + ' από ' + pinLimit() + ').', 'journal');
     return 'pinned';
   }
   function unpinNote(noteId) {
     if (!isPinned(noteId)) { return false; }
     var j = cs('case1').journal;
     j.notes = j.notes.filter(function (e) { return e.id !== noteId; });
-    notify('Η σημείωση αφαιρέθηκε από το Ημερολόγιο (' + pinned().length + ' από ' + pinLimit() + ').', null);
+    notify('Η σημείωση αφαιρέθηκε από τον Φάκελο (' + pinned().length + ' από ' + pinLimit() + ').', null);
     return true;
   }
 
@@ -429,7 +438,7 @@ setup.Codex = (function () {
     var s = st();
     var ev = 0;
     Object.keys(s.cases).forEach(function (k) { ev += s.cases[k].evidence.length; });
-    return { evidence: ev, tools: s.tools.length, log: s.activityLog.length };
+    return { evidence: ev, tools: s.tools.length, log: s.activityLog.length, library:(hasEvidence('ev_c1_terrestrial')&&!did('a_c1_read_independent')?1:0)+(hasEvidence('ev_c1_lantern')&&!did('a_c1_read_lantern')?1:0)+((hasEvidence('ev_c1_rotation')||hasEvidence('ev_c1_lens')||hasEvidence('ev_c1_jupiter_roll'))&&!did('a_c1_read_relations')?1:0) };
   }
 
   /* ---------- Κείμενο καταγραφής (για αντιγραφή/ανατροφοδότηση) ---------- */
@@ -458,19 +467,19 @@ setup.Codex = (function () {
   function emptyNote(text) { return h('p', 'cx-muted', text); }
 
   function panelJournal() {
-    var root = h('div', 'cx-panel');
-    root.appendChild(h('p', 'cx-muted', 'Εδώ κρατάς τις υποθέσεις, τις προβλέψεις, τις παρατηρήσεις και τα συμπεράσματά σου. Όταν αλλάζεις γνώμη, η παλιά εκδοχή παραμένει ορατή.'));
+    var root = h('div', 'cx-panel ec-archive-panel ec-journal-panel');
+    root.appendChild(h('p', 'cx-muted', 'Οι καταγραφές και οι εκτιμήσεις σου, με τις προηγούμενες εκδοχές τους.'));
     var j = cs(st().activeCase).journal;
     JOURNAL_SECTIONS.forEach(function (sec) {
       var entries = j[sec[0]] || [];
-      root.appendChild(h('h4', 'cx-sub', sec[1]));
-      if (!entries.length) { root.appendChild(emptyNote(sec[2] || 'Δεν υπάρχει ακόμη καταγραφή.')); return; }
+      var section=h('details','ec-folder-section'); section.dataset.folderSection=sec[0]; section.appendChild(h('summary',null,sec[1]+' ('+entries.length+')'));root.appendChild(section);
+      if (!entries.length) { section.appendChild(emptyNote(sec[2] || 'Δεν υπάρχει ακόμη καταγραφή.')); return; }
       var ids = [];
       entries.forEach(function (e) { if (ids.indexOf(e.id) === -1) { ids.push(e.id); } });
       ids.forEach(function (id) {
         var versions = entries.filter(function (e) { return e.id === id; });
         var last = versions[versions.length - 1];
-        var card = h('div', 'cx-card');
+        var card = h('div', 'cx-card'); card.dataset.folderId=id;
         card.appendChild(h('div', null, last.text));
         if (last.reason) { card.appendChild(h('div', 'cx-muted', 'Αιτιολόγηση: ' + last.reason)); }
         if (last.noteText) { card.appendChild(h('div', 'cx-muted', 'Στηρίζεται στη σημείωση: ' + last.noteText)); }
@@ -480,42 +489,51 @@ setup.Codex = (function () {
           versions.slice(0, -1).forEach(function (v) { d.appendChild(h('p', 'cx-old', 'Έκδοση ' + v.rev + ': ' + v.text + (v.reason ? ' (Αιτιολόγηση: ' + v.reason + ')' : '') + (v.noteText ? ' (Σημείωση: ' + v.noteText + ')' : ''))); });
           card.appendChild(d);
         }
-        root.appendChild(card);
+        section.appendChild(card);
       });
     });
     return root;
   }
 
   function panelEvidence() {
-    var root = h('div', 'cx-panel');
-    root.appendChild(h('p', 'cx-muted', 'Κάθε τεκμήριο έχει προέλευση, συνθήκες και όρια. Ένα τεκμήριο δεν είναι «σωστό» ή «λάθος» από μόνο του· αποκτά σημασία σε σχέση με έναν συγκεκριμένο ισχυρισμό.'));
+    var root = h('div', 'cx-panel ec-archive-panel ec-evidence-panel');
+    root.appendChild(h('p', 'cx-muted', 'Καταγραφές, προέλευση και συνθήκες της έρευνας.'));
     var any = false;
     Object.keys(catalog.evidence).forEach(function (evId) {
       if (!hasEvidence(evId)) { return; }
       any = true;
       var def = catalog.evidence[evId];
-      var card = h('div', 'cx-card');
-      var head = h('div', 'cx-card-head');
+      var card = h('details', 'cx-card ec-folder-evidence'); card.dataset.folderId=evId;
+      var head = h('summary', 'cx-card-head');
       head.appendChild(h('strong', null, def.title));
       head.appendChild(h('span', 'cx-tag', def.type));
       card.appendChild(head);
       var rows = [['Προέλευση', def.origin], ['Συνθήκες', def.conditions]];
-      if (evidenceNote(evId)) { rows.push(['Αποτέλεσμα', evidenceNote(evId)]); }
-      rows.push(['Όρια', def.limits]);
+      if (def.question) { rows.push(['Ερώτημα',def.question]); }
+      if (def.status) { rows.push(['Κατάσταση',({open:'Ανοιχτό',partial:'Μερικό',closed:'Απαντημένο ως προς το συγκεκριμένο ερώτημα'})[def.status]||def.status]); }
+      var visual = setup.EightE ? setup.EightE.visual(evId) : null; if(!visual && setup.Tower && setup.Tower.evidenceView)visual=setup.Tower.evidenceView(evId);
+      if (!visual && evidenceNote(evId)) { rows.push([['ev_c1_terrestrial','ev_c1_inconclusive','ev_c1_lantern'].indexOf(evId)>=0?'Καταγραφή':'Αποτέλεσμα', evidenceNote(evId)]); }
+      if (def.limits) { rows.push(['Όρια', def.limits]); }
       rows.forEach(function (row) {
         var p = h('p', 'cx-row');
         p.appendChild(h('span', 'cx-label', row[0] + ': '));
         p.appendChild(document.createTextNode(row[1]));
         card.appendChild(p);
       });
+      if (visual) { card.appendChild(visual); }
+      if (evId==='ev_c1_terrestrial' && hasEvidence('ev_c1_lantern')) {
+        var link = h('p','cx-row','Σχετική μεταγενέστερη καταγραφή: ');
+        link.appendChild(evidenceButton('ev_c1_lantern')); card.appendChild(link);
+      }
       root.appendChild(card);
     });
-    if (!any) { root.appendChild(emptyNote('Δεν έχεις συλλέξει ακόμη τεκμήρια. Εξέτασε τα αντικείμενα του Γραφείου και του Εργαστηρίου.')); }
+    var relations=setup.EightE&&setup.EightE.relationPanel();if(relations){root.appendChild(relations);any=true;}
+    if (!any) { root.appendChild(emptyNote('Δεν υπάρχουν ακόμη τεκμήρια στον Φάκελο.')); }
     return root;
   }
 
   function panelTools() {
-    var root = h('div', 'cx-panel');
+    var root = h('div', 'cx-panel ec-archive-panel ec-tools-panel');
     root.appendChild(h('p', 'cx-muted', 'Τα εργαλεία είναι ερωτήματα και τρόποι ελέγχου που κερδίζεις από την έρευνά σου. Δεν αποτελούν τεκμήρια.'));
     var any = false;
     Object.keys(catalog.tools).forEach(function (toolId) {
@@ -551,7 +569,7 @@ setup.Codex = (function () {
   }
 
   function panelLog() {
-    var root = h('div', 'cx-panel');
+    var root = h('div', 'cx-panel ec-archive-panel ec-log-panel');
     root.appendChild(h('p', 'cx-muted', 'Η καταγραφή δείχνει τι έκανες στην έρευνά σου. Δεν υπάρχει βαθμός, ζωές ή προφίλ.'));
     var log = st().activityLog;
     if (!log.length) {
@@ -573,17 +591,32 @@ setup.Codex = (function () {
     return root;
   }
 
+  function panelFolder(initial, focusId) {
+    var root=h('section','ec-folder');
+    root.appendChild(h('p','cognitive-kicker','ARCHIVUM · ΦΑΚΕΛΟΣ ΥΠΟΘΕΣΗΣ'));
+    root.appendChild(h('p','cx-muted','Τι γνωρίζω; Διατήρησε χωριστά τις μαρτυρίες, τα ευρήματα και τις δικές σου εκτιμήσεις.'));
+    var entries=[['journal','Σημειώσεις & εκτιμήσεις',panelJournal],['evidence','Τεκμήρια & όρια',panelEvidence],['log','Ιστορικό ενεργειών',panelLog]];
+    entries.forEach(function(e){var section=h('details','ec-folder-section ec-folder-main');section.dataset.folderTab=e[0];section.appendChild(h('summary',null,e[1]));section.appendChild(e[2]());section.open=e[0]===(initial||'evidence');root.appendChild(section);});
+    if(focusId){var card=Array.from(root.querySelectorAll('[data-folder-id]')).find(function(x){return x.dataset.folderId===focusId;});if(card){card.classList.add('ec-folder-focus');if(card.tagName==='DETAILS')card.open=true;var p=card.parentElement;while(p&&p!==root){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}card.tabIndex=-1;setTimeout(function(){if(card.isConnected){card.scrollIntoView({block:'nearest'});card.focus({preventScroll:true});}},80);}}
+    clearFresh('folder');return root;
+  }
+  function panelMind(){var root=h('section','ec-mind-shell');root.appendChild(setup.Motion.synthesis());if(hasTool('tool_galileo_calibration')){var d=h('details','ec-earned-tools');d.appendChild(h('summary',null,'Κατακτημένο εργαλείο'));d.appendChild(panelTools());root.appendChild(d);}return root;}
   var PANELS = {
-    journal: ['Ερευνητικό Ημερολόγιο', panelJournal],
-    evidence: ['Τεκμήρια', panelEvidence],
-    tools: ['Εργαλεία', panelTools],
-    log: ['Καταγραφή Ενεργειών', panelLog]
+    mind: ['Νοητικός Codex', panelMind],
+    folder: ['Φάκελος Υπόθεσης', function(){return panelFolder('evidence');}],
+    journal: ['Φάκελος Υπόθεσης', function(){return panelFolder('journal');}],
+    evidence: ['Φάκελος Υπόθεσης', function(){return panelFolder('evidence');}],
+    tools: ['Νοητικός Codex', panelMind],
+    log: ['Φάκελος Υπόθεσης', function(){return panelFolder('log');}]
   };
-  function openPanel(name) {
+  function evidenceButton(id) {
+    var b=h('button','cx-submit ec-evidence-open','Άνοιξε τον Φάκελο');b.type='button';b.onclick=function(){openPanel('folder',id);};return b;
+  }
+  function openPanel(name, focusId) {
     var p = PANELS[name];
     if (!p) { throw new Error('Άγνωστο panel: ' + name); }
-    clearFresh(name);
-    openDialog(p[0], p[1]());
+    clearFresh(name);if(['journal','evidence','log'].indexOf(name)!==-1)clearFresh('folder');if(name==='tools')clearFresh('mind');
+    openDialog(p[0], focusId&&['folder','journal','evidence'].indexOf(name)!==-1?panelFolder(name==='journal'?'journal':'evidence',focusId):p[1]());
   }
 
   return {
@@ -597,7 +630,7 @@ setup.Codex = (function () {
     pinNote: pinNote, unpinNote: unpinNote, isPinned: isPinned, pinned: pinned, pinLimit: pinLimit, noteLine: noteLine,
     displayName: displayName, acceptTransparency: acceptTransparency,
     counts: counts, logAsText: logAsText,
-    openPanel: openPanel
+    openPanel: openPanel, evidenceButton:evidenceButton
   };
 }());
 

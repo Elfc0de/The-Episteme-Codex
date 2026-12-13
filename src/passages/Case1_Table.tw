@@ -1,88 +1,39 @@
+<<if setup.Discovery.labOpen()>>
 <<set $codex.nav.returnTo = "Case1_Table">>
 <<nobr>>
 <div class="station-nav">
   <div class="station-tabs">
     [[📜 Γραφείο (Πάδοβα)->Case1_Desk]]
     <span class="station-active">🔭 Τραπέζι Πειραμάτων</span>
-    [[✍️ Ερευνητικό Σημείωμα->Case1_Hypothesis]]
+    <<if setup.Discovery.hypothesisOpen()>>[[Προσωπική εκτίμηση->Case1_Hypothesis]]<</if>>
     [[📚 Βιβλιοθήκη->Library_Shelves]]
     [[🏛️ Hub->Hub]]
   </div>
-  <div class="clue-badge">
-    Δοκιμή καμπαναριού: <<print (setup.Codex.hasEvidence("ev_c1_terrestrial") ? "✅ Ολοκληρώθηκε" : (setup.Case1.hasPrediction() ? "⏳ Έτοιμη" : "🔒 Πρώτα υπόθεση και πρόβλεψη"))>>
-    · Νύχτες: <<print (setup.Codex.hasEvidence("ev_c1_terrestrial") ? setup.Night.nightsLeft() + " από " + setup.Night.nightsTotal() : "🔒")>>
-  </div>
 </div>
+
+<<c1thread "Case1_Table">>
 
 <div class="scene-stage">
   <img src="images/case1_table.jpg" alt="Τραπέζι Πειραμάτων Γαλιλαίου">
 
-  <div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_terrestrial') ? ' done' : '')" style="top: 34%; left: 29%;">
-    <span class="pin-label">Τηλεσκόπιο (δοκιμή στο καμπαναριό)</span>
-    <<button "🔭">>
-      <<if not setup.Case1.hasPrediction()>>
-        <<run
-          Dialog.setup("Πρώτα η πρόβλεψη", "codex-dialog");
-          Dialog.wiki(`
-            <h3>Πριν δοκιμάσεις το τηλεσκόπιο</h3>
-            <p>Κατάγραψε πρώτα στο <strong>Ερευνητικό Σημείωμα</strong> (Γραφείο) την υπόθεσή σου και τι περιμένεις να δεις. Έτσι, το αποτέλεσμα της δοκιμής θα έχει νόημα ως έλεγχος.</p>
-          `);
-          Dialog.open();
-        >>
-      <<else>>
-        <<goto "Case1_Tower">>
-      <</if>>
-    <</button>>
+  <div @class="'pin' + (setup.EightE.lantern() ? ' done' : '')" style="top: 34%; left: 29%;">
+    <span class="pin-label">Testimonium</span>
+    <<button "🔭">><<goto "Case1_Tower">><</button>>
   </div>
 
-  <div @class="'pin' + (setup.Night.usedActivities().length ? ' done' : '')" style="top: 57%; left: 39%;">
-    <span class="pin-label">Νυχτερινές παρατηρήσεις του Δία</span>
-    <<button "🌙">>
-      <<if not setup.Codex.hasEvidence("ev_c1_terrestrial")>>
-        <<run
-          Dialog.setup("Πρώτα η δοκιμή του οργάνου", "codex-dialog");
-          Dialog.wiki(`
-            <h3>Πριν στρέψεις το τηλεσκόπιο στον ουρανό</h3>
-            <p>Δοκίμασε πρώτα το όργανο σε έναν επίγειο στόχο, στο καμπαναριό. Έτσι θα ξέρεις αν το τηλεσκόπιο σου δίνει αξιόπιστη εικόνα όταν δεν υπάρχει αμφιβολία για το τι βλέπεις.</p>
-          `);
-          Dialog.open();
-        >>
-      <<else>>
-        <<goto "Case1_Night">>
-      <</if>>
-    <</button>>
-  </div>
+  <<if setup.EightE.lantern()>><div @class="'pin' + (setup.EightE.labDone() ? ' done' : '')" style="top: 57%; left: 39%;">
+    <span class="pin-label">Εργαστήριο παρατήρησης</span>
+    <<button "🌙">><<goto "Case1_Night">><</button>>
+  </div><</if>>
 
-  <div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_medici') ? ' done' : '')" style="top: 45%; left: 82%;">
-    <span class="pin-label">Πίνακας Μεδίκειων άστρων (σχεδιαστική μυθοπλασία)</span>
-    <<button "🪐">>
-      <<if not setup.Medici.unlocked()>>
-        <<run
-          Dialog.setup("Πρώτα μία παρατήρηση", "codex-dialog");
-          Dialog.wiki(`
-            <h3>Ο πίνακας ρυθμίζεται με σημεία που έχεις δει</h3>
-            <p>Ο πίνακας ανασυνθέτει κινήσεις που έχεις ήδη παρατηρήσει στον ουρανό. Κάνε πρώτα τουλάχιστον μία <strong>νυχτερινή παρατήρηση</strong> (🌙, στα κεριά) και γύρισε εδώ.</p>
-          `);
-          Dialog.open();
-        >>
-      <<else>>
-        <<goto "Case1_Medici">>
-      <</if>>
-    <</button>>
-  </div>
+  <<if setup.EightE.labDone()>><div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_medici') ? ' done' : '')" style="top: 45%; left: 82%;">
+    <span class="pin-label">Πίνακας παρατηρήσεων</span>
+    <<button "🪐">><<goto "Case1_Medici">><</button>>
+  </div><</if>>
 
-  <div class="pin" style="top: 81%; left: 51%;">
-    <span class="pin-label">Σχέδια Φακών & Διάθλασης</span>
-    <<button "📐">>
-      <<run
-        Dialog.setup("Οπτικά Σχεδιαγράμματα", "codex-dialog");
-        Dialog.wiki(`
-          <h3>Γιατί ο Cremonini δεν είχε άδικο να ρωτάει</h3>
-          <p>Ένας κακοφτιαγμένος φακός όντως παράγει χρωματικά σφάλματα και παραμορφώσεις. Όπως τονίζει ο Alan Chalmers, η επιστημονική παρατήρηση δεν είναι παθητική: απαιτεί γνώση του πώς λειτουργεί το όργανο και έλεγχο των ορίων του.</p>
-        `);
-        Dialog.open();
-      >>
-    <</button>>
-  </div>
 </div>
+<<c1hearing>>
 <</nobr>>
+<<else>>
+<div class="codex-box">Πριν αρχίσει η έρευνα, χρειάζεται να καταλάβεις τι ακριβώς αμφισβητείται. [[Επιστροφή στο Γραφείο->Case1_Desk]]</div>
+<</if>>

@@ -1,16 +1,25 @@
+<<if setup.Discovery.hypothesisOpen()>>
 <<set $codex.nav.returnTo = "Case1_Desk">>
 <<nobr>>
 <div class="station-nav">
   <div class="station-tabs">
     [[📜 Γραφείο (Πάδοβα)->Case1_Desk]]
     [[🔭 Τραπέζι Πειραμάτων->Case1_Table]]
-    <span class="station-active">✍️ Ερευνητικό Σημείωμα</span>
+    <span class="station-active">✍️ Προσωπική εκτίμηση</span>
     [[📚 Βιβλιοθήκη->Library_Shelves]]
     [[🏛️ Hub->Hub]]
   </div>
 </div>
 <</nobr>>
 
-<div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Ερευνητικό Σημείωμα</div>
+<<c1thread "Case1_Hypothesis">>
+<div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Προσωπική εκτίμηση</div>
 
 <<nobr>><div class="codex-box"><<c1notes>></div><</nobr>>
+
+
+
+
+<<else>>
+<div class="codex-box">Δεν χρειάζεται ακόμη να αποφανθείς. [[Επιστροφή στο Γραφείο->Case1_Desk]]</div>
+<</if>>

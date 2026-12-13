@@ -1,0 +1,8 @@
+<<if setup.Instruments.revealed()>>
+<<set $codex.nav.returnTo = "Case1_Desk">>
+<<nobr>><div class="station-nav"><div class="station-tabs">[[Άτλας->Case1_Atlas]]<span class="station-active">Οι δύο καταγραφές</span>[[Κεντρικό Αρχείο->Hub]]<<if setup.Instruments.started()>>[[Γραφείο->Case1_Desk]]<</if>></div></div>
+<<c1instrument "concord">><<c1thread "Case1_Concordantia">><</nobr>>
+
+<<else>>
+<div class="codex-box">[[Επιστροφή στον Άτλαντα->Case1_Atlas]]</div>
+<</if>>

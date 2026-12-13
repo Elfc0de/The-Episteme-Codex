@@ -1,0 +1,9 @@
+<<if setup.Instruments.started()>>
+<<nobr>>
+<div class="station-nav"><div class="station-tabs">[[Βιβλιοθήκη->Case1_Library]] <span class="station-active">Illustratio</span> [[Οπτικός θάλαμος->Case1_Prism]] [[Αναγνωστήριο->Case1_Scriptorium]]</div></div>
+<<c1illustratio>>
+<</nobr>>
+
+<<else>>
+<div class="codex-box">Η έρευνα αρχίζει στον ουράνιο άτλαντα. [[Επιστροφή στον Άτλαντα->Case1_Atlas]]</div>
+<</if>>

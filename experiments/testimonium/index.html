@@ -1,0 +1,671 @@
+<!doctype html>
+<!--
+ DEV-05 · Testimonium v3  (αντίγραφο του DEV-04· το DEV-04 δεν έχει αγγιχτεί)
+
+ ΛΟΓΙΚΗ / ΛΕΙΤΟΥΡΓΙΚΑ (6 διορθώσεις)
+ 1. Χωρίς assets δεν σπάει τίποτα: το grain έχει διαδικαστικό fallback, το rAF ξεκινά πριν το πρώτο σχέδιο, τα CSS background λείπουν αθόρυβα.
+ 2. Τα tooltips ονομάτων δείχνουν μόνο στους στόχους του παραθύρου (#spots). Οι καρφίτσες λεπτομερειών (#details) κρατούν aria-label αλλά όχι ορατό tooltip.
+ 3. Σταθερά χαρακτηριστικά = ίδια pixels σε κάθε φάση: έμβλημα (ο ιστός/hoist του υφάσματος είναι άκαμπτος), διχάλα (τα χαμηλά φύλλα κοντά στους κλάδους δεν κινούνται), φανός (νύχτα = φάση 0 για παρατηρητή και βοηθό).
+    Ο βοηθός βλέπει πάντα ΔΙΑΦΟΡΕΤΙΚΗ πόζα από τον παρατηρητή στα κινούμενα χαρακτηριστικά (όχι πια «ίδια εικόνα αλλά inconclusive»).
+ 4. Κίνηση σε 9 διακριτές πόζες με cache (sprites για δέντρο/σημαία/καμπαναριό, στατικά layers για το πανόραμα, cache σκηνής φακού). Αναζωγράφιση μόνο όταν αλλάζει πόζα.
+ 5. Καμία χρήση ctx.filter: η εστίαση είναι CSS blur σε δικό της canvas (#scene). Δουλεύει και σε Safari/iOS.
+ 6. aria-valuetext στο slider εστίασης· καρφίτσες 44×44 και σε κινητό.
+ 7. Νύχτα: καμία καρφίτσα στον φακό (το μοναδικό αντικείμενο επιλέγεται αυτόματα, μένουν μόνο εστίαση και καταγραφή)· το όνομα είναι «Φανός» (ενικός)· τα δύο επιπλέον σημεία είναι αμυδρά και μαλακά.
+
+ ΑΙΣΘΗΤΙΚΗ (κριτήρια Lefteris: Foundation = βασικό υλικό/σκηνή· Dan Brown «Κώδικας Ντα Βίντσι» = μυστήριο· Syberia = συμπεριφορά μηχανισμών)
+ • Foundation / Radiant Archive: obsidian + χρυσός + κυανό, γωνιακά διακοσμητικά, λεπτές ακμές, γεωμετρία «Prime Radiant» στο φόντο του οργάνου.
+ • Κώδικας: δακτύλιος-cryptex με 100 γράμματα (ένα ανά θέση εστίασης), σελίδες με γεωμετρική κατασκευή (κύκλος-τετράγωνο), καθρεπτική γραφή στο περιθώριο.
+ • Syberia: οδοντωτός δακτύλιος + 2 γρανάζια που εμπλέκονται σωστά (λόγος 96:14), ελατήριο/υπερβολή όταν ο δακτύλιος κάθεται, ratchet κάθε 5 θέσεις (δόνηση/ήχος), «κούρδισμα» στο άνοιγμα του οργάνου, κλείστρο στη λήψη, κίνηση του πανοράματος σε διακριτά βήματα.
+ Όλα τα σχέδια είναι πρωτότυπα (καμία αναπαραγωγή υλικού από τα τρία έργα).
+-->
+<html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testimonium · Πάδοβα, 1610</title>
+
+
+<style>
+:root{--gold:#e1c48b;--rule:#d8b07359;--cy:#9abdb6;--brass:#b49a63}
+*{box-sizing:border-box}body{margin:0;color:#f5e8c9;background:#071510;font:17px/1.45 Georgia,serif}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#04130fd9,#06110f91,#05110df2),url(lab.jpg) center/cover,#071510;z-index:-1}
+main{width:min(96%,1550px);margin:auto}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{position:relative;padding:18px 1%;border-bottom:1px solid var(--rule)}
+header:after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:var(--gold);box-shadow:0 0 0 3px #071510}
+h1,h2,p{margin:0;font-weight:400}h1{font:500 clamp(23px,3vw,39px) Cinzel,Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+small,.small{font:12px/1.5 system-ui,sans-serif;letter-spacing:.1em;color:var(--gold)}
+button,select{font:inherit;cursor:pointer;background:#10231eea;color:inherit;border:1px solid var(--rule);padding:8px 15px;border-radius:3px}
+button:hover,button[aria-pressed=true]{color:#ffe0a2;background:#304438;border-color:#cfb176}
+:focus-visible{outline:3px solid #ffc96a;outline-offset:3px}button:disabled{opacity:.52;cursor:default}
+[hidden]{display:none!important}
+#world{position:relative;overflow:hidden;background:#151b13;box-shadow:0 0 0 1px #000a,0 0 0 2px #8d6f3f77,0 12px 35px #020906a3}
+canvas{display:block;width:100%}#city{aspect-ratio:2.08}
+#world:before{content:"";position:absolute;inset:78% 0 0;background:linear-gradient(90deg,#241c1080,transparent,#211b1355),url(desk.jpg) 50% 84%/100% auto;mask-image:linear-gradient(transparent,#000 54%);pointer-events:none;z-index:1}
+#world:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 5vw #080b08b0;pointer-events:none}
+/* γωνιακά διακοσμητικά (7d: λεπτές ακμές, γωνιακά στοιχεία) */
+.c{position:absolute;width:20px;height:20px;border:0 solid var(--gold);opacity:.78;pointer-events:none;z-index:3}
+.c.tl{top:8px;left:8px;border-width:1.5px 0 0 1.5px}.c.tr{top:8px;right:8px;border-width:1.5px 1.5px 0 0}
+.c.bl{bottom:8px;left:8px;border-width:0 0 1.5px 1.5px}.c.br{bottom:8px;right:8px;border-width:0 1.5px 1.5px 0}
+/* καρφίτσες: σταυρόνημα (reticle) που γυρίζει όταν το πλησιάζεις */
+.pin{position:absolute;transform:translate(-50%,-50%);padding:0;width:44px;height:44px;background:transparent!important;border:none;z-index:5;border-radius:50%}
+.pin:before{content:"";display:block;width:32px;height:32px;margin:auto;transition:transform .35s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 0 5px #ffe4a0);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff1b7' stroke-width='1.2'/%3E%3Cpath d='M16 3v6M16 23v6M3 16h6M23 16h6' stroke='%23fff1b7' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23fff1b7'/%3E%3C/svg%3E") center/32px no-repeat}
+.pin:is(:hover,:focus-visible):before{transform:rotate(45deg) scale(1.12)}
+.pin[aria-pressed=true]:before{transform:rotate(45deg) scale(1.12);filter:drop-shadow(0 0 6px #9abdb6);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%239abdb633' stroke='%23c9ebe4' stroke-width='1.4'/%3E%3Cpath d='M16 3v6M16 23v6M3 16h6M23 16h6' stroke='%23c9ebe4' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23c9ebe4'/%3E%3C/svg%3E")}
+/* ονόματα μόνο στους στόχους του παραθύρου· όχι στις λεπτομέρειες του φακού */
+#spots .pin:is(:hover,:focus-visible):after{position:absolute;top:97%;left:50%;transform:translateX(-50%);content:attr(aria-label);background:#0a1815ed;color:#f6e5c1;padding:5px 10px;white-space:nowrap;font-size:15px;border:1px solid var(--rule)}
+footer{padding:15px 1%;color:#e4d7b8}
+#work{position:relative;background:radial-gradient(ellipse,#04131055,#070d0bef),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-400 -400 800 800'%3E%3Cg fill='none' stroke='%23e1c48b' stroke-width='1' opacity='.16'%3E%3Ccircle r='120'/%3E%3Ccircle r='190'/%3E%3Ccircle r='260'/%3E%3Ccircle r='330'/%3E%3Ccircle r='392' stroke-dasharray='2 7'/%3E%3Cpath d='M0-392V392M-392 0H392M-277-277L277 277M277-277L-277 277'/%3E%3Cpath d='M0-330L330 0 0 330-330 0Z'/%3E%3Cpath d='M0-190L190 0 0 190-190 0Z'/%3E%3C/g%3E%3C/svg%3E") 38% 50%/min(130vh,1180px) no-repeat,
+ url(lab.jpg) center/cover,#08130f;
+ display:grid;grid-template-columns:1fr minmax(245px,27%);align-items:center;padding:2%;gap:2%;box-shadow:0 0 0 1px #000a,0 0 0 2px #8d6f3f55}
+/* ο μηχανισμός */
+#housing{position:relative;width:min(100%,72vh);margin:auto;aspect-ratio:1}
+#housing:before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 14px 30px #000c,0 0 0 1px #0008}
+#housing>canvas,#housing .gearwrap,#glass,#ringwrap{position:absolute}
+#glass{inset:12.019%;border-radius:50%;overflow:hidden;background:#020a09;z-index:1}
+#scene{position:absolute;left:50%;top:50%;width:106.84%;height:106.84%;transform:translate(-50%,-50%);will-change:filter}
+#lens{inset:0;width:100%;height:100%;z-index:3}#ringwrap{inset:0;z-index:2;border-radius:50%;overflow:hidden;pointer-events:none}#ring{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+#ring,.gear{transition:transform .26s cubic-bezier(.25,1.5,.45,1)}
+.gearwrap{width:16.35%;aspect-ratio:1;z-index:1;pointer-events:none;top:81.72%;border-radius:50%;overflow:hidden}
+.gearwrap:before{content:"";position:absolute;inset:11%;border-radius:50%;box-shadow:0 5px 11px #000d}
+.gearwrap.r{left:81.72%}.gearwrap.l{left:1.93%}
+.gear{position:absolute;inset:0;width:100%;height:100%}
+#lens{touch-action:none;cursor:grab}#lens:active{cursor:grabbing}
+#iris{position:absolute;inset:12.019%;border-radius:50%;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 0 #050a09}
+aside{position:relative;padding:22px;border-block:1px solid var(--rule);background:#0b1c17e8}
+aside>*{display:block;margin:12px 0;width:100%}input{width:100%;accent-color:#caa563}label{font-size:15px;color:#edce95}
+aside .row{flex-wrap:nowrap}aside .row button{flex:1}#sound{font-size:13px;opacity:.85}
+.gold{background:linear-gradient(120deg,#ad8953,#e7cd92,#b59a61);color:#15251d}
+/* σημειωματάριο = codex */
+dialog{background:linear-gradient(#20190f55,#130d08ad),url(desk.jpg) center/cover,#1a130c;border:1px solid #a68a58;color:#f1dbac;width:min(1010px,96vw);max-height:94dvh;padding:18px;box-shadow:0 0 0 1px #000,0 0 0 3px #5b3521}
+dialog::backdrop{background:#030d0bdb;backdrop-filter:blur(5px)}
+.book{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 15px 30px #0009,0 0 0 5px #5b3521,0 0 0 6px #9b723d;margin:20px 6px;color:#4b3320}
+.page{position:relative;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%236b4a28' stroke-width='.55' opacity='.2'%3E%3Ccircle r='86'/%3E%3Crect x='-86' y='-86' width='172' height='172'/%3E%3Cpath d='M-86-86L86 86M86-86L-86 86M0-86V86M-86 0H86'/%3E%3Ccircle r='53'/%3E%3Cpath d='M-86 32.8H86M-53 -86V86' stroke-dasharray='1.5 2.5'/%3E%3C/g%3E%3C/svg%3E") center/min(78%,420px) no-repeat,
+ linear-gradient(95deg,#bea175,#f0deb5 10%,#ddc799 88%,#8c704a),url(grain.png);background-blend-mode:multiply;padding:clamp(15px,2.4vw,36px);text-align:center;min-width:0}
+.page+ .page{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%236b4a28' stroke-width='.55' opacity='.2'%3E%3Ccircle r='86'/%3E%3Crect x='-86' y='-86' width='172' height='172'/%3E%3Cpath d='M-86-86L86 86M86-86L-86 86M0-86V86M-86 0H86'/%3E%3Ccircle r='53'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(88deg,#846744,#e2cca2 11%,#efdbb0 89%,#bca276),url(grain.png)}
+.page h2{font-style:italic;font-size:23px;border-bottom:1px solid #76572566;padding-bottom:8px}
+.mir{margin-top:6px;font:italic 13px/1.2 Georgia,serif;letter-spacing:.14em;color:#6b4a2899;transform:scaleX(-1);user-select:none}
+.print{width:100%;height:clamp(180px,34vh,330px);position:relative;margin:14px auto;display:grid;place-items:center}
+.print canvas{position:absolute;width:100%;height:100%;object-fit:contain;filter:sepia(.4) saturate(.68);mask-image:radial-gradient(ellipse,#000 58%,#000a 75%,transparent 100%)}
+.print.dark canvas{filter:none;mask-image:none}
+#seal{width:104px;height:100px;border-radius:47% 54% 46% 52%;background:radial-gradient(circle at 44% 34%,#ba5436,#7e1c14 50%,#d36744 54%,#631712 59%,#9c3827 65%,#49120d);border:3px ridge #8c281c;color:#efad73;text-shadow:1px 3px 1px #440d07;font-size:52px;box-shadow:2px 6px 6px #39160788;transition:transform .3s}
+#seal:hover{transform:rotate(-9deg) scale(1.05)}#choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}#choices button{flex:1;min-width:155px;font-size:16px}
+#reply{padding:9px 0;font-style:italic;color:#d4be91}#fade{width:60%}nav select{max-width:100%}
+.enter{animation:enter .55s both}@keyframes enter{from{opacity:0;transform:scale(.97)}}
+@media(max-width:740px){body{font-size:15px}main{width:100%}header,footer{padding:12px}#city{aspect-ratio:1.28}#work{grid-template-columns:1fr;gap:0}aside{padding:10px 18px}aside>*{margin:7px 0}.book{grid-template-columns:1fr}.print{height:190px}.page h2{font-size:19px}dialog{padding:10px}button{padding:7px 10px}.row{gap:7px}small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html{overflow-x:hidden}body{overflow-x:hidden}
+</style>
+<main><header><div><small>ΠΑΔΟΒΑ · 1610</small><h1 lang="la">Testimonium</h1></div><div class="row"><button id="mode" hidden>Νύχτα</button><button id="journal">Σημειωματάριο</button></div></header>
+<section id="world" class="orn"><canvas id="city" role="img" aria-label="Η Πάδοβα από το παράθυρο του εργαστηρίου"></canvas><div id="spots"></div></section>
+<section id="work" hidden><div id="housing">
+<div class="gearwrap l" aria-hidden="true"><canvas class="gear" id="gearL" width="340" height="340"></canvas></div>
+<div class="gearwrap r" aria-hidden="true"><canvas class="gear" id="gearR" width="340" height="340"></canvas></div>
+<div id="glass"><canvas id="scene" width="844" height="844" aria-hidden="true"></canvas></div><div id="iris"></div>
+<div id="ringwrap" aria-hidden="true"><canvas id="ring" width="1040" height="1040"></canvas></div>
+<canvas width="1040" height="1040" id="lens" role="img" aria-label="Τηλεσκόπιο με περιστρεφόμενο δακτύλιο"></canvas><div id="details"></div></div>
+<aside class="orn"><small>ΔΙΟΠΤΡΑ</small><h2 id="subject"></h2><p id="detail" role="status"></p><label>Εστίαση<input type="range" min="0" max="100" value="20" id="focus" aria-valuetext=""></label><button class="gold" id="capture" disabled>Κατέγραψε</button><div class="row"><button id="exit">Στο παράθυρο</button><button id="sound" aria-pressed="true">Ήχος μηχανισμού</button></div></aside></section>
+<footer><span id="caption">Το παράθυρο του εργαστηρίου</span><small id="period">ΗΜΕΡΑ</small></footer><p id="reply"></p></main>
+<dialog id="journalView" class="orn" aria-label="Σημειωματάριο"><nav><select id="archive" aria-label="Καταγραφές"></select><button id="close">Κλείσιμο</button></nav>
+<p id="empty">Το σημειωματάριο είναι ακόμη άγραφο.</p>
+<div id="spread"><div class="book"><section class="page"><h2>Η καταγραφή μου</h2><div class="print" id="mine"></div><p id="name"></p><p class="mir" aria-hidden="true">observatio · patavii · mdcx</p></section>
+<section class="page"><h2>Μαρτυρία του βοηθού</h2><div class="print" id="other"></div><p id="witness"></p><p class="mir" aria-hidden="true">idem · alio tempore</p></section></div>
+<div id="compared"><div class="row"><button id="overlay">Υπέρθεση</button><input id="fade" aria-label="Αδιαφάνεια δικής μου καταγραφής" type="range" min="0" max="100" hidden></div><p style="margin-top:14px">Η εκτίμησή μου</p><div id="choices"></div><p role="status" id="saved"></p><button id="finish" hidden>Στο εργαστήριο παρατήρησης</button></div></div></dialog>
+<script>
+'use strict';
+var FEATURES = [
+    {id:'leaves', target:'tree', label:'Φύλλα', moving:true, crop:'110 45 180 130', x:50,y:19},
+    {id:'fork', target:'tree', label:'Διχάλα του κορμού', moving:false, crop:'130 160 150 140', x:50,y:59},
+    {id:'cloth', target:'flag', label:'Ύφασμα', moving:true, crop:'90 85 245 170', x:72,y:39},
+    {id:'emblem', target:'flag', label:'Έμβλημα', moving:false, crop:'124 106 100 112', x:43,y:38},
+    {id:'bell', target:'tower', label:'Καμπάνα', moving:true, crop:'133 123 34 76', x:37,y:39},
+    {id:'inscription', target:'tower', label:'Επιγραφή', moving:false, crop:'145 222 110 65', x:50,y:63},
+    {id:'crack', target:'tower', label:'Ρωγμή', moving:false, crop:'198 99 40 48', x:54,y:30},
+    {id:'lantern', target:'lantern', label:'Φανός', moving:false, crop:'108 77 184 184', x:50,y:44}
+  ];
+  var TARGETS = [{id:'tree',label:'Δέντρο',x:19,y:52},{id:'flag',label:'Σημαία',x:48,y:38},{id:'tower',label:'Καμπαναριό',x:79,y:33}];
+  var CLAIMS = [
+    {id:'accurate',label:'Το όργανο αποδίδει σωστά αυτό που βλέπω.'},
+    {id:'distorted',label:'Το όργανο παραμορφώνει αυτό που βλέπω.'},
+    {id:'uncertain',label:'Δεν μπορώ να πω.'}
+  ];
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const tau=2*Math.PI;
+const records=[];
+let embedded=false, notifyParent=()=>{};
+function exportTestimonium(){return {records:records.map(r=>({shot:{feature:r.shot.feature.id,focus:r.shot.focus,phase:r.shot.phase,sharp:r.shot.sharp,number:r.shot.number},witness:r.witness,claim:r.claim})),night,ground,lantern,curF};}
+function changedTestimonium(type){notifyParent(exportTestimonium(),type);}
+window.EpistemeTestimonium={snapshot:exportTestimonium,connect(saved,fn){
+ embedded=true;notifyParent=fn;
+ if(saved){records.splice(0,records.length,...saved.records.map(r=>({shot:Object.freeze({...r.shot,feature:FEATURES.find(f=>f.id===r.shot.feature)}),witness:r.witness,claim:r.claim})));night=!!saved.night;ground=!!saved.ground;lantern=!!saved.lantern;curF=saved.curF??20;active=records.at(-1)||null;}
+ $('mode').textContent=night?'Ημέρα':'Νύχτα';windowView();updateGate();changedTestimonium('restore');
+},preview(number,helper){const r=records.find(r=>r.shot.number===number);if(!r||helper&&!r.witness)return null;return field(r.shot.feature.target,helper?r.witness.phase:r.shot.phase,helper,r.shot.feature.crop,300).toDataURL('image/jpeg',.82);}};
+let night=false,ground=false,lantern=false,target=null,feature=null,active=null;
+let phase=0,pq=0,pose=0,drag=null,overlay=false,curF=20,kPx=1,busy=false;
+const N_POSE=8,QP=i=>i/N_POSE;                 // 9 διακριτές πόζες: 0, 1/8 … 1
+const positions={tree:[242,155,.78],flag:[682,112,.68],tower:[1104,46,.81],lantern:[1104,46,.81]};
+function surface(w,h){
+ const c=document.createElement('canvas');c.width=w;c.height=h;return c
+}
+let pen,seed;
+function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+function fill(x,y,w,h,c){pen.fillStyle=c;pen.fillRect(x,y,w,h)}
+function oval(x,y,w,h,c,a=0){pen.beginPath();pen.ellipse(x,y,w,h,a,0,tau);pen.fillStyle=c;pen.fill()}
+function line(points,c,width=0){
+ pen.beginPath();pen.moveTo(points[0],points[1]);
+ for(let i=2;i<points.length;i+=2)pen.lineTo(points[i],points[i+1]);
+ if(width){pen.strokeStyle=c;pen.lineWidth=width;pen.stroke()}else{pen.closePath();pen.fillStyle=c;pen.fill()}
+}
+function grad(x,y,u,v,...colors){
+ const g=pen.createLinearGradient(x,y,u,v);
+ colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));return g
+}
+function haze(x,y,r,c){const g=pen.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');oval(x,y,r,r,g)}
+function arch(x,y,w,h,c){
+ pen.beginPath();pen.arc(x,y+w/2,w/2,Math.PI,tau);pen.lineTo(x+w/2,y+h);pen.lineTo(x-w/2,y+h);pen.fillStyle=c;pen.fill()
+}
+function church(x,y,r){
+ pen.save();pen.translate(x,y);pen.scale(r,r);
+ fill(-1,0,2,2.9,grad(-1,0,1,0,'#e1ba86','#b58f69','#594d3d'));
+ for(let i=-4;i<=4;i++)arch(i*.21,.13,.115,.5,'#433f30');
+ oval(0,0,1,1.08,grad(-1,0,1,0,'#b8bd94','#728e7f','#3d5d56','#30423e'));
+ for(let i=-5;i<=5;i++){pen.beginPath();pen.moveTo(0,-1.09);pen.quadraticCurveTo(i*.24,-.8,i*.195,.02);pen.strokeStyle='#e3d5a77a';pen.lineWidth=.016;pen.stroke()}
+ fill(-1.04,-.04,2.08,.09,'#c7ab7c');fill(-.1,-1.31,.2,.26,'#937b55');oval(0,-1.33,.115,.11,'#526658');fill(-.012,-1.66,.024,.3,'#574e36');fill(-.089,-1.57,.18,.02,'#574e36');pen.restore()
+}
+function skyline(){
+ const c=surface(2800,1360);pen=c.getContext('2d');pen.scale(2,2);seed=1610;
+ fill(0,0,1400,680,grad(0,0,0,450,'#476d73','#91a79b','#f2d6a0','#f5bd7c'));
+ haze(430,212,303,'#fff6cdbb');oval(430,212,23,23,'#fff3c9');
+ for(let i=0;i<650;i++){
+  const x=rand()*1400,y=rand()*250+28;
+  oval(x,y+25*Math.sin(x/90),rand()*104,rand()*3,'#fff5d40c',-.035)
+ }
+ for(let k=0;k<4;k++){
+  const ridge=[0,590];let dy=0;
+  for(let x=0;x<=1410;x+=3){dy=dy*.93+rand()*5-2.5;ridge.push(x,280+k*26+Math.sin(x/102+k)*31+Math.sin(x/35)*8+dy)}
+  line([...ridge,1400,590],['#bcad8b','#9c9b82','#788879','#51695c'][k])
+ }
+ for(let i=0;i<37;i++){
+  const x=rand()*1400,y=305+rand()*100;
+  fill(x,y,15,170,'#8e7757');line([x-3,y,x+7,y-42,x+18,y],'#5b5140');
+  for(let k=0;k<3;k++)arch(x+3+k*4,y+3,2.8,11,'#393c31')
+ }
+ for(const d of [[881,330,43],[957,340,36],[916,297,61],[837,344,39],[983,358,29],[405,346,35],[562,333,28]])church(...d);
+ for(let layer=0;layer<5;layer++){
+  fill(0,0,1400,680,grad(0,150,0,430,'#fce5b200','#e9c99132'));
+  for(let x=-30;x<1400;){
+   const w=(37+rand()*67)*(1+layer*.24),y=371+layer*55+rand()*60;
+   const shade=['#ba8d60','#c7ae83','#a46141','#c79b6a','#bb8052'][Math.floor(rand()*5)];
+   fill(x,y,w,200,grad(x,y,x,y+140,'#55422e',shade,'#705540'));
+   fill(x+w*.68,y,w*.32,200,'#251e1966');
+   fill(x+12,y-44,10,35,'#895837');fill(x+10,y-45,14,4,'#583d2b');
+   line([x-5,y,x+17,y-25,x+w-20,y-25,x+w+5,y],grad(x,y-25,x,y,'#b2774c','#653521'));
+   for(let j=0;j<w-32;j+=3.5)line([x+17+j,y-25,x-4+j*w/(w-32),y],'#f4b37366',.8);
+   fill(x-4,y,w+8,4,'#412f1e');
+   for(let a=x+12;a<x+w-5;a+=19){
+    arch(a,y+15,9,23,'#282d23');fill(a-6,y+38,12,2,'#d7ad75');
+    fill(a-1,y+18,1,19,'#9b7952');fill(a-5,y+24,10,1,'#9b7952')
+   }
+   x+=w
+  }
+ }
+ haze(427,240,325,'#ffd8916b');
+ for(let i=0;i<52000;i++)fill(rand()*1400,rand()*680,rand()*2,.8,rand()<.5?'#23181017':'#fffedd1c');
+ return c
+}
+const landscape=skyline();
+
+function tree(p){
+ seed=181;
+ const wood=grad(158,0,234,0,'#2d271a','#97805a','#52432e','#211d15');
+ line([150,820,182,251,107,130,148,136,198,206,244,107,278,114,218,248,255,820],wood);
+ for(let i=0;i<64;i++){
+  const x=184+rand()*32;
+  line([x+rand()*17,525,x,250,x+(x<201?-62:54),135],rand()>.5?'#ebc08255':'#21141288',rand()*2)
+ }
+ for(let i=0;i<85;i++){
+  const x=rand()*380,y=rand()*139;
+  line([x<200?148:242,157,x,y],'#372e1d',rand()*3)
+ }
+ for(let i=0;i<2700;i++){
+  const a=rand()*tau,r=Math.sqrt(rand()),x=192+207*r*Math.cos(a),y=81+99*r*Math.sin(a)+14*Math.sin(x/26);
+  const c=['#1b3123','#273b24','#4c5829','#6b712e','#a09b47','#d3b961'][Math.min(5,Math.floor(rand()*3+r*2.7))];
+  const d=Math.max(0,Math.min(1,(150-y)/50));        // τα χαμηλά φύλλα, κοντά στους κλάδους, μένουν ακίνητα
+  oval(x+(p-.5)*(i%5-2)*9*d,y+(p-.5)*8*d,3+rand()*9,1+rand()*4,c,a+p*d)
+ }
+}
+function flag(p){
+ fill(99,58,12,790,grad(99,0,111,0,'#402817','#ceac6c','#322116'));oval(105,56,10,12,'#b7944b');
+ for(let i=0;i<219;i++){
+  const u=i/218,m=Math.max(0,Math.min(1,(u-.5)/.2)),pe=p*m*m*(3-2*m);   // η μεριά του ιστού (hoist) είναι άκαμπτη
+  const wave=Math.sin(9*u+3*pe)*8*u;
+  const y=96+31*pe*u*u+wave,h=110-15*pe*u;
+  const x=114+i-25*pe*u*u;
+  const light=29+12*Math.sin(13*u+2*pe)+7*Math.cos(21*u);
+  fill(x,y,2,h,'hsl(9,53%,'+light+'%)');
+  fill(x,y+5,2,2,'#d7ad66');fill(x,y+h-7,2,2,'#c79856')
+ }
+ const star=[];
+ for(let i=0;i<10;i++){const a=i*tau/10-Math.PI/2,r=i%2?20:43;star.push(170+Math.cos(a)*r,155+Math.sin(a)*r)}
+ line(star,grad(130,0,207,0,'#9b682f','#ffdf92','#bc8743'));
+ seed=831;for(let i=0;i<1900;i++)fill(116+rand()*178,117+rand()*75,1,.6,'#ffeabe33')
+}
+function tower(p,dark){
+ seed=772;
+ fill(119,100,162,730,grad(119,0,281,0,'#856344','#e6c497','#ba8e61','#755439'));
+ fill(281,100,25,730,'#67492f');
+ for(let y=100;y<805;y+=8){
+  for(let x=119;x<281;){
+   const w=Math.min(281-x,10+rand()*21);fill(x,y,w-.7,7.3,'rgba(87,41,20,'+rand()*.28+')');x+=w
+  }
+  fill(119,y,162,.55,'#66472b88')
+ }
+ line([106,101,200,7,313,101],grad(110,0,312,0,'#704631','#ac6543','#523523','#382a20'));
+ for(let i=0;i<44;i++)line([200,7,108+i*4.7,100],'#e8bc8655',.7);
+ for(const y of [95,191,210,280,292]){
+  fill(112,y,194,9,grad(0,y,0,y+9,'#f1d6a4','#a17d56','#4a3522'));fill(119,y+9,162,4,'#42331c55')
+ }
+ for(let i=0;i<4;i++){
+  const x=148+i*35;
+  arch(x,124,32,67,'#ddbc8b');arch(x,128,26,63,'#2a2119');arch(x,132,22,59,'#111812');
+  fill(x-16,141,5,50,'#cda573');fill(x-17,140,8,4,'#f0d7a5')
+ }
+ pen.save();pen.translate(148,140);pen.rotate((p-.5)*.454);
+ fill(-1,0,2,14,'#a78854');line([-12,31,-8,26,-6,16,0,10,6,16,8,26,12,31],grad(-12,0,12,0,'#48351c','#fbe197','#7d5829','#c9a464'));
+ fill(-11,29,22,2,'#d5af67');oval(0,34,2.4,3,'#937143');pen.restore();
+ line([218,132,213,124,219,117,214,109],'#30251b',2.2);
+ fill(153,229,94,48,'#674e30');fill(157,233,86,40,'#e1c798');
+ pen.font='bold 19px Georgia';pen.textAlign='center';pen.fillStyle='#37271c';pen.fillText('M·D·C·X',200,260);
+ for(let i=0;i<2700;i++)fill(119+rand()*162,106+rand()*290,rand()*1.5,.65,'#25160e30');
+ if(dark){fill(193,165,14,20,'#704f29');line([193,165,200,159,207,165],'#a68345')}
+}
+function lights(helper){
+ const points = [{x:200, y:175, radius:5, glow:28}];
+ for(const {x,y,radius,glow} of points){
+  haze(x,y,glow,'#ffc763bc');
+  oval(x,y,radius,radius,'#fff2c2');
+ }
+ if(!helper){
+  // Τα δύο ακόμη σημεία: αμυδρά και μαλακά, ώστε να μη φαίνεται αν είναι θολό τζάμι ή διάθλαση του φωτός.
+  // Θέσεις (πύργος): DEV-04 είχε το πρώτο στο (148,142), πάνω στον άξονα της καμπάνας· εδώ είναι στο ελεύθερο τόξο 2. Για επαναφορά: 148,142.
+  for(const [x,y] of [[183,142],[253,183]]){haze(x,y,19,'#ffc76352');haze(x,y,7.5,'#fff2c2a6')}
+ }
+}
+function object(id,p){
+ if(id==='tree')tree(p);else if(id==='flag')flag(p);else if(id==='lantern')tower(0,true);else tower(p,false)   // νύχτα: φάση 0 πάντα
+}
+
+/* —— πανόραμα: στατικά layers + sprites ανά πόζα (cache) —— */
+const BOX={tree:[-30,-30,450,860],flag:[85,45,265,810],tower:[100,0,220,840],lantern:[100,0,220,840]};
+const sprites=new Map();
+function sprite(id,q){
+ if(id==='lantern')q=0;
+ const key=id+q;let c=sprites.get(key);if(c)return c;
+ const [bx,by,bw,bh]=BOX[id],s=positions[id][2]*1.5,keep=pen;
+ c=surface(Math.ceil(bw*s),Math.ceil(bh*s));pen=c.getContext('2d');pen.scale(s,s);pen.translate(-bx,-by);object(id,QP(q));
+ pen=keep;sprites.set(key,c);return c
+}
+function noiseTile(){
+ const c=surface(160,160),g=c.getContext('2d'),im=g.createImageData(160,160);let s=99;
+ for(let i=0;i<im.data.length;i+=4){s=(1664525*s+1013904223)>>>0;const v=s>>>24;im.data[i]=im.data[i+1]=im.data[i+2]=v<128?30:225;im.data[i+3]=Math.abs(v-128)*1.1}
+ g.putImageData(im,0,0);return c
+}
+function grainPattern(g){
+ const im=$('grain');
+ return g.createPattern(im&&im.complete&&im.naturalWidth>0?im:noiseTile(),'repeat')   // fallback αν λείπει το grain.png
+}
+const layerCache={};
+function layers(narrow){
+ const k=narrow?'n':'w';if(layerCache[k])return layerCache[k];
+ const height=narrow?1094:680,offset=(height-680)/2,W=2100,H=height*1.5;
+ const back=surface(W,H),front=surface(W,H);
+ pen=back.getContext('2d');pen.setTransform(1.5,0,0,1.5,0,0);
+ fill(0,0,1400,height,'#211b13');pen.translate(0,offset);pen.drawImage(landscape,0,0,1400,680);
+ pen=front.getContext('2d');pen.setTransform(1.5,0,0,1.5,0,0);pen.translate(0,offset);
+ const vignette=pen.createRadialGradient(700,300,260,700,320,750);
+ vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'#0a0c08e6');fill(0,0,1400,680,vignette);
+ seed=128;
+ for(const mirror of [false,true]){
+  pen.save();if(mirror){pen.translate(1400,0);pen.scale(-1,1)}
+  fill(0,-offset,86,height,grad(0,0,86,0,'#100d09','#463121','#1b150f','#69482a','#23170d','#ae7c42'));
+  for(let i=0;i<350;i++)fill(rand()*85,rand()*680,.7,rand()*250,'#08090638');
+  for(const x of [8,52,61,79])fill(x,0,2,680,'#b9925844');
+  line([85,0,380,0,242,22,172,54,112,123,85,213],'#211a11');
+  for(let i=0;i<5;i++){pen.beginPath();pen.moveTo(80+i*3,223);pen.quadraticCurveTo(120,12+i*4,377,0);pen.strokeStyle=i%2?'#322619':'#84643c';pen.lineWidth=3;pen.stroke()}
+  pen.restore()
+ }
+ fill(0,606,1400,74+offset,grad(0,606,0,680,'#b08550','#634329','#36261a','#110e0a'));
+ for(let i=0;i<530;i++)fill(rand()*1400,606+rand()*72,rand()*305,rand()*1.5,'#10090648');
+ if(offset)fill(0,-offset,1400,offset,grad(0,-offset,0,0,'#090d09','#43301b','#160e08'));
+ pen.globalAlpha=.13;pen.fillStyle=grainPattern(pen);pen.fillRect(0,-offset,1400,height);pen.globalAlpha=1;
+ return layerCache[k]={back,front,height,offset}
+}
+function panorama(){
+ const canvas=$('city'),L=layers(innerWidth<=740);
+ if(canvas.width!==2100||canvas.height!==L.height*1.5){canvas.width=2100;canvas.height=L.height*1.5}
+ const ctx=canvas.getContext('2d');
+ ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(L.back,0,0);
+ pen=ctx;pen.setTransform(1.5,0,0,1.5,0,0);pen.translate(0,L.offset);
+ const q=night?0:pq;
+ for(const id of ['tower','flag','tree']){
+  const sid=night&&id==='tower'?'lantern':id,[x,y,s]=positions[id],[bx,by]=BOX[sid],c=sprite(sid,q);
+  pen=ctx;pen.drawImage(c,x-200*s+bx*s,y+by*s,c.width/1.5,c.height/1.5)
+ }
+ if(night){
+  fill(0,0,1400,680,grad(0,0,0,680,'#041020f5','#0b2337dc','#091419eb'));
+  seed=237;for(let i=0;i<160;i++)oval(100+rand()*1200,rand()*210,rand(),.8,'#fff6cfaa');
+  for(let i=0;i<67;i++)fill(110+rand()*1180,423+rand()*180,3,6,'#d9a24b9e');
+  pen.save();pen.translate(942,46);pen.scale(.81,.81);lights(true);pen.restore()
+ }
+ pen.setTransform(1,0,0,1,0,0);pen.drawImage(L.front,0,0)
+}
+function field(id,p,helper,crop,size){
+ const [x,y,w,h]=crop.split(' ').map(Number);
+ const c=surface(size,Math.round(size*h/w));pen=c.getContext('2d');
+ pen.scale(size/w,size/w);pen.translate(-x,-y);
+ const [cx,top,s]=positions[id];
+ pen.drawImage(landscape,-cx/s+200,-top/s,1400/s,680/s);
+ object(id,p);
+ if(id==='lantern'){fill(0,0,400,400,'#041421dd');lights(helper)}
+ return c
+}
+
+/* —— ο μηχανισμός: οδοντωτός δακτύλιος-cryptex, γρανάζια, φακός —— */
+const RING_TEXT=['SIDEREVS NVNCIVS','PATAVII','ANNO MDCX','OBSERVATIO','MENSVRA','EXPERIENTIA','TESTIMONIVM','FIDES'].join(' · ')+' · '; // 100 γράμματα = 100 θέσεις
+const T_RING=96,T_GEAR=14,RING_PITCH=512,MOD=2*RING_PITCH/T_RING,GEAR_PITCH=T_GEAR*MOD/2,DIST=RING_PITCH+GEAR_PITCH;
+function brass(g,soft){
+ const m=g.createConicGradient?g.createConicGradient(.2,0,0):g.createLinearGradient(-500,-500,500,500);
+ (soft?['#7b5d33','#c9a468','#6a4d2a','#dcbd80','#7b5d33']:['#4c341e','#ba9155','#46321e','#e7c68c','#6c4a26','#342419','#f0d69a','#745333','#4c341e'])
+  .forEach((c,i,a)=>m.addColorStop(i/(a.length-1),c));return m
+}
+function teeth(g,N,rp,add,ded,psi0){
+ const P=tau/N,rt=rp+add,rr=rp-ded;g.beginPath();
+ for(let j=0;j<N;j++){
+  const t=psi0+j*P;
+  [[rr,t-.31*P],[rt,t-.125*P],[rt,t+.125*P],[rr,t+.31*P]].forEach(([r,a],i)=>{const x=r*Math.cos(a),y=r*Math.sin(a);(j===0&&i===0)?g.moveTo(x,y):g.lineTo(x,y)})
+ }
+ g.closePath()
+}
+function annulus(g,r1,r2,style){g.beginPath();g.arc(0,0,r1,0,tau);g.arc(0,0,r2,0,tau,true);g.fillStyle=style;g.fill()}
+function circle(g,r,stroke,w){g.beginPath();g.arc(0,0,r,0,tau);g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}
+function drawRing(){
+ const g=$('ring').getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1040,1040);g.translate(520,520);
+ teeth(g,T_RING,RING_PITCH,MOD*.75,MOD,-Math.PI/2);g.fillStyle=brass(g);g.fill();g.strokeStyle='#1b120a';g.lineWidth=1.4;g.stroke();
+ g.save();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(0,0,437,0,tau);g.fill();g.restore();   // άνοιγμα για το τζάμι
+ annulus(g,504,437,brass(g));                                   // κύριο σώμα
+ annulus(g,481,437,'#0d1714');                                  // αυλάκι με τα γράμματα
+ circle(g,504,'#1b120a',2);circle(g,500,'#f0d69a66',1.2);circle(g,481.5,'#00000088',3);circle(g,479,'#f0d69a55',1);circle(g,438,'#f0d69a77',1.4);
+ for(let i=0;i<100;i++){                                         // κλίμακα: 100 θέσεις, μακριά σημάδια ανά 5
+  g.save();g.rotate(i*tau/100);const long=i%5===0;
+  g.strokeStyle=long?'#1c1209':'#2a1b0e99';g.lineWidth=long?3.2:1.6;g.beginPath();g.moveTo(0,-498);g.lineTo(0,long?-483:-490);g.stroke();
+  if(long){g.strokeStyle='#f0d69a55';g.lineWidth=1;g.beginPath();g.moveTo(2,-498);g.lineTo(2,-484);g.stroke()}
+  g.restore()
+ }
+ g.font='600 27px Cinzel,Georgia,serif';g.textAlign='center';g.textBaseline='middle';
+ for(let i=0;i<100;i++){                                         // cryptex: ένα γράμμα ανά θέση
+  const ch=RING_TEXT[i];if(ch===' ')continue;
+  g.save();g.rotate(i*tau/100);g.translate(0,-459);
+  g.fillStyle='#00000099';g.fillText(ch,1.2,1.8);g.fillStyle=ch==='·'?'#c9a46888':'#e1c48b';g.fillText(ch,0,0);g.restore()
+ }
+}
+function drawHousing(){
+ const g=$('lens').getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1040,1040);g.translate(520,520);
+ const sh=g.createRadialGradient(0,0,437,0,0,456);sh.addColorStop(0,'#000000d0');sh.addColorStop(1,'#00000000');    // σκιά του εσωτερικού χείλους πάνω στον δακτύλιο
+ annulus(g,456,437,sh);
+ annulus(g,437,421,brass(g));annulus(g,421,412,'#15150e');annulus(g,412,403,brass(g));annulus(g,403,394,'#020a09');
+ circle(g,436,'#f0d69a88',1.4);circle(g,403.5,'#f0d69a66',1.2);circle(g,412,'#00000088',2);
+ g.save();g.beginPath();g.arc(0,0,395,0,tau);g.clip();
+ const edge=g.createRadialGradient(0,0,235,0,0,396);edge.addColorStop(0,'transparent');edge.addColorStop(.85,'#0b171640');edge.addColorStop(1,'#020909f5');
+ g.beginPath();g.arc(0,0,396,0,tau);g.fillStyle=edge;g.fill();
+ g.beginPath();g.ellipse(-135,-280,172,22,-.45,0,tau);g.fillStyle='#fff5cd16';g.fill();g.restore();
+ g.beginPath();g.moveTo(-14,-519);g.lineTo(14,-519);g.lineTo(0,-481);g.closePath();                      // δείκτης
+ g.fillStyle='#fff0ad';g.fill();g.strokeStyle='#2a1b0e';g.lineWidth=2;g.stroke()
+}
+function drawGear(id,dir){
+ const c=$(id),g=c.getContext('2d'),P=tau/T_GEAR;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,340,340);g.scale(2,2);g.translate(85,85);
+ teeth(g,T_GEAR,GEAR_PITCH,MOD*.75,MOD,dir-P/2);                // κενό απέναντι από τον δακτύλιο: σωστή εμπλοκή
+ g.fillStyle=brass(g,true);g.fill();g.strokeStyle='#1b120a';g.lineWidth=1.2;g.stroke();
+ annulus(g,GEAR_PITCH-MOD-4,GEAR_PITCH-MOD-6,'#2a1b0e88');
+ g.save();g.globalCompositeOperation='destination-out';
+ for(let i=0;i<5;i++){g.beginPath();g.arc(Math.cos(i*tau/5)*39,Math.sin(i*tau/5)*39,13.5,0,tau);g.fill()}g.restore();
+ for(let i=0;i<5;i++){g.beginPath();g.arc(Math.cos(i*tau/5)*39,Math.sin(i*tau/5)*39,13.5,0,tau);g.strokeStyle='#1b120a';g.lineWidth=1.4;g.stroke()}
+ circle(g,GEAR_PITCH-MOD-5,'#f0d69a66',.9);
+ const hub=g.createRadialGradient(-3,-3,1,0,0,13);hub.addColorStop(0,'#f0d69a');hub.addColorStop(1,'#5a4025');
+ g.beginPath();g.arc(0,0,13,0,tau);g.fillStyle=hub;g.fill();g.strokeStyle='#1b120a';g.lineWidth=1.4;g.stroke();
+ g.beginPath();g.arc(0,0,4,0,tau);g.fillStyle='#1b120a';g.fill()
+}
+function drawMachine(){
+ drawHousing();drawRing();
+ drawGear('gearR',5*Math.PI/4);drawGear('gearL',7*Math.PI/4)    // κατευθύνσεις προς το κέντρο του δακτυλίου: 225° και 315°
+}
+function turn(f){
+ const a=f*3.6;$('ring').style.transform='rotate('+a+'deg)';
+ const b=-a*T_RING/T_GEAR;$('gearR').style.transform=$('gearL').style.transform='rotate('+b+'deg)'
+}
+function wind(){                                                  // «κούρδισμα» όταν ανοίγει το όργανο
+ if(reduced.matches)return;
+ const a=curF*3.6,o={duration:950,easing:'cubic-bezier(.2,1.25,.35,1)'};
+ $('ring').animate([{transform:'rotate('+(a-110)+'deg)'},{transform:'rotate('+a+'deg)'}],o);
+ for(const id of ['gearR','gearL'])$(id).animate([{transform:'rotate('+(-(a-110)*T_RING/T_GEAR)+'deg)'},{transform:'rotate('+(-a*T_RING/T_GEAR)+'deg)'}],o)
+}
+/* ήχος & δόνηση: ratchet κάθε 5 θέσεις (το 62 δεν είναι πολλαπλάσιο του 5 — κανένα «κλικ» δεν προδίδει την καθαρή εστίαση) */
+let audio=null;
+function ratchet(){
+ if(navigator.vibrate&&matchMedia('(pointer:coarse)').matches)navigator.vibrate(6);
+ if($('sound').getAttribute('aria-pressed')!=='true')return;
+ try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();
+  const t=audio.currentTime,o=audio.createOscillator(),v=audio.createGain();
+  o.type='square';o.frequency.setValueAtTime(2100,t);o.frequency.exponentialRampToValueAtTime(420,t+.03);
+  v.gain.setValueAtTime(.03,t);v.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(v);v.connect(audio.destination);o.start(t);o.stop(t+.055)
+ }catch(e){}
+}
+function blur(f){return Math.min(12,Math.max(0,Math.abs(f-62)-2)*.5)}
+function focusText(f){const d=Math.abs(f-62);return d<=2?'καθαρή':d<=5?'σχεδόν καθαρή':'θολή'}
+function setFocus(v,silent){
+ v=Math.max(0,Math.min(100,Math.round(v)));
+ const old=curF;curF=v;$('focus').value=v;
+ $('focus').setAttribute('aria-valuetext',focusText(v));
+ turn(v);const b=blur(v)*2*kPx;$('scene').style.filter=b>.05?'blur('+b.toFixed(2)+'px)':'none';
+ if(!silent&&(v>old?Math.floor(v/5)*5>old:v<old&&Math.ceil(v/5)*5<old))ratchet()   // κλικ όταν το στεφάνι πέφτει πάνω σε εγκοπή (πολλαπλάσιο του 5), προς οποιαδήποτε κατεύθυνση
+}
+function fit(){kPx=$('housing').clientWidth/1040||1;$('scene').style.filter=blur(curF)*2*kPx>.05?'blur('+(blur(curF)*2*kPx).toFixed(2)+'px)':'none'}
+let sceneCache=null;
+function sceneFor(q){
+ if(target==='lantern')q=0;
+ if(!sceneCache||sceneCache.target!==target)sceneCache={target,map:new Map()};
+ let c=sceneCache.map.get(q);
+ if(!c){const keep=pen;c=field(target,QP(q),false,'0 0 400 400',844);pen=keep;sceneCache.map.set(q,c)}
+ return c
+}
+function drawScene(){
+ const g=$('scene').getContext('2d');g.clearRect(0,0,844,844);g.drawImage(sceneFor(pq),0,0)
+}
+function warm(){                                                  // προετοιμάζει τις υπόλοιπες πόζες του φακού ένα καρέ τη φορά, ώστε να μην «κολλάει» η πρώτη εναλλαγή
+ const cache=sceneCache;if(!cache||target==='lantern')return;let q=0;
+ (function next(){
+  if(sceneCache!==cache)return;
+  while(q<=N_POSE&&cache.map.has(q))q++;
+  if(q>N_POSE)return;
+  const keep=pen;cache.map.set(q,field(cache.target,QP(q),false,'0 0 400 400',844));pen=keep;setTimeout(next,80)
+ })()
+}
+
+function motion(el,frames,duration){
+ if(!reduced.matches)el.animate(frames,{duration,easing:'ease-in-out'})
+}
+function pin(parent,label,x,y,action){
+ const b=document.createElement('button');b.className='pin';b.setAttribute('aria-label',label);
+ b.style.left=x+'%';b.style.top=y+'%';b.onclick=action;parent.append(b)
+}
+function windowView(){
+ target=feature=null;sceneCache=null;$('world').hidden=false;$('work').hidden=true;
+ $('caption').textContent='Το παράθυρο του εργαστηρίου';
+ $('period').textContent=night?'ΝΥΧΤΑ':'ΗΜΕΡΑ';$('spots').replaceChildren();
+ const h=innerWidth<=740?1094:680;
+ for(const site of night?[{id:'lantern',label:'Φανός'}]:TARGETS){
+  const [x,y,s]=positions[site.id];
+  const cy=y+s*({tree:186,flag:155,tower:162,lantern:175}[site.id]);
+  pin($('spots'),site.label,x/14,100*(cy+(h-680)/2)/h,()=>aim(site))
+ }
+ panorama()
+}
+function aim(site){
+ target=site.id;feature=null;
+ $('world').hidden=true;$('work').hidden=false;$('subject').textContent=site.label;
+ $('detail').textContent='Διάλεξε λεπτομέρεια στον φακό.';$('capture').disabled=true;
+ $('caption').textContent='Περίστρεψε το στεφάνι ή ρύθμισε την εστίαση με τα βέλη.';
+ $('details').replaceChildren();
+ const list=FEATURES.filter(f=>f.target===target);
+ if(list.length===1){                                              // νύχτα: ένα μόνο αντικείμενο, χωρίς καρφίτσα που να δείχνει πού να κοιτάξεις
+  feature=list[0];$('detail').textContent='Ρύθμισε την εστίαση και κατέγραψε.';$('capture').disabled=false
+ }else for(const f of list){
+  pin($('details'),f.label,50+(f.x-50)*.81,50+(f.y-50)*.81,()=>{
+   feature=f;$('detail').textContent=f.label;$('capture').disabled=false;
+   for(const b of $('details').children)b.setAttribute('aria-pressed',String(b.getAttribute('aria-label')===f.label))
+  })
+ }
+ fit();setFocus(curF,true);drawScene();wind();setTimeout(warm,700);
+ motion($('housing'),[{opacity:0,transform:'scale(.83)'},{opacity:1,transform:'scale(1)'}],525);
+ ;($('details').firstChild||$('focus')).focus({preventScroll:true})
+}
+$('exit').onclick=()=>{windowView();$('spots').firstChild.focus({preventScroll:true})};
+$('mode').onclick=()=>{
+ if(!ground)return;
+ const old=$('city').cloneNode(false);
+ if(!target&&!reduced.matches){
+  old.getContext('2d').drawImage($('city'),0,0);old.style.cssText='position:absolute;inset:0;pointer-events:none';
+  $('world').append(old);old.animate([{opacity:1},{opacity:0}],{duration:1650,easing:'ease-in-out'}).onfinish=()=>old.remove()
+ }
+ night=!night;pq=0;phase=0;changedTestimonium('period');                                       // νύχτα = ακίνητη, ίδια φάση για όλους
+ $('mode').textContent=night?'Ημέρα':'Νύχτα';windowView();updateGate();
+ motion($('world'),[{filter:'brightness(.65)'},{filter:'brightness(1)'}],950)
+};
+function updateGate(){
+ $('mode').hidden=!ground;
+ $('reply').textContent=ground&&!lantern&&!night?'Κρεμονίνι · «Ένας επίγειος στόχος δεν είναι ο ουρανός, Ερευνητή.»':''
+}
+function angle(e){
+ const bounds=$('lens').getBoundingClientRect();
+ return Math.atan2(e.clientY-bounds.top-bounds.height/2,e.clientX-bounds.left-bounds.width/2)
+}
+$('lens').onpointerdown=e=>{
+ if(drag||e.button!==0)return;
+ drag={id:e.pointerId,a:angle(e),value:curF};$('lens').setPointerCapture(e.pointerId)
+};
+$('lens').onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const next=angle(e),d=next-drag.a;
+ drag.value=Math.max(0,Math.min(100,drag.value+Math.atan2(Math.sin(d),Math.cos(d))*100/tau));
+ drag.a=next;setFocus(drag.value)
+};
+$('lens').onlostpointercapture=()=>drag=null;
+$('focus').oninput=()=>setFocus(Number($('focus').value));
+$('sound').onclick=()=>$('sound').setAttribute('aria-pressed',String($('sound').getAttribute('aria-pressed')!=='true'));
+function witnessPose(p){return Math.abs(p-.5)<.2?(p<.5?1:0):1-p}   // ο βοηθός βλέπει πάντα ΔΙΑΦΟΡΕΤΙΚΗ πόζα (διαφορά ≥ .5 στις 9 πόζες)
+function capture(){
+ if(busy||!feature||night!==(feature.id==='lantern')||(night&&!ground))return;
+ const focus=curF;
+ const shot=Object.freeze({feature,focus,phase,sharp:Math.abs(focus-62)<=5,number:records.length+1});
+ active={shot,witness:null,claim:null};records.push(active);changedTestimonium('capture');
+ if(reduced.matches){pose=(pose+1)%8;pq=[0,2,4,6,8,6,4,2][pose];phase=QP(pq);drawScene();openBook();return}
+ busy=true;ratchet();                                              // κλείστρο: κλείνει και ξανανοίγει ο φακός, μετά ανοίγει το σημειωματάριο
+ $('iris').animate([{boxShadow:'inset 0 0 0 0 #050a09'},{boxShadow:'inset 0 0 0 '+Math.round(330*kPx)+'px #050a09',offset:.45},{boxShadow:'inset 0 0 0 0 #050a09'}],{duration:260,easing:'ease-in-out'});
+ setTimeout(()=>{busy=false;openBook()},250)
+}
+function compare(record){
+ if(!record||record.witness)return;
+ const shot=record.shot;
+ record.witness=Object.freeze({phase:shot.feature.moving?witnessPose(shot.phase):0,
+ outcome:!shot.sharp?'blurred':shot.feature.moving?'inconclusive':shot.feature.id==='lantern'?'disagreement':'agreement'});changedTestimonium('compare')
+}
+function declare(record,id){
+ if(!record?.witness||!CLAIMS.some(c=>c.id===id))return;
+ record.claim=id;
+ if(record.witness.outcome==='agreement')ground=true;
+ if(record.witness.outcome==='disagreement')lantern=true;
+ updateGate();changedTestimonium('declare')
+}
+function printShot(parent,helper){
+ const s=active.shot,f=s.feature,p=helper?active.witness.phase:s.phase;
+ const c=field(f.target,p,helper,f.crop,660);
+ const descriptions={leaves:p>=.5?'Φύλλα προς τα δεξιά':'Φύλλα προς τα αριστερά',fork:'Δύο κύριοι κλάδοι που χωρίζονται από τον κορμό',cloth:p>=.5?'Ελεύθερο άκρο λυγισμένο προς τα κάτω':'Ύφασμα απλωμένο',emblem:'Χρυσό πεντάκτινο αστέρι σε κόκκινο ύφασμα',bell:p>=.5?'Καμπάνα κεκλιμένη δεξιά':'Καμπάνα κεκλιμένη αριστερά',inscription:'Επιγραφή M·D·C·X',crack:'Τεθλασμένη γραμμή πάνω από το τόξο',lantern:helper?'Ένα φωτεινό σημείο':'Τρία φωτεινά σημεία'};
+ c.setAttribute('role','img');c.setAttribute('aria-label',helper||s.sharp?descriptions[f.id]:'Η λεπτομέρεια δεν διακρίνεται');
+ parent.classList.toggle('dark',f.id==='lantern');
+ c.style.filter=(f.id==='lantern'?'':'sepia(.52) saturate(.63) contrast(.96) ')+'blur('+(helper?0:blur(s.focus)*.8)+'px)';
+ parent.append(c);return c
+}
+function showClaims(){
+ for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.value===active.claim));
+ $('finish').hidden=!(active.claim&&active.witness.outcome==='disagreement');
+ $('saved').textContent=active.claim?(active.witness.outcome==='blurred'?'Η εκτίμησή σου καταγράφηκε. Η καταγραφή δεν είναι αρκετά ευκρινής για ασφαλή σύγκριση.': 'Η εκτίμησή σου καταγράφηκε.') : ''
+}
+function drawBook(){
+ $('empty').hidden=!!active;$('spread').hidden=!active;$('archive').hidden=!active;
+ if(!active)return;
+ $('archive').value=String(active.shot.number);
+ $('mine').replaceChildren();$('other').replaceChildren();$('other').classList.remove('dark');
+ $('name').textContent=active.shot.feature.label;
+ printShot($('mine'),false);
+ $('compared').hidden=!active.witness;
+ if(!active.witness){
+  const seal=document.createElement('button');seal.id='seal';seal.textContent='✥';seal.setAttribute('aria-label','Επαλήθευσε');
+  $('witness').textContent='Επαλήθευσε';$('other').append(seal);
+  seal.onclick=()=>{
+   const record=active;compare(record);
+   const reveal=()=>{
+    if(record!==active||!$('journalView').open)return;
+    drawBook();motion($('other'),[{opacity:0,transform:'perspective(700px) rotateY(-65deg)'},{opacity:1,transform:'none'}],480);
+    $('overlay').focus({preventScroll:true})
+   };
+   if(reduced.matches){reveal();return}
+   ratchet();seal.disabled=true;
+   seal.animate([{transform:'scale(1)'},{transform:'scale(.93) rotate(-8deg)'},{transform:'translate(18px,18px) rotate(24deg)',opacity:0}],{duration:360,fill:'forwards'}).onfinish=reveal
+  };
+  return
+ }
+ $('witness').textContent=overlay?'Βοηθός ↔ Παρατηρητής':'Ανεξάρτητη παρατήρηση από κοντά';
+ printShot($('other'),true);$('fade').hidden=!overlay;
+ $('overlay').setAttribute('aria-pressed',String(overlay));
+ if(overlay){
+  const front=printShot($('other'),false);$('fade').value=50;front.style.opacity='.5';
+  $('fade').oninput=()=>front.style.opacity=String(Number($('fade').value)/100)
+ }
+ showClaims()
+}
+function openBook(){
+ overlay=false;$('archive').replaceChildren();
+ for(const {shot} of [...records].reverse())$('archive').add(new Option('Καταγραφή '+shot.number+' · '+shot.feature.label,shot.number));
+ drawBook();$('journalView').showModal();motion($('journalView'),[{opacity:0,transform:'translateY(25px)'},{opacity:1,transform:'none'}],300)
+}
+for(const choice of CLAIMS){
+ const b=document.createElement('button');b.textContent=choice.label;b.value=choice.id;
+ b.onclick=()=>{declare(active,choice.id);showClaims()};$('choices').append(b)
+}
+$('archive').onchange=()=>{active=records[Number($('archive').value)-1];overlay=false;drawBook()};
+$('overlay').onclick=()=>{overlay=!overlay;drawBook()};
+$('capture').onclick=capture;$('journal').onclick=openBook;$('close').onclick=()=>$('journalView').close();
+$('journalView').onclose=()=>{if(target)drawScene();else panorama()};
+$('finish').onclick=()=>{
+ if(parent!==window&&!embedded){$('saved').textContent='Δεν υπάρχει σύνδεση με το παιχνίδι. Άνοιξε το κεντρικό index.html μέσω τοπικού διακομιστή και επανάλαβε τη δοκιμή.';return;}
+ $('journalView').close();windowView();
+ $('caption').textContent='Τέλος δοκιμής · Εργαστήριο παρατήρησης';changedTestimonium('finish');
+};
+function tick(now){
+ if(!reduced.matches&&!night){
+  const q=Math.round((.5-.5*Math.cos(now*.00145))*N_POSE);
+  if(q!==pq){pq=q;phase=QP(q);if(!$('journalView').open){if(target)drawScene();else panorama()}}
+ }
+ requestAnimationFrame(tick)
+}
+for(const el of document.querySelectorAll('.orn'))for(const k of ['tl','tr','bl','br']){const i=document.createElement('i');i.className='c '+k;el.append(i)}
+window.onresize=()=>{fit();if(!target)windowView()};
+if(window.ResizeObserver)new ResizeObserver(fit).observe($('housing'));
+window.addEventListener('load',()=>{
+ requestAnimationFrame(tick);                                    // πρώτα το rAF: ό,τι κι αν αποτύχει στο σχέδιο, η κίνηση δεν μένει
+ try{drawMachine();windowView()}catch(e){console.error(e)}
+ if(document.fonts&&document.fonts.load)document.fonts.load('600 27px Cinzel').then(()=>{try{drawRing()}catch(e){}}).catch(()=>{})
+});
+</script><script src="bridge.js"></script><img hidden id="grain" src="grain.png" alt=""></html>

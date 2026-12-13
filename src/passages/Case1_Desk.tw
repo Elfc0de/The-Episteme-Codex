@@ -1,17 +1,20 @@
+<<if setup.Instruments.started()>>
 <<set $codex.nav.returnTo = "Case1_Desk">>
 <<nobr>>
 <div class="station-nav">
   <div class="station-tabs">
     <span class="station-active">📜 Γραφείο (Πάδοβα)</span>
-    [[🔭 Τραπέζι Πειραμάτων->Case1_Table]]
+    [[Άτλας->Case1_Atlas]]
+    [[Δύο καταγραφές->Case1_Concordantia]]
+    <<if setup.Discovery.labOpen()>>[[🔭 Τραπέζι Πειραμάτων->Case1_Table]]<</if>>
     [[📚 Βιβλιοθήκη->Library_Shelves]]
     [[🏛️ Hub->Hub]]
   </div>
-  <div class="clue-badge">
-    Στοιχεία:
-    <<print (setup.Codex.hasEvidence("ev_c1_letter") ? 1 : 0) + (setup.Codex.hasEvidence("ev_c1_terrestrial") ? 1 : 0) + (setup.Codex.did("a_c1_library") ? 1 : 0)>> / 3
-  </div>
+
 </div>
+
+<div class="codex-box">Πάδοβα, 1610. Οι δύο καταγραφές δεν συμφωνούν. Ο Cesare Cremonini, καθηγητής φυσικής φιλοσοφίας στο Πανεπιστήμιο της Πάδοβας και υποστηρικτής της αριστοτελικής παράδοσης, αμφισβητεί τα ευρήματα του Γαλιλαίου. Ως ανεξάρτητος Παρατηρητής καλείσαι να εξετάσεις τις μαρτυρίες και να υποστηρίξεις ό,τι αντέχει στον έλεγχο. Στο γραφείο σε περιμένουν η επιστολή και το σημειωματάριο. Η επιστολή είναι μυθοπλαστική αναπαράσταση της συζήτησης της εποχής.</div>
+<<c1thread "Case1_Desk">>
 
 <div class="scene-stage">
   <img src="images/case1_desk.jpg" alt="Γραφείο Γαλιλαίου">
@@ -28,8 +31,11 @@
 </div>
 
 <div class="confront-bar">
-  <span class="confront-btn">[[✍️ Ερευνητικό Σημείωμα->Case1_Hypothesis]]</span>
-  <span class="confront-btn">[[⚖️ Αντιπαράθεση με τον Cremonini->Case1_Debate]]</span>
-  <div class="notes-status">Σημείωμα: <<c1status>></div>
+  <<if not setup.Discovery.labOpen()>><div class="notes-status">Πριν αρχίσει η έρευνα, χρειάζεται να καταλάβεις τι ακριβώς αμφισβητεί ο συνομιλητής σου.</div><</if>>
+  <<if setup.Discovery.hypothesisOpen()>><span class="confront-btn">[[✍️ Προσωπική εκτίμηση->Case1_Hypothesis]]</span><</if>>
+  <<c1hearing>>
 </div>
 <</nobr>>
+<<else>>
+<div class="codex-box">Η έρευνα αρχίζει στον ουράνιο άτλαντα. [[Επιστροφή στον Άτλαντα->Case1_Atlas]]</div>
+<</if>>

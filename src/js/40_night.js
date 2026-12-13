@@ -28,7 +28,7 @@ setup.Night = (function () {
     if (!c.night) { c.night = { used: [], sessions: {}, supplementary: 0 }; }
     return c.night;
   }
-  function total() { return N.limit + ns().supplementary; }
+  function total() { return N.activities.length; }
   function left() { return total() - ns().used.length; }
   function session(id) { return ns().sessions[id]; }
   function isUsed(id) { return ns().used.indexOf(id) !== -1; }
@@ -163,12 +163,12 @@ setup.Night = (function () {
   }
 
   /* Πίνακας δεδομένων (εναλλακτική του σχήματος): θέση κάθε σημείου ως Α/Δ (ανατολικά/δυτικά) και Β/Ν (βόρεια/νότια). */
-  function dataTable(layers, labels) {
+  function dataTable(layers, labels, colors) {
     var d = h('details', 'nt-data');
     d.appendChild(h('summary', null, 'Δεδομένα σε πίνακα'));
     var table = h('table', 'tw-table nt-table');
     var thead = h('thead'), hr = h('tr');
-    ['Σημείο'].concat(labels).forEach(function (t) { var th = h('th', null, t); th.scope = 'col'; hr.appendChild(th); });
+    ['Σημείο'].concat(labels).forEach(function (t,i) { var th = h('th', null, t); th.scope = 'col'; if(colors&&i>0)th.style.color=colors[i-1]; hr.appendChild(th); });
     thead.appendChild(hr); table.appendChild(thead);
     var tb = h('tbody');
     N.points.forEach(function (pt) {
@@ -330,8 +330,11 @@ setup.Night = (function () {
       var f = buildField();
       f.draw({ layers: layers, trails: 'arc', alt: 'Συγκριτικό πεδίο: οι τρεις καταγραφές (0°, 90°, 180°) σχεδιασμένες πάνω στο ίδιο πλαίσιο αναφοράς. Τα δεδομένα υπάρχουν και σε πίνακα.' });
       box.appendChild(h('div', 'nt-field-wrap')).appendChild(f.el);
-      box.appendChild(legendLine(['Κοινό πλαίσιο αναφοράς (Β πάνω, Α αριστερά):', names[0], names[90], names[180]]));
-      box.appendChild(dataTable(layers, ['0°', '90°', '180°']));
+      var legend=h('p','nt-legend ec-rotation-legend','Κοινό πλαίσιο αναφοράς (Β πάνω, Α αριστερά): ');
+      var colors=['#fff6d6','#9fc6ff','#ffb27a'];
+      THETAS.forEach(function(th,i){var marker=h('span',null,names[th]);marker.style.color=colors[i];legend.appendChild(marker);});
+      box.appendChild(legend);
+      box.appendChild(dataTable(layers, ['0°', '90°', '180°'],colors));
       if (!sess.done) {
         box.appendChild(h('p', null, 'Οι τρεις καταγραφές έχουν μπει στο ίδιο πλαίσιο. Σύγκρινέ τες και ταξινόμησε κάθε σημείο.'));
         box.appendChild(classifyForm(CFG.rotation, function (vals) { finishClassified('rotation', vals); rerender(); }));
@@ -513,8 +516,8 @@ setup.Night = (function () {
   /* ---------- Κεντρική οθόνη: νύχτες και κάρτες δραστηριοτήτων ---------- */
   function renderHub(root) {
     var n = ns();
-    root.appendChild(h('p', 'cx-mystery', 'Ο ουρανός είναι καθαρός. Έχεις περιορισμένες νύχτες και δεν χωράνε όλες οι δοκιμές: διάλεξε αυτές που θα βοηθήσουν να ελέγξεις την υπόθεσή σου.'));
-    var st = h('p', 'tw-status', 'Νύχτες που απομένουν: ' + left() + ' από ' + total());
+    root.appendChild(h('p', 'cx-mystery', 'Ο ουρανός είναι καθαρός. Μπορείς να πραγματοποιήσεις τις διαθέσιμες δοκιμές με όποια σειρά επιλέξεις.'));
+    var st = h('p', 'tw-status', 'Διαθέσιμες δοκιμές: ' + left() + ' από ' + total());
     st.setAttribute('role', 'status');
     root.appendChild(st);
 
@@ -572,7 +575,7 @@ setup.Night = (function () {
         });
       } else {
         card.classList.add('nt-card-locked');
-        card.appendChild(h('p', 'cx-muted', 'Δεν έχεις άλλες διαθέσιμες νύχτες.'));
+        card.appendChild(h('p', 'cx-muted', 'Δεν υπάρχουν άλλες νέες δοκιμές.'));
       }
       cards.appendChild(card);
     });
@@ -584,17 +587,22 @@ setup.Night = (function () {
       placeBtn.textContent = 'Τοποθέτηση στη Νύχτα ' + (n.used.length + 1) + ': ' + sd.title;
     }
     root.appendChild(placeBtn);
-    if (left() <= 0) {
-      root.appendChild(h('p', 'cx-muted', 'Οι νύχτες τελείωσαν. Μπορείς να ανοίξεις τις δραστηριότητες που έκανες και να γυρίσεις στο Ερευνητικό Σημείωμα ή στην αντιπαράθεση.'));
+    if (!appendCompletion(root) && left() <= 0) {
+      root.appendChild(h('p', 'cx-muted', 'Έχεις ανοίξει όλες τις διαθέσιμες δοκιμές. Όσες βρίσκονται σε εξέλιξη μπορούν να συνεχιστούν.'));
     }
+  }
+  function appendCompletion(root){
+    if(!N.activities.every(function(def){return C.hasEvidence(def.evidence);}))return false;
+    var done=h('div','ec-insight ec-night-completion');done.setAttribute('role','status');
+    done.appendChild(h('strong',null,'Οι νυχτερινές δοκιμές ολοκληρώθηκαν.'));
+    done.appendChild(h('p',null,'Οι καταγραφές σου βρίσκονται στον Φάκελο Υπόθεσης. Μπορείς να τις επανεξετάσεις ή να επιστρέψεις στο τραπέζι.'));
+    var folder=h('button','cx-submit','Άνοιξε τον Φάκελο');folder.type='button';folder.onclick=function(){C.openPanel('folder');};done.appendChild(folder);
+    var back=h('button','cx-submit','Επιστροφή στο τραπέζι');back.type='button';back.onclick=function(){Engine.play('Case1_Table');};done.appendChild(back);
+    root.appendChild(done);return true;
   }
 
   function render() {
     var root = h('div', 'cx-workbench nt-wrap');
-    if (!C.hasEvidence('ev_c1_terrestrial')) {
-      root.appendChild(h('p', null, 'Πριν κοιτάξεις τον Δία, δοκίμασε το όργανο σε έναν επίγειο στόχο (καμπαναριό).'));
-      return root;
-    }
     if (view.open && isUsed(view.open)) {
       var def = actDef(view.open);
       var back = h('button', 'cx-submit', '← Πίσω στις νύχτες');
@@ -606,14 +614,36 @@ setup.Night = (function () {
       root.appendChild(title);
       flashTo(title);
       root.appendChild(RENDER[view.open](session(view.open)));
+      if(C.hasEvidence(def.evidence))root.appendChild(C.evidenceButton(def.evidence));
+      appendCompletion(root);
+      if(setup.Discovery.modelOpen()&&!C.hasEvidence("ev_c1_medici"))root.appendChild(h("p","cx-muted","Οι καταγραφές επιτρέπουν πλέον να εξεταστεί και η σχέση των μεταβολών τους. Στο τραπέζι υπάρχει ένας πίνακας παρατηρήσεων."));
       return root;
     }
     renderHub(root);
     return root;
   }
 
+  // Transitional temporal comparison until Tabula Motus replaces the Medici mechanism.
+  function renderTemporal(){
+    var root=h('div','cx-workbench nt-wrap');
+    if(!isUsed('nights')){if(!place('nights')){root.appendChild(h('p',null,'Δεν υπάρχει διαθέσιμη καταγραφή.'));return root;}}
+    root.appendChild(renderNights(session('nights')));return root;
+  }
+  function ensureRecorded(){
+    N.activities.forEach(function(def){
+      if(C.hasEvidence(def.evidence))return;
+      var s=session(def.id);if(!s||!s.done||!isUsed(def.id))return;
+      var cfg=CFG[def.id], obsId=cfg?cfg.obsId:'o_observer';
+      if(cfg && (!s.classification||!N.points.every(function(p){return !!find(cfg.options,s.classification[p.id]);}) || (def.id==='lens'&&!find(N.lenses,s.lens))))return;
+      if(!cfg&&!find(N.observerPredictions,s.prediction))return;
+      var ob=C.latest(CASE,'observations',obsId);
+      var facts=cfg?cfg.facts(s):'Ο δεύτερος παρατηρητής κατέγραψε τα σημεία '+listIds(pointsWhere(function(p){return p.kind==='moon';}))+' στις ίδιες θέσεις. Δεν κατέγραψε τα '+listIds(pointsWhere(function(p){return p.kind==='ghost';}))+'.';
+      if(!ob)C.recordEntry(CASE,'observations',facts,obsId);
+      C.collect(def.evidence,facts);
+    });
+  }
   return {
-    render: render, place: place, grantSupplementary: grantSupplementary,
+    render: render, renderTemporal:renderTemporal, place: place, grantSupplementary: grantSupplementary, ensureRecorded:ensureRecorded,
     nightsLeft: left, nightsTotal: total,
     usedActivities: function () { return ns().used.slice(); },
     pos: pos,
@@ -632,3 +662,5 @@ Macro.add('c1night', {
 jQuery(document).on(':passagestart', function (ev) {
   if (ev.passage && ev.passage.name !== 'Case1_Night') { setup.Night.reset(); }
 });
+
+Macro.add("c1temporal",{handler:function(){this.output.appendChild(setup.Night.renderTemporal());}});

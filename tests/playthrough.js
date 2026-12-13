@@ -10,7 +10,7 @@ const results = [];
 const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   const ctx = await browser.newContext({ viewport, hasTouch: mode === 'mobile', isMobile: mode === 'mobile' });
   const page = await ctx.newPage();
   const errors = [];
@@ -38,6 +38,15 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   check('Hub', (await pname()) === 'Hub');
   await shot('02_hub');
   await clickLink('Γαλιλαίος: Αυθεντία vs Παρατήρηση');
+  check('Νέα είσοδος: Case1_Atlas', (await pname()) === 'Case1_Atlas');
+  await page.locator('.atlas-range').focus();
+  await page.keyboard.press('End');
+  check('Περιστροφή με πληκτρολόγιο', (await vars()).codex.cases.case1.atlas.angle === 360);
+  await page.locator('.atlas-choices button', { hasText: 'Δίας' }).click();
+  await page.locator('.atlas-primary', { hasText: 'Εξέτασε την καταγραφή' }).click();
+  await page.locator('.atlas-primary', { hasText: 'Τοποθέτησε τον αναλυτικό φακό' }).click();
+  check('Έξι σημεία και μία καταγραφή, χωρίς νέο τεκμήριο', (await vars()).codex.activityLog.filter(e => e.id === 'a_c1_atlas_reveal').length === 1 && (await vars()).codex.cases.case1.evidence.length === 0 && await page.locator('.atlas-table tbody tr').count() === 6);
+  await page.locator('.atlas-quiet').click(); await page.waitForTimeout(150);
   check('Case1_Desk', (await pname()) === 'Case1_Desk');
   check('Τα pins είναι κουμπιά με όνομα (aria-label)', (await page.locator('.pin button[aria-label]').count()) === 2 && (await page.locator('.pin button').first().getAttribute('aria-label')) === 'Επιστολή C. Cremonini' && (await page.locator('.pin a').count()) === 0);
   // ===== Επιστολή με βουλοκέρι, σημειωματάριο, καρφιτσώματα, toast (Increment 3c) =====
@@ -228,8 +237,11 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   await clickLink('Βιβλιοθήκη');
   check('Library_Shelves', (await pname()) === 'Library_Shelves');
   await page.locator('.pin button', { hasText: '📖' }).click();
-  check('Σχεδιάγραμμα βιβλιοθήκης', /Αφελής Εμπειρισμός/.test(await dialogText()));
-  await closeDialog();
+  check('Τρεις διαδρομές βιβλιοθήκης', (await pname()) === 'Case1_Library' && (await page.locator('.bib-path').count()) === 3);
+  await clickLink('Χειρίσου το όργανο');
+  check('Διαδραστικό πρίσμα βιβλιοθήκης', (await pname()) === 'Case1_Prism' && (await page.locator('.pr-art').count()) === 1);
+  await clickLink('Βιβλιοθήκη');
+  await clickLink('Βιβλιοθήκη');
   await shot('05_library');
   for (const lock of await page.locator('.pin button', { hasText: '🔒' }).all()) { await lock.click(); await closeDialog(); }
 
@@ -243,28 +255,7 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   await clickLink('Κοίτα απλώς μέσα από τον φακό');
   check('Case1_Naive', (await pname()) === 'Case1_Naive');
   await clickLink('Αναθεώρηση');
-  await clickLink('Βαθμονόμησα ήδη');
-  check('Case1_Calibrate', (await pname()) === 'Case1_Calibrate');
-  v = await vars();
-  check('Εργαλείο tool_galileo_calibration', v.codex.tools.includes('tool_galileo_calibration'));
-  await shot('07_calibrate');
-  await clickLink('Μετάβαση στο Σήμερα');
-  check('Case1_Modern', (await pname()) === 'Case1_Modern');
-  await clickLink('Πριν το κοινοποιήσω');
-  check('Case1_End', (await pname()) === 'Case1_End');
-  await shot('08_end');
-  v = await vars();
-  check('Ολοκλήρωση φακέλου καταγράφεται', v.codex.activityLog.some(e => e.id === 'a_c1_completed'));
-  await clickLink('Επιστροφή στο Κεντρικό Αρχείο');
-  check('Hub δείχνει ολοκλήρωση', /Ολοκληρώθηκε/.test(await text()));
-  await shot('09_hub_done');
-
-  // Save/Load
-  await page.evaluate(() => SugarCube.Save.slots.save(0));
-  await page.evaluate(() => SugarCube.Engine.play('Start'));
-  await page.evaluate(() => SugarCube.Save.slots.load(0));
-  await page.waitForTimeout(300);
-  check('Save/Load επαναφέρει Hub, εργαλείο και καταγραφή', (await pname()) === 'Hub' && (await vars()).codex.tools.includes('tool_galileo_calibration') && (await vars()).codex.activityLog.length >= 8);
+  check('5b: μετά το καμπαναριό δεν υπάρχει τελικό επιχείρημα', (await page.locator('#passages a', {hasText:'Βαθμονόμησα ήδη'}).count()) === 0);
 
   // Καμία διπλοκαταγραφή σε επανεμφάνιση passage
   await page.evaluate(() => SugarCube.Engine.play('Case1_Desk')); await page.waitForTimeout(150);
@@ -291,7 +282,7 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   await closeDialog();
   await openPanel('Εργαλεία');
   t = await dialogText();
-  check('Panel Εργαλεία: ξεκλειδωμένο εργαλείο και κλειδωμένοι φάκελοι', /Τηλεσκόπιο Παρατήρησης/.test(t) && /Ερώτηση-κλειδί/.test(t) && (t.match(/🔒/g) || []).length === 3);
+  check('5b: το εργαλείο δεν απονέμεται πριν από την ακρόαση', !(await vars()).codex.tools.includes('tool_galileo_calibration'));
   await closeDialog();
   await openPanel('Καταγραφή');
   t = await dialogText();
@@ -644,6 +635,30 @@ const check = (name, ok, extra) => { results.push({ name, ok: !!ok, extra }); };
   check('Journal: η παρατήρηση του πίνακα εμφανίζεται', /Πίνακας Μεδίκειων άστρων \(σχεδιαστική μυθοπλασία\)/.test(t));
   await closeDialog();
   check('Δεν υπάρχει $score ούτε πόντοι στον πίνακα', !('score' in (await vars())));
+
+  await page.evaluate(() => SugarCube.Engine.play('Case1_Debate')); await page.waitForTimeout(150);
+  await clickLink('Βαθμονόμησα ήδη');
+  check('Case1_Calibrate', (await pname()) === 'Case1_Calibrate');
+  v = await vars();
+  check('Εργαλείο tool_galileo_calibration', v.codex.tools.includes('tool_galileo_calibration'));
+  await shot('07_calibrate');
+  await clickLink('Μετάβαση στο Σήμερα');
+  check('Case1_Modern', (await pname()) === 'Case1_Modern');
+  await clickLink('Πριν το κοινοποιήσω');
+  check('Case1_End', (await pname()) === 'Case1_End');
+  await shot('08_end');
+  v = await vars();
+  check('Ολοκλήρωση φακέλου καταγράφεται', v.codex.activityLog.some(e => e.id === 'a_c1_completed'));
+  await clickLink('Επιστροφή στο Κεντρικό Αρχείο');
+  check('Hub δείχνει ολοκλήρωση', /Ολοκληρώθηκε/.test(await text()));
+  await shot('09_hub_done');
+
+  // Save/Load
+  await page.evaluate(() => SugarCube.Save.slots.save(0));
+  await page.evaluate(() => SugarCube.Engine.play('Start'));
+  await page.evaluate(() => SugarCube.Save.slots.load(0));
+  await page.waitForTimeout(300);
+  check('Save/Load επαναφέρει Hub, εργαλείο και καταγραφή', (await pname()) === 'Hub' && (await vars()).codex.tools.includes('tool_galileo_calibration') && (await vars()).codex.activityLog.length >= 8);
 
   check('Χωρίς σφάλματα JS στο console', errors.length === 0, errors.join(' | '));
   await browser.close();

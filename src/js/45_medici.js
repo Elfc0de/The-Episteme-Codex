@@ -31,9 +31,9 @@ setup.Medici = (function () {
   function flashTo(node) { pendingFocus = node; }
   function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
 
-  /* Ο πίνακας χρειάζεται τουλάχιστον μία νυχτερινή παρατήρηση: πρώτα βλέπεις τον ουρανό και μετά δοκιμάζεις μοντέλο. */
+  /* Ο πίνακας περιέχει τις δικές του επινοημένες καταγραφές· είναι διαθέσιμος ανεξάρτητα από τη σειρά διερεύνησης. */
   function unlocked() {
-    return ['ev_c1_rotation', 'ev_c1_nights', 'ev_c1_lens', 'ev_c1_observer'].some(function (e) { return C.hasEvidence(e); });
+    return setup.Discovery.modelOpen();
   }
 
   /* ---------- Δεδομένα (επινοημένα) ---------- */
@@ -314,15 +314,24 @@ setup.Medici = (function () {
   function recordTest(mech, night, hits) {
     var s = ms();
     var exists = s.tests.some(function (t) { return t.mech === mech && t.night === night; });
-    if (exists) { return; }
+    if (exists) { ensureRecorded(); return; }
     s.tests.push({ mech: mech, night: night, hits: hits });
     C.logActivity(CASE, 'a_c1_medici_' + mech + '_' + night, 'Εργαστήριο', 'Πίνακας, ' + mechName(mech).toLowerCase() + ', νύχτα ' + night + ': ' + hits + ' από 4 δείκτες εντός ανοχής.');
+    ensureRecorded();
   }
   function recordJournal() {
     var s = ms(), facts = factsText();
-    C.recordEntry(CASE, 'observations', 'Πίνακας Μεδίκειων άστρων (σχεδιαστική μυθοπλασία). Ρύθμιση από την καταγραφή της νύχτας 1. ' + facts, 'o_medici');
+    var text='Πίνακας Μεδίκειων άστρων (σχεδιαστική μυθοπλασία). Ρύθμιση από την καταγραφή της νύχτας 1. ' + facts;
+    var existing=C.latest(CASE,'observations','o_medici');
+    if(!existing||existing.text!==text)C.recordEntry(CASE,'observations',text,'o_medici');
     C.collect('ev_c1_medici', facts);
+    var c=State.variables.codex.cases[CASE];if(!c.notes)c.notes={};c.notes.ev_c1_medici=facts;
     s.recorded = s.tests.length;
+  }
+  function ensureRecorded(){
+    if(!bothTested())return false;
+    var s=ms();if(!C.hasEvidence('ev_c1_medici')||s.tests.length!==s.recorded||!C.latest(CASE,'observations','o_medici'))recordJournal();
+    return C.hasEvidence('ev_c1_medici');
   }
 
   function nightPills(name, checked, onPick) {
@@ -477,18 +486,12 @@ setup.Medici = (function () {
       });
       summary.appendChild(ul);
       var has = C.hasEvidence('ev_c1_medici');
-      if (!bothTested()) {
-        summary.appendChild(h('p', 'cx-muted', 'Δοκίμασε και τους δύο μηχανισμούς για να καταγράψεις τις συγκρίσεις στο Journal.'));
-      } else if (!has || tests.length > s.recorded) {
-        var b = h('button', 'cx-submit', has ? '📓 Ενημέρωσε την παρατήρηση στο Journal' : '📓 Κατάγραψε τις συγκρίσεις στο Journal');
-        b.type = 'button';
-        b.addEventListener('click', function () { recordJournal(); flashTo(null); focusKey = 'summary'; rerender(); });
-        summary.appendChild(b);
-      } else {
-        summary.appendChild(h('p', null, '✔ Οι συγκρίσεις καταγράφηκαν στο Journal.'));
-      }
+      if(ensureRecorded())has=true;
+      if(has)summary.appendChild(h('p',null,'Οι συγκρίσεις αποθηκεύτηκαν αυτόματα στον Φάκελο.'));
+      else summary.appendChild(h('p','cx-muted','Η πρώτη σύγκριση καταγράφηκε. Μία μόνο δοκιμή δεν επιτρέπει σύγκριση των μηχανισμών.'));
       if (has) {
         summary.appendChild(h('p', 'cx-muted', 'Τι δείχνει και τι όχι: ' + C.catalog.evidence.ev_c1_medici.limits));
+        summary.appendChild(C.evidenceButton('ev_c1_medici'));
       }
       return head;
     }
@@ -515,10 +518,6 @@ setup.Medici = (function () {
 
   function render() {
     var root = h('div', 'cx-workbench md-wrap');
-    if (!unlocked()) {
-      root.appendChild(h('p', null, 'Ο πίνακας ρυθμίζεται με σημεία που έχεις ήδη παρατηρήσει στον ουρανό. Κάνε πρώτα μία νυχτερινή παρατήρηση.'));
-      return root;
-    }
     root.appendChild(h('p', 'cx-muted md-sub', 'Σχεδιαστική μυθοπλασία: επινοημένο όργανο και επινοημένες καταγραφές.'));
     if (!ms().locked) { renderSetup(root); } else { renderTest(root); }
     note(root);
@@ -526,11 +525,11 @@ setup.Medici = (function () {
   }
 
   return {
-    render: render, unlocked: unlocked,
+    render: render, unlocked: unlocked, ensureRecorded:ensureRecorded,
     reset: function () { view.mech = null; view.night = null; view.shown = null; view.compared = false; view.drawn = null; view.gear = 0; view.gearDrawn = 0; pendingFocus = null; },
     takePendingFocus: function () { var f = pendingFocus; pendingFocus = null; return f; },
     /* για δοκιμές */
-    _data: { setX: setX, recordX: recordX, predictX: predictX }
+    _data: { setX: setX, recordX: recordX, predictX: predictX, recordTest: recordTest }
   };
 }());
 

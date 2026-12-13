@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="el"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordo Mundi · Η τάξη του κόσμου</title>
+<style>
+:root{color-scheme:dark;--ivory:#eee9d6;--gold:#ddc38d;--quiet:#b7c4b5;--line:#c8be8d40;--green:#091c18}*{box-sizing:border-box}body{margin:0;color:var(--ivory);background:radial-gradient(ellipse at 30% 45%,#1c362b,transparent 65%),var(--green);font:16px/1.55 Georgia,serif}main{max-width:1640px;margin:auto;padding:0 clamp(16px,4vw,70px)}header,footer,.toolbar,.scale{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:74px;border-bottom:1px solid var(--line);font-size:.9rem}.sigil{color:var(--gold);font-size:23px;margin-right:10px}header small,.eyebrow,footer,.toolbar,select,button,.scale,label{font-family:system-ui,sans-serif}.eyebrow,.scale{color:var(--gold);font-size:.73rem;letter-spacing:.13em}.layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(265px,.95fr);align-items:stretch;margin:26px 0 0;border:1px solid var(--line)}.plate{min-width:0;background:#0d211d;display:flex;flex-direction:column}.scale{margin:16px 21px 0;letter-spacing:.05em}.field{position:relative;flex:1;min-height:320px}canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.toolbar{margin:0 20px 16px;justify-content:flex-start;flex-wrap:wrap;font-size:.81rem}.panel{padding:clamp(23px,3vw,53px);border-left:1px solid var(--line);background:linear-gradient(125deg,#20372c88,#11241e)}h1{font-size:clamp(2.5rem,4.2vw,4.8rem);line-height:1.04;font-weight:400;letter-spacing:-.04em;margin:12px 0 18px}.intro{color:#d8dfce;margin:0 0 28px}.detail{border-top:1px solid var(--line);padding-top:17px}label{color:var(--quiet);font-size:.8rem}select,button{color:var(--ivory);border:1px solid #aeb38a70;background:#182e26;border-radius:4px;padding:9px 13px;font-size:.87rem;cursor:pointer}select{display:block;width:100%;margin:7px 0}#note{min-height:3.2em;margin:12px 0;color:#d3d9c6;font-size:.95rem}#focus{margin:8px 0;width:100%;color:#15281f;background:var(--gold);font-weight:600}.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;line-height:1.4}.switch input{accent-color:#d4be89;width:1.05rem;height:1.05rem}.prototype{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.prototype label{display:flex;margin-top:8px;color:var(--ivory)}footer{align-items:baseline;color:var(--quiet);font-size:.78rem;padding:16px 0 24px}button:hover,select:hover{border-color:var(--gold)}:focus-visible{outline:2px solid #ffe7b0;outline-offset:3px}@media(max-width:780px){main{padding:0 13px}header{height:52px}.layout{grid-template-columns:1fr;margin-top:13px}.field{aspect-ratio:1.55;min-height:230px}.panel{border:0;border-top:1px solid var(--line);padding:20px}.intro{margin-bottom:16px}h1{font-size:2.5rem}.toolbar{margin:4px 12px 12px}.scale{margin:10px 12px 0}footer{display:block}}@media(min-width:781px){.field{min-height:min(63vh,640px)}}
+</style></head>
+<body><main><header><span><span class="sigil" aria-hidden="true">✧</span>Ο Κώδικας της Επιστήμης</span><small>Πάδοβα · 1610</small></header>
+<div class="layout"><section class="plate" aria-label="Ουράνιος άτλαντας"><div class="scale"><span>Πίν. Ι</span><span id="view">Γεωκεντρική όψη</span></div><div class="field"><canvas id="sky" role="img" aria-label="Η Γη στο κέντρο επτά ουράνιων σφαιρών."></canvas></div><div class="toolbar"><button id="pause">Παύση</button><label class="switch"><input type="checkbox" id="reduce"> Μειωμένη κίνηση</label></div></section>
+<section class="panel"><div class="eyebrow" lang="la">ORDO MUNDI</div><h1>Η τάξη του κόσμου</h1><p class="intro">Στο κέντρο η Γη, ακίνητη. Γύρω της, επτά φώτα διαγράφουν κύκλους, το καθένα στον δικό του χρόνο.</p><div class="detail"><label for="body">Σώμα παρατήρησης</label><select id="body"></select><p id="note" role="status"></p><button id="focus">Προσέγγιση του Δία</button></div><div class="prototype"><span class="eyebrow">Δοκιμή πρωτοτύπου</span><label class="switch"><input type="checkbox" id="revision"> Αναθεωρημένο υπόδειγμα</label></div></section></div>
+<footer><span>Απλουστευμένη ιστορική αναπαράσταση. Οι αποστάσεις και οι χρόνοι κίνησης είναι σχηματικοί.</span></footer></main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const canvas=byId('sky'),ctx=canvas.getContext('2d'),tau=2*Math.PI;
+const objects=[
+ ['Σελήνη',43,29,3.8,2.6,'#dddcc7','Η Σελήνη χαράζει τον πιο στενό κύκλο γύρω από τη Γη.'],
+ ['Ερμής',69,43,.9,2.8,'#b7bca9','Ο Ερμής κινείται ανάμεσα στη Σελήνη και την Αφροδίτη.'],
+ ['Αφροδίτη',94,54,4.85,4,'#eeddb2','Η Αφροδίτη ακολουθεί την τρίτη σφαίρα.'],
+ ['Ήλιος',123,66,2.8,7.8,'#f1cb83','Το χρυσό φως του Ήλιου διατρέχει την τέταρτη σφαίρα.'],
+ ['Άρης',151,84,1.14,4.3,'#d39b7e','Ο Άρης κινείται πέρα από τον ηλιακό κύκλο.'],
+ ['Δίας',184,109,5.97,7.7,'#dfc99e','Ο Δίας περιφέρεται αργά στην προτελευταία σφαίρα.'],
+ ['Κρόνος',216,143,3.76,5.1,'#cfc29e','Ο Κρόνος ορίζει το εξωτερικό όριο των επτά σφαιρών.']
+];
+const facts=['Η Γη μένει στο κέντρο ενώ οι σφαίρες κινούνται γύρω της.',...objects.map(o=>o[6])];
+['Γη',...objects.map(o=>o[0])].forEach((name,i)=>byId('body').add(new Option(name,i)));
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+let reduced=media.matches,paused=false,selected=0,close=false,revised=false;
+let age=reduced?10:0,zoom=0,moons=0,last=null,frame=0,w=0,h=0,ratio=1,hits=[];
+const clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>{n=clamp(n);return n*n*(3-2*n)};
+let seed=1610;function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+const stars=Array.from({length:220},()=>[random(),random(),random()]);
+const tilt=-.205,aspect=.72;
+function project(r,a){const x=r*Math.cos(a),y=r*Math.sin(a)*aspect;return [x*Math.cos(tilt)-y*Math.sin(tilt),x*Math.sin(tilt)+y*Math.cos(tilt)]}
+function stroke(x,y,u,v,color,width=.6){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function ellipse(x,y,rx,ry,angle,color,width=.8,end=tau){ctx.beginPath();ctx.ellipse(x,y,rx,ry,angle,0,end);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function disk(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=fill;ctx.fill()}
+function glow(x,y,r,color){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');disk(x,y,r,g)}
+function globe(x,y,r,i){
+ ctx.save();ctx.translate(x,y);
+ const col=i<0?'#9fb5a1':objects[i][5];
+ if(i===3)glow(0,0,r*3.4,'#e3b46e79');
+ const g=ctx.createRadialGradient(-r*.37,-r*.45,0,0,0,r*1.14);g.addColorStop(0,i===3?'#fff5ce':col);g.addColorStop(.52,col);g.addColorStop(1,i===3?'#a8783e':'#293e33');disk(0,0,r,g);
+ ctx.save();ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.clip();ctx.rotate(-.16);
+ if(i===5){for(let j=-4;j<=4;j++){const y=j*r*.215;ctx.beginPath();ctx.moveTo(-r,y-r*.05);ctx.bezierCurveTo(-r*.45,y+r*.11,r*.52,y+r*.12,r,y);ctx.strokeStyle=j%2?'#9f785c99':'#f3dfb397';ctx.lineWidth=r*(j%2?.13:.065);ctx.stroke()}}
+ if(i<0){ctx.scale(r,r);ctx.fillStyle='#324e41';for(const path of ['M-.95-.45L-.66-.72-.29-.68-.17-.38-.39-.11-.2.13-.4.64-.55.31-.59.01-.86-.13Z','M.02-.62L.52-.82.99-.45.78-.15.45-.18.27.02.53.16.21.7.04.37.06.06-.18-.15Z'])ctx.fill(new Path2D(path));for(let k=1;k<4;k++)ellipse(0,0,k*.24,1,0,'#e7d8ac55',.035)}
+ ctx.restore();ellipse(0,0,r,r,0,'#e4d6aa99',.65);
+ if(i===6)ellipse(0,0,r*1.75,r*.46,-.38,'#d6c6a1',1.2);ctx.restore()
+}
+function inscription(x,y,name){ctx.font='12px Georgia,serif';ctx.fillStyle='#ebe3c8';ctx.textAlign='left';stroke(x+4,y-4,x+14,y-14,'#dbc89b99');ctx.fillText(name,x+17,y-13)}
+function satelliteLayer(front,x,y,z){
+ if(!moons)return;ctx.save();ctx.translate(x,y);ctx.rotate(-.17);ctx.globalAlpha=moons;
+ [61,88,121,154].forEach((r,i)=>{const a=age*tau/[18,28,43,59][i]+[.4,2.8,4.4,5.9][i];if(!front)ellipse(0,0,r*z,r*.36*z,0,'#d0c49866',.8,.001+moons*(tau-.001));if((Math.sin(a)>=0)===front){const sx=Math.cos(a)*r*z,sy=Math.sin(a)*r*.36*z;glow(sx,sy,7*z,'#e3dcb655');disk(sx,sy,(2+i*.34)*z,'#e4dfc6')}});ctx.restore()
+}
+function paint(){
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#0c211c';ctx.fillRect(0,0,w,h);
+ const s=Math.min(w/560,h/432);if(!s)return;
+ glow(w*.50,h*.49,Math.min(w,h)*.61,'#596c4347');
+ stars.forEach(([x,y,d])=>disk(x*w,y*h,.35+d*.65,'rgba(216,220,186,'+(.17+d*.44)+')'));
+ ctx.save();ctx.translate(w*.5,h*.51);ctx.scale(s,s);
+ const f=ease(zoom),pos=objects.map(o=>project(o[1],age*tau/o[2]+o[3])),j=pos[5],mag=1+f*.42;
+ const camera=p=>[(p[0]-f*j[0])*mag,(p[1]-f*j[1])*mag];
+ const [ox,oy]=camera([0,0]);
+ ctx.save();ctx.translate(ox,oy);ctx.scale(mag,mag);ctx.globalAlpha=1-f;
+ // Graduated brass limb and the fine construction lines of the instrument.
+ for(const r of [231,235,247,251])ellipse(0,0,r,r*aspect,tilt,'#bdad7485',r===251?1.4:.65);
+ for(let k=0;k<180;k++){const a=k*tau/180;stroke(...project(k%15===0?232:k%5===0?236:241,a),...project(246,a),'#d0b77999',k%5===0?1:.6)}
+ for(let k=0;k<12;k++)stroke(...project(20,k*tau/12),...project(230,k*tau/12),'#d3c89724');
+ objects.forEach((o,i)=>{const reveal=ease((age+.55-i*.33)/2.8);if(reveal>0){ellipse(0,0,o[1],o[1]*aspect,tilt,selected===i+1?'#e7c98e':'#c3c29883',selected===i+1?1.4:.85,reveal*tau);ellipse(0,2,o[1],o[1]*aspect,tilt,'#030e0b66',1,reveal*tau)}});
+ ctx.restore();hits=[];
+ function hit(i,x,y,r){hits.push([i,w*.5+x*s,h*.51+y*s,Math.max(12,r*s+5)])}
+ ctx.save();ctx.globalAlpha=1-f;glow(ox,oy,35,'#c6cfa333');globe(ox,oy,15,-1);if(selected===0)inscription(ox+8,oy-5,'Γη');hit(0,ox,oy,15);
+ objects.forEach((o,i)=>{if(i===5)return;const [x,y]=camera(pos[i]);ctx.save();ctx.globalAlpha=(1-f)*ease((age+.5-i*.33)/1.8);globe(x,y,o[4],i);if(selected===i+1)inscription(x+o[4],y,o[0]);ctx.restore();hit(i+1,x,y,o[4])});ctx.restore();
+ const [jx,jy]=camera(j),jr=7.7+f*35;ctx.save();ctx.globalAlpha=Math.max(f,ease((age-1)/2));if(f>0){glow(jx,jy,jr*2.7,'#cbb48522');ellipse(jx,jy,171,171,0,'rgba(213,193,142,'+(.17*f)+')');for(let k=0;k<72;k++){const a=k*tau/72;stroke(jx+Math.cos(a)*168,jy+Math.sin(a)*168,jx+Math.cos(a)*(k%6?170:174),jy+Math.sin(a)*(k%6?170:174),'rgba(225,206,160,'+(.43*f)+')')}}
+ satelliteLayer(false,jx,jy,1);globe(jx,jy,jr,5);satelliteLayer(true,jx,jy,1);if(selected===6&&!close)inscription(jx+jr,jy,'Δίας');ctx.restore();hit(6,jx,jy,jr);ctx.restore()
+}
+function resize(){const box=canvas.getBoundingClientRect();w=box.width;h=box.height;ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);paint()}
+function toward(a,b,step){return a<b?Math.min(b,a+step):Math.max(b,a-step)}
+function tick(now){frame=0;const dt=last===null?0:Math.min(.075,(now-last)/1000);last=now;
+ if(!paused&&!reduced)age+=dt;
+ zoom=toward(zoom,Number(close),dt/1.85);moons=toward(moons,Number(revised&&zoom>.85),dt/.95);paint();
+ if(!document.hidden&&((!paused&&!reduced)||zoom!==Number(close)||moons!==Number(revised)))frame=requestAnimationFrame(tick);else last=null
+}
+function refresh(){if(reduced||paused){zoom=Number(close);moons=Number(revised);if(reduced)age=Math.max(age,5)}
+ byId('body').value=selected;byId('revision').checked=revised;byId('reduce').checked=reduced;byId('pause').textContent=paused?'Συνέχεια':'Παύση';byId('pause').disabled=reduced;
+ byId('focus').textContent=close?'Επιστροφή στον άτλαντα':'Προσέγγιση του Δία';byId('view').textContent=close?'Πεδίο του Δία':'Γεωκεντρική όψη';
+ byId('note').textContent=revised?'Τέσσερα φώτα περιφέρονται γύρω από τον Δία. Η κίνησή τους φανερώνει ένα δεύτερο κέντρο περιφοράς.':close?'Το πεδίο στενεύει. Στο κέντρο της παρατήρησης μένει τώρα ο Δίας.':facts[selected];
+ canvas.setAttribute('aria-label',revised?'Τέσσερις δορυφόροι σε τροχιές γύρω από τον Δία.':close?'Κοντινή όψη του Δία.':'Η Γη στο κέντρο επτά ουράνιων σφαιρών. '+facts[selected]);
+ paint();if(!frame&&!document.hidden){last=null;frame=requestAnimationFrame(tick)}}
+function select(i){selected=i;close=false;revised=false;refresh()}
+byId('body').onchange=e=>select(Number(e.target.value));
+canvas.onclick=e=>{if(close)return;const rect=canvas.getBoundingClientRect();const found=hits.map(([i,x,y,r])=>[i,Math.hypot(e.clientX-rect.left-x,e.clientY-rect.top-y),r]).filter(a=>a[1]<=a[2]).sort((a,b)=>a[1]-b[1])[0];if(found)select(found[0])};
+byId('focus').onclick=()=>{close=!close;revised=false;selected=6;refresh()};
+byId('revision').onchange=e=>{revised=e.target.checked;close=true;selected=6;refresh()};
+byId('pause').onclick=()=>{paused=!paused;refresh()};
+byId('reduce').onchange=e=>{reduced=e.target.checked;refresh()};
+media.addEventListener('change',e=>{reduced=e.matches;refresh()});
+document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);frame=0;last=null;if(!document.hidden)refresh()});
+new ResizeObserver(resize).observe(canvas);resize();refresh();
+</script></body></html>

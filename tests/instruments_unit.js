@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const ctx={Config:{history:{}},setup:{UI:{}},State:{variables:{}},Macro:{add(){}},document:{querySelectorAll:()=>[]},jQuery:()=>({on(){}})};
+vm.createContext(ctx);
+for(const f of ['00_core.js','20_case1.js','40_night.js','51_instruments.js','55_discovery.js'])vm.runInContext(fs.readFileSync('src/js/'+f,'utf8'),ctx,{filename:f});
+const C=ctx.setup.Codex,I=ctx.setup.Instruments,D=ctx.setup.Discovery;ctx.State.variables.codex=C.newState();
+const obs=I.observations(),night=C.catalog.cases.case1.night;
+assert.equal(obs.length,6);assert.equal(obs.filter(p=>p.sheets==='AB').length,4);assert.equal(obs.filter(p=>p.sheets==='B').length,2);
+obs.forEach((p,i)=>{const expected=ctx.setup.Night.pos(night.points[i],0,0);assert.equal(p.x,expected.x*1.85);assert.equal(p.y,expected.y*1.85)});
+assert.equal(I.started(),false);assert.equal(D.questions().length,0);assert.equal(D.strategies().length,0);
+C.collect=(id)=>C.addEvidence(id);I.finish();I.finish();assert.equal(I.completed(),true);assert.equal(I.started(),true);assert.equal(ctx.State.variables.codex.cases.case1.journal.observations.length,1);assert.equal(D.questions().length,2);assert.equal(D.strategies()[0][0],'Συγκρίνω');assert.ok(D.questions().every(q=>!q.resolved));
+console.log('PASS: shared coordinates, non-spoiling questions, completion idempotence, earned strategy');

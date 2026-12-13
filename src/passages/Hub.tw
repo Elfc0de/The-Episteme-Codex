@@ -1,19 +1,19 @@
 <<nobr>>
 <div class="codex-title" style="font-size: 1.8em; margin-bottom: 5px;">Γραφειο Ερευνητη</div>
-<p><em>Επίλεξε έναν σφραγισμένο Φάκελο Υπόθεσης για να ξεκινήσεις την αποκρυπτογράφηση:</em></p>
+<p><em>Επίλεξε μια εποχή. Κάθε φάκελος αποτελεί ανεξάρτητη έρευνα.</em></p><div class="cognitive-hub identity-hub"><div class="hub-emblem"><<observeremblem "lattice">></div><div><span class="cognitive-kicker">ARCHITECTURA MENTIS</span>[[Ο νοητικός Codex->Mind_Codex]]<span class="hub-sub">Οι δρόμοι της σκέψης σου</span></div></div>
 
-<div class="case-grid">
+<div class="case-grid hub-cases">
   <div class="case-card">
-    <img src="images/case1.jpg" class="case-banner" alt="Γαλιλαίος">
+    <span class="hub-index" aria-hidden="true">01</span><img src="images/case1.jpg" class="case-banner" alt="Γαλιλαίος">
     <div class="case-body">
       <div class="case-era">ΦΑΚΕΛΟΣ 01 • 17ος ΑΙΩΝΑΣ</div>
-      <div class="case-title">[[Γαλιλαίος: Αυθεντία vs Παρατήρηση ->Case1_Desk]]</div>
-      <div class="case-desc">Όταν το τηλεσκόπιο συγκρούεται με το «έτσι γράφουν τα βιβλία». <<if setup.Codex.did("a_c1_completed")>><br><span style="color:#7ed957;">✅ Ολοκληρώθηκε</span><</if>></div>
+      <div class="case-title"><<if setup.Instruments.started()>>[[Γαλιλαίος: Η μαρτυρία των άστρων ->Case1_Desk]]<<else>>[[Γαλιλαίος: Η μαρτυρία των άστρων ->Case1_Atlas]]<</if>></div>
+      <div class="case-desc">Δύο καταγραφές του ίδιου ουρανού. Μία ανεξάρτητη έρευνα. <<if setup.Codex.did("a_c1_completed")>><br><span style="color:#7ed957;">✅ Ολοκληρώθηκε</span><</if>></div>
     </div>
   </div>
 
   <div class="case-card case-locked">
-    <img src="images/case2.jpg" class="case-banner" alt="David Hume">
+    <span class="hub-index" aria-hidden="true">02</span><img src="images/case2.jpg" class="case-banner" alt="David Hume">
     <div class="case-body">
       <div class="case-era">ΦΑΚΕΛΟΣ 02 • 18ος ΑΙΩΝΑΣ</div>
       <div class="case-title">David Hume: Συσχέτιση vs Αιτιότητα</div>
@@ -22,20 +22,20 @@
   </div>
 
   <div class="case-card case-locked">
-    <img src="images/case3.jpg" class="case-banner" alt="Karl Popper">
+    <span class="hub-index" aria-hidden="true">03</span><img src="images/case3.jpg" class="case-banner" alt="Karl Popper">
     <div class="case-body">
       <div class="case-era">ΦΑΚΕΛΟΣ 03 • 20ος ΑΙΩΝΑΣ (Α')</div>
       <div class="case-title">Karl Popper: Διαψευσιμότητα</div>
-      <div class="case-desc">Το απόλυτο τεστ που ξεχωρίζει την επιστήμη από την ψευδοεπιστήμη.<br><span class="case-lock-note">🔒 Σύντομα διαθέσιμο</span></div>
+      <div class="case-desc">Πώς ελέγχουμε αν μια υπόθεση μπορεί να διαψευστεί;<br><span class="case-lock-note">🔒 Σύντομα διαθέσιμο</span></div>
     </div>
   </div>
 
   <div class="case-card case-locked">
-    <img src="images/case4.jpg" class="case-banner" alt="Thomas Kuhn">
+    <span class="hub-index" aria-hidden="true">04</span><img src="images/case4.jpg" class="case-banner" alt="Thomas Kuhn">
     <div class="case-body">
       <div class="case-era">ΦΑΚΕΛΟΣ 04 • 20ος ΑΙΩΝΑΣ (Β')</div>
       <div class="case-title">Thomas Kuhn: Παράδειγμα & Ανωμαλίες</div>
-      <div class="case-desc">Πώς οι «ρωγμές» σε μια θεωρία οδηγούν σε επιστημονική επανάσταση.<br><span class="case-lock-note">🔒 Σύντομα διαθέσιμο</span></div>
+      <div class="case-desc">Πώς οι ανωμαλίες μπορούν να θέσουν υπό αμφισβήτηση ένα επιστημονικό παράδειγμα.<br><span class="case-lock-note">🔒 Σύντομα διαθέσιμο</span></div>
     </div>
   </div>
 </div>

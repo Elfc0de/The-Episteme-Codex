@@ -1,3 +1,4 @@
+<<if setup.Discovery.ready()>>
 <<run setup.Codex.logActivity("case1", "a_c1_debate", "Αντιπαράθεση", "Άνοιξες την αντιπαράθεση με τον Cremonini.")>>
 <div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Αντιπαράθεση στην Πάδοβα: Cesare Cremonini</div>
 
@@ -6,15 +7,18 @@
 //«Λοιπόν, Ερευνητή; Γιατί να εγκαταλείψω το αριστοτελικό σύστημα για έξι κουκκίδες που μπορεί να είναι απλώς ελαττώματα του γυαλιού σου;»//
 </div>
 
+<<c1thread "Case1_Debate">>
+
+
 <strong>Διάλεξε το επιχείρημά σου:</strong>
 
 <div class="codex-btn">[[«Κοίτα απλώς μέσα από τον φακό! Τα μάτια δεν λένε ψέματα.»->Case1_Naive]]</div>
 <div class="codex-btn">[[«Ο Κοπέρνικος και οι κορυφαίοι μαθηματικοί συμφωνούν μαζί μας — ο Αριστοτέλης είναι ξεπερασμένος.»->Case1_Authority]]</div>
 
-<<if setup.Codex.hasEvidence("ev_c1_terrestrial")>>
-  <div class="codex-btn" style="border-color: #d4af37;">[[🔭 «Βαθμονόμησα ήδη τον φακό στο καμπαναριό της Πάδοβας και επαληθεύσαμε την επιγραφή από κοντά — το όργανο δεν παραμορφώνει.»->Case1_Calibrate]]</div>
-<<else>>
-  <div class="locked-choice">🔒 [Κλειδωμένο Επιχείρημα] — Δεν έχεις ακόμα εμπειρική απόδειξη για την αξιοπιστία του φακού. Δοκίμασε πρώτα το τηλεσκόπιο στο <strong>Τραπέζι Πειραμάτων</strong>.</div>
-<</if>>
+<div class="codex-btn">[[Παρουσίασε τα ευρήματά σου->Case1_Calibrate]]</div>
+
 
 <div style="margin-top: 14px;">[[↩️ Επιστροφή στο Γραφείο->Case1_Desk]] | [[🔭 Μετάβαση στο Τραπέζι Πειραμάτων->Case1_Table]]</div>
+<<else>>
+<div class="codex-box">Η συζήτηση θα γίνει όταν η έρευνά σου έχει αποκτήσει βάθος. [[Επιστροφή στο Γραφείο->Case1_Desk]]</div>
+<</if>>

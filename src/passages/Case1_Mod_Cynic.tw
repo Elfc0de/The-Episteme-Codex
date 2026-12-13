@@ -1,3 +1,4 @@
+<<if setup.Codex.did("a_c1_debate_calibrate") and setup.Discovery.ready()>>
 <<run setup.Codex.logActivity("case1", "a_c1_modern_cynic", "Σύγχρονη εφαρμογή", "Απέρριψες το βίντεο χωρίς να ελέγξεις την προέλευσή του.")>>
 <div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Η Παγίδα του Κυνισμού (Ο Σύγχρονος Cremonini)</div>
 
@@ -10,8 +11,14 @@
 Έχει δίκιο. Το να απορρίπτεις τα πάντα χωρίς έλεγχο δεν σε κάνει πιο έξυπνο· σε αφήνει εξίσου τυφλό με εκείνον που πιστεύει τα πάντα.
 </div>
 
-<div class="codex-box" style="border-left: 3px solid #8b3a3a; background: rgba(107, 45, 44, 0.18);">
+<div class="codex-box ec-caution">
 <strong>🔍 Γνωστική Συνέπεια:</strong> Έγινες ο σύγχρονος Cesare Cremonini. Το ότι ένα όργανο (ένας φακός το 1610 ή μια οθόνη σήμερα) <em>μπορεί</em> να παραμορφώσει την πραγματικότητα δεν σημαίνει ότι πρέπει να το πετάξουμε — σημαίνει ότι πρέπει να το <strong>ελέγχουμε και να το βαθμονομούμε</strong>.
 </div>
 
 <div class="codex-btn">[[↩️ Επιστροφή στην ομαδική: Δοκίμασε άλλη προσέγγιση->Case1_Modern]]</div>
+
+<div class="ec-research-nav" aria-label="Επιστροφή στην έρευνα">[[Γραφείο->Case1_Desk]] [[Πειράματα->Case1_Table]] [[Βιβλιοθήκη->Case1_Library]] [[Κεντρικό αρχείο->Hub]]</div>
+
+<<else>>
+<div class="codex-box">Η ιστορική υπόθεση παραμένει ανοιχτή. [[Επιστροφή στο Γραφείο->Case1_Desk]]</div>
+<</if>>

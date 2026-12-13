@@ -1,0 +1,3 @@
+<<set $codex.nav.returnTo = "Case1_Desk">>
+<<nobr>><div class="station-nav"><div class="station-tabs"><span class="station-active">Άτλας</span>[[Κεντρικό Αρχείο->Hub]]<<if setup.Instruments.started()>>[[Γραφείο->Case1_Desk]]<</if>></div></div>
+<<c1instrument "atlas">><</nobr>>

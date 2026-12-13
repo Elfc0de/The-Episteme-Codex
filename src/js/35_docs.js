@@ -2,7 +2,7 @@
    - Επιστολή του Cremonini: σφραγισμένη με κερί. Ο παίκτης στρίβει τη σφραγίδα (σύρσιμο, δεξιόστροφα) ή πατά κουμπί.
      Το σπάσιμο δίνει το τεκμήριο ev_c1_letter και μία εγγραφή στο Activity Log (a_c1_letter_open, μοναδική).
    - Σημειωματάριο: ανοίγει κατευθείαν και δίνει το τεκμήριο ev_c1_notes.
-   - Και στα δύο, ο παίκτης διαλέγει ποιες φράσεις θα καρφιτσώσει στο Ημερολόγιο (όριο: catalog.cases.case1.pinLimit).
+   - Και στα δύο, ο παίκτης διαλέγει ποιες φράσεις θα καρφιτσώσει στον Φάκελο (όριο: catalog.cases.case1.pinLimit).
      Δεν υπάρχουν «σωστές» φράσεις. Τα κείμενα βρίσκονται στο catalog (documents), όχι εδώ.
    - Όλα τα κείμενα μπαίνουν ως text nodes. Το βουλοκέρι έχει πάντα εναλλακτική με κουμπί. */
 setup.Docs = (function () {
@@ -117,7 +117,8 @@ setup.Docs = (function () {
     title.tabIndex = -1;
     stage.appendChild(title);
     var lim = C.pinLimit();
-    stage.appendChild(h('p', 'cx-muted', 'Διάλεξε ποιες φράσεις θα κρατήσεις στο Ημερολόγιο (κουμπί 📌). Δεν υπάρχουν σωστές ή λάθος φράσεις· το Ημερολόγιο χωράει ' + lim + ', άρα κάτι θα μείνει έξω.'));
+    stage.appendChild(h('p', 'cx-muted', docId==='letter'?'Πριν απαντήσεις σε μια κριτική, ξεχώρισε τι ακριβώς αμφισβητείται. Καρφίτσωσε τις φράσεις που διατυπώνουν διαφορετικά σημεία σύγκρουσης. Δύο φράσεις μπορεί να εκφράζουν την ίδια ένσταση. Μια ένσταση μπορεί να είναι βάσιμη: δεν χρειάζεται να την απορρίψεις, χρειάζεται να την εξετάσεις.':'Κράτησε τις παρατηρήσεις που θεωρείς σημαντικές, χωρίς να τις συγχέεις με την ερμηνεία τους.'));
+    if(docId==='letter')stage.appendChild(h('p','cx-muted','Μυθοπλαστική επιστολή, όχι αυθεντικό ιστορικό έγγραφο.'));
 
     var paper = h('div', 'dc-paper');
     var pins = [];
@@ -130,7 +131,7 @@ setup.Docs = (function () {
           span.appendChild(document.createTextNode(seg.text));
           var btn = h('button', 'dc-pin');
           btn.type = 'button';
-          btn.setAttribute('aria-label', 'Καρφίτσωμα στο Ημερολόγιο: «' + shortText(seg.text) + '»');
+          btn.setAttribute('aria-label', 'Καρφίτσωμα στον Φάκελο: «' + shortText(seg.text) + '»');
           btn.addEventListener('click', function () { toggle(seg.pin); });
           span.appendChild(btn);
           pins.push({ id: seg.pin, span: span, btn: btn });
@@ -156,6 +157,7 @@ setup.Docs = (function () {
 
     function update() {
       var n = C.pinned().length;
+      if(labLink){labLink.hidden=!setup.Discovery.labOpen();if(!setup.Discovery.labOpen()&&C.isPinned('l_stick')&&C.isPinned('l_stay'))msg.textContent='Αυτές οι δύο φράσεις αφορούν την ίδια αμφιβολία. Υπάρχει και διαφορετικό σημείο σύγκρουσης;';}
       pins.forEach(function (o) {
         var on = C.isPinned(o.id);
         o.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -168,24 +170,16 @@ setup.Docs = (function () {
     function toggle(id) {
       msg.textContent = '';
       if (C.isPinned(id)) { C.unpinNote(id); }
-      else if (C.pinNote(id) === 'full') { msg.textContent = 'Το Ημερολόγιο χωράει ' + lim + ' σημειώσεις. Ξεκαρφίτσωσε μία για να βάλεις άλλη.'; }
+      else if (C.pinNote(id) === 'full') { msg.textContent = 'Ο Φάκελος χωράει ' + lim + ' σημειώσεις. Ξεκαρφίτσωσε μία για να βάλεις άλλη.'; }
       update();
+      if(setup.Discovery)setup.Discovery.refresh();
     }
+    var labLink=docId==='letter'?goButton('Στο Τραπέζι Πειραμάτων','Case1_Table'):null;
     update();
 
-    if (docId === 'letter') {
-      var q = h('div', 'dc-quest');
-      q.appendChild(h('h4', null, 'Πρόκληση από τον Cremonini'));
-      q.appendChild(h('p', null, 'Ο Cremonini ζητά απόδειξη ότι το όργανο είναι αξιόπιστο πριν δεχτεί αυτά που δείχνει. Η πρόκληση είναι να δείξεις ότι το όργανο και τα σημεία αντέχουν σε έλεγχο.'));
-      q.appendChild(h('p', null, 'Ανταμοιβή: ένα εργαλείο ελέγχου που θα κρατήσεις και για τις επόμενες έρευνες. Δεν υπάρχουν βαθμοί.'));
-      q.appendChild(h('p', null, 'Επόμενα βήματα: διάβασε το σημειωματάριο, κατάγραψε υπόθεση στο Ερευνητικό Σημείωμα και δοκίμασε το όργανο στο Τραπέζι Πειραμάτων.'));
-      stage.appendChild(q);
-    }
-    var actions = h('div', 'dc-actions');
-    if (docId === 'letter') { actions.appendChild(goButton('📖 Σημειωματάριο', 'Case1_Notebook')); }
-    else { actions.appendChild(goButton('✍️ Ερευνητικό Σημείωμα', 'Case1_Hypothesis')); }
+    var actions = h('div', 'dc-actions');if(labLink)actions.appendChild(labLink);
     actions.appendChild(goButton('← Πίσω στο Γραφείο', 'Case1_Desk'));
-    stage.appendChild(actions);
+    var folder=h('button','dc-go','Άνοιξε τον Φάκελο');folder.type='button';folder.onclick=function(){var last=C.pinned().filter(function(p){return p.docId===docId;}).slice(-1)[0];C.openPanel(last?'journal':'evidence',last?last.id:(docId==='letter'?'ev_c1_letter':'ev_c1_notes'));};actions.appendChild(folder);stage.appendChild(actions);
 
     if (focus) { title.focus(); }
   }
@@ -200,6 +194,7 @@ setup.Docs = (function () {
       if (docId === 'letter' && !C.did('a_c1_letter_open')) { renderSealed(stage, function () { show(true); }); return; }
       if (docId === 'notebook') { C.collect('ev_c1_notes'); }
       renderOpened(stage, docId, focus);
+      if (setup.Discovery) { setup.Discovery.refresh(); }
     }
     show(false);
     return wrap;

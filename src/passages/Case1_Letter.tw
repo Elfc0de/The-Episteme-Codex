@@ -1,3 +1,4 @@
+<<if setup.Instruments.started()>>
 <<set $codex.nav.returnTo = "Case1_Desk">>
 <<nobr>>
 <div class="station-nav">
@@ -5,12 +6,20 @@
     [[📜 Γραφείο (Πάδοβα)->Case1_Desk]]
     <span class="station-active">✉️ Επιστολή</span>
     [[📖 Σημειωματάριο->Case1_Notebook]]
-    [[🔭 Τραπέζι Πειραμάτων->Case1_Table]]
+    <<if setup.Discovery.labOpen()>>[[🔭 Τραπέζι Πειραμάτων->Case1_Table]]<</if>>
     [[🏛️ Hub->Hub]]
   </div>
 </div>
 <</nobr>>
 
+<<c1thread "Case1_Letter">>
 <div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Η επιστολή του Cremonini</div>
 
 <<nobr>><div class="codex-box"><<c1doc "letter">></div><</nobr>>
+
+
+
+
+<<else>>
+<div class="codex-box">Η έρευνα αρχίζει στον ουράνιο άτλαντα. [[Επιστροφή στον Άτλαντα->Case1_Atlas]]</div>
+<</if>>
