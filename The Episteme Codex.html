@@ -4423,7 +4423,7 @@ setup.AudioDirector = (function () {
   var key='episteme.audio.v1', defaults={enabled:false,music:35,ambient:28,sfx:50}, pref=Object.assign({},defaults), unlocked=false, hasPreference=false;
   try { var saved=JSON.parse(localStorage.getItem(key)||'null'); if(saved){hasPreference=typeof saved.enabled==='boolean';pref.enabled=saved.enabled===true;['music','ambient','sfx'].forEach(function(k){if(typeof saved[k]==='number'&&isFinite(saved[k]))pref[k]=Math.max(0,Math.min(100,saved[k]));});} } catch(e){}
   var layers={music:[],ambient:[]}, active={music:null,ambient:null}, missing={}, effects=[], timer=null, page='', lastSfx=0, quietPanel=false, blocked={};
-  var musicFiles={discovery:'sb_discovery.mp3',sanctuary:'sb_sanctuary.mp3',emergent:'sb_emergent.mp3'};
+  var musicFiles={discovery:'sb_Discovery.mp3',sanctuary:'sb_sanctuary.mp3',emergent:'sb_Emergent.mp3'};
   function scene(p){
     if(p==='Start'||p==='Case1_End'||p==='Mind_Codex'||p==='Case1_Atlas'||p==='Case1_Concordantia')return {music:'discovery',ambient:null};
     if(p==='Hub')return {music:'sanctuary',ambient:null};
