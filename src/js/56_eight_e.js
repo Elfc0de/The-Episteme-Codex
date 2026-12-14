@@ -1,4 +1,4 @@
-/* 8e: isolated DEV-05/07 stations, state and evidence owned by SugarCube.
+/* 8e: isolated DEV-05/07 stations, state and evidence owned by SugarCube. (8f: state() is shared with 57_eight_f.js, which keeps the Tabula Motus snapshot in eightE.motus.)
    postMessage also works for local file:// testing (no file-origin DOM access). */
 setup.EightE=(function(){
  'use strict';
@@ -12,7 +12,7 @@ setup.EightE=(function(){
  var messageOrigin=localFile||location.origin==='null'?'*':location.origin;
  function allowedOrigin(origin){return localFile?(origin==='null'||origin==='file://'):location.origin==='null'||origin===location.origin;}
  function cs(){return State.variables.codex.cases.case1;}
- function st(){var c=cs();return c.eightE||(c.eightE={testimonium:null,previews:{},lab:null,evidence:[],flags:[],complete:false});}
+ function st(){var c=cs();return c.eightE||(c.eightE={testimonium:null,previews:{},lab:null,evidence:[],flags:[],complete:false,motus:null});}
  function terrestrial(){return !!(cs().eightE&&cs().eightE.testimonium&&cs().eightE.testimonium.ground);}
  function lantern(){return !!(cs().eightE&&cs().eightE.testimonium&&cs().eightE.testimonium.lantern);}
  function labDone(){return !!(cs().eightE&&cs().eightE.complete);}
@@ -106,6 +106,6 @@ setup.EightE=(function(){
   return null;
  }
  function relationPanel(){var s=cs().eightE;if(!s||!s.evidence.length)return null;var root=h('details','ec-folder-section');root.appendChild(h('summary',null,'Τεκμηριωμένες σχέσεις ('+s.evidence.length+')'));s.evidence.forEach(function(r){var card=h('div','cx-card');card.appendChild(h('strong',null,r.title));card.appendChild(h('p',null,r.sentence));var grid=h('div','tm-archive-grid');r.plates.forEach(function(p){var pane=h('div','tm-archive-pane'),img=h('img','ec8e-thumb');img.src=p.thumb;img.alt=p.label;pane.appendChild(img);pane.appendChild(h('p',null,p.label));grid.appendChild(pane);});card.appendChild(grid);root.appendChild(card);});return root;}
- return {mount:mount,terrestrial:terrestrial,lantern:lantern,labDone:labDone,visual:visual,relationPanel:relationPanel};
+ return {mount:mount,terrestrial:terrestrial,lantern:lantern,labDone:labDone,visual:visual,relationPanel:relationPanel,state:st};
 }());
 Macro.add('c1station8e',{handler:function(){this.output.appendChild(setup.EightE.mount(String(this.args[0])));}});

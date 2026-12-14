@@ -1,5 +1,7 @@
 /* Increment 5b: contextual narrative, derived from evidence and existing journal.
-   No new save schema, no rewards, no automatic navigation. */
+   No new save schema, no rewards, no automatic navigation.
+   8f: the model/prediction requirement of the hearing is met by the Tabula Motus evidence (ev_c1_frame, ev_c1_predict).
+   Saves of 8e.2 that already hold the legacy ev_c1_medici keep that progress: it satisfies both (nothing is lost, nothing is fabricated). */
 setup.Discovery = (function () {
   'use strict';
   var C = setup.Codex, h = setup.UI.h;
@@ -10,20 +12,24 @@ setup.Discovery = (function () {
   function conflictsEstablished(){return C.hasEvidence('ev_c1_letter')&&(C.did('a_c1_pin_l_stick')||C.did('a_c1_pin_l_stay'))&&C.did('a_c1_pin_l_illusion');}
   function labOpen(){return C.hasEvidence('ev_c1_concord')&&conflictsEstablished();}
   function originSeen(){return setup.EightE.labDone();}
+  // 8f: «μοντέλο» = σύγκριση πλαισίων (Tabula Motus Α) ή παλιός πίνακας· «πρόβλεψη» = πρόβλεψη (Tabula Motus Β) ή παλιός πίνακας.
+  function modelSeen(){return C.hasEvidence('ev_c1_frame')||C.hasEvidence('ev_c1_medici');}
+  function predictSeen(){return C.hasEvidence('ev_c1_predict')||C.hasEvidence('ev_c1_medici');}
+  function modelWorkDone(){return (C.hasEvidence('ev_c1_frame')&&C.hasEvidence('ev_c1_predict'))||C.hasEvidence('ev_c1_medici');}
   function modelOpen(){return labOpen()&&originSeen()&&C.hasEvidence('ev_c1_nights');}
   function hypothesisOpen(){return labOpen()&&(C.hasEvidence('ev_c1_terrestrial')||nightSeen());}
   // Retain internal diagnostic requirements for the transitional hearing; never display this as a solution checklist.
-  function missing(){var a=[];if(!setup.EightE.terrestrial()||!setup.EightE.lantern())a.push('terrestrial');if(!originSeen())a.push('origin');if(!C.hasEvidence('ev_c1_nights'))a.push('change');if(!C.hasEvidence('ev_c1_medici'))a.push('model');return a;}
+  function missing(){var a=[];if(!setup.EightE.terrestrial()||!setup.EightE.lantern())a.push('terrestrial');if(!originSeen())a.push('origin');if(!C.hasEvidence('ev_c1_nights'))a.push('change');if(!modelSeen())a.push('model');if(!predictSeen())a.push('predict');return a;}
   function reconcile(){
     if(!labOpen())return;
     // DEV-05/07 synchronize only actual current evidence; old diagnostic activities are no longer reachable.
-    if(setup.Medici&&setup.Medici.ensureRecorded)setup.Medici.ensureRecorded();
+    // 8f: the Medici board is gone from the active path; Tabula Motus evidence is collected when the station reports a completed phase.
   }
   function ready(){if(C.did('a_c1_completed'))return true;if(!labOpen())return false;reconcile();return missing().length===0;}
   // One live hearing surface shared by the laboratory, desk and completed experiments.
   // No list of future solutions. A previously attempted but invalid check can be revisited.
   function hearing(root){
-    var ok=ready(), c=State.variables.codex.cases.case1, med=C.hasEvidence('ev_c1_medici');
+    var ok=ready(), c=State.variables.codex.cases.case1, med=modelWorkDone();
     var pendingGround=med&&!C.hasEvidence('ev_c1_terrestrial'), pending=med&&!ok;
     var key=String(ok)+':'+String(pendingGround)+':'+String(pending)+':'+String((c.tower&&c.tower.attempts||[]).length);
     if(root.dataset.hearingKey===key)return;root.dataset.hearingKey=key;root.replaceChildren();root.hidden=!(ok||pending);
@@ -34,19 +40,19 @@ setup.Discovery = (function () {
   function questions(){
     if(C.did('a_c1_completed'))return [];
     var q=[],concord=C.hasEvidence('ev_c1_concord');
-    var ground=C.hasEvidence('ev_c1_terrestrial'),rotation=C.hasEvidence('ev_c1_rotation'),observer=C.hasEvidence('ev_c1_observer'),lens=C.hasEvidence('ev_c1_lens'),nights=C.hasEvidence('ev_c1_nights'),roll=C.hasEvidence('ev_c1_jupiter_roll'),model=C.hasEvidence('ev_c1_medici');
+    var ground=C.hasEvidence('ev_c1_terrestrial'),rotation=C.hasEvidence('ev_c1_rotation'),observer=C.hasEvidence('ev_c1_observer'),lens=C.hasEvidence('ev_c1_lens'),nights=C.hasEvidence('ev_c1_nights'),roll=C.hasEvidence('ev_c1_jupiter_roll'),model=modelSeen();
     function add(id,text,state,ids){q.push({id:id,text:text,state:state,evidence:ids.filter(function(x){return C.hasEvidence(x);})});}
     if(!concord)return q;
     if(!conflictsEstablished())add('discrepancy','Γιατί διαφέρουν οι δύο καταγραφές;', 'open',['ev_c1_concord']);
     if(C.did('a_c1_pin_l_stick')||C.did('a_c1_pin_l_stay')||ground)add('O1','Πόσο αξιόπιστο είναι το μέσο της παρατήρησης;',ground?'partial':'open',['ev_c1_letter','ev_c1_inconclusive','ev_c1_terrestrial','ev_c1_lantern','ev_c1_rotation','ev_c1_observer']);
     if(C.did('a_c1_pin_l_illusion')||rotation||observer||lens||roll)add('O2','Τι γνωρίζουμε για την προέλευση των φωτεινών σημείων;',rotation||observer||lens||roll?'partial':'open',['ev_c1_letter','ev_c1_concord','ev_c1_rotation','ev_c1_observer','ev_c1_lens','ev_c1_jupiter_roll']);
-    if(nights||model)add('O3','Ποια σχέση μπορεί να εξηγεί τις μεταβολές που παρατήρησες;',model?'partial':'open',['ev_c1_nights','ev_c1_medici']);
+    if(nights||model)add('O3','Ποια σχέση μπορεί να εξηγεί τις μεταβολές που παρατήρησες;',model?'partial':'open',['ev_c1_nights','ev_c1_frame','ev_c1_predict','ev_c1_medici']);
     // If the player pinned only a general statement, keep a genuine unresolved question visible.
     if(!q.length)add('discrepancy','Γιατί διαφέρουν οι δύο καταγραφές;','open',['ev_c1_concord']);
     return q;
   }
   function current(){return questions()[0]||null;}
-  function strategies(){var a=[];if(C.hasEvidence('ev_c1_concord'))a.push(['Συγκρίνω','Παρατηρώ ομοιότητες και διαφορές χωρίς να αποφασίζω από πριν τι σημαίνουν.']);if(conflictsEstablished())a.push(['Εντοπίζω σημεία σύγκρουσης','Ξεχωρίζω τι υποστηρίζεται και τι αμφισβητείται πριν επιλέξω πώς θα το εξετάσω.']);if(C.hasEvidence('ev_c1_terrestrial'))a.push(['Ελέγχω','Συγκρίνω το αποτέλεσμα με μια ανεξάρτητη καταγραφή.']);if(C.hasEvidence('ev_c1_nights')||C.hasEvidence('ev_c1_observer'))a.push(['Παρατηρώ ξανά','Εξετάζω τι αλλάζει και τι παραμένει.']);if(C.hasEvidence('ev_c1_rotation')||C.hasEvidence('ev_c1_lens')||C.hasEvidence('ev_c1_jupiter_roll'))a.push(['Ελέγχω μεταβολές','Μεταβάλλω μια συνθήκη και εξετάζω τι αλλάζει.']);if(C.hasEvidence('ev_c1_medici'))a.push(['Συνδέω','Συγκρίνω ανταγωνιστικές εξηγήσεις με τα τεκμήρια.']);return a;}
+  function strategies(){var a=[];if(C.hasEvidence('ev_c1_concord'))a.push(['Συγκρίνω','Παρατηρώ ομοιότητες και διαφορές χωρίς να αποφασίζω από πριν τι σημαίνουν.']);if(conflictsEstablished())a.push(['Εντοπίζω σημεία σύγκρουσης','Ξεχωρίζω τι υποστηρίζεται και τι αμφισβητείται πριν επιλέξω πώς θα το εξετάσω.']);if(C.hasEvidence('ev_c1_terrestrial'))a.push(['Ελέγχω','Συγκρίνω το αποτέλεσμα με μια ανεξάρτητη καταγραφή.']);if(C.hasEvidence('ev_c1_nights')||C.hasEvidence('ev_c1_observer'))a.push(['Παρατηρώ ξανά','Εξετάζω τι αλλάζει και τι παραμένει.']);if(C.hasEvidence('ev_c1_rotation')||C.hasEvidence('ev_c1_lens')||C.hasEvidence('ev_c1_jupiter_roll'))a.push(['Ελέγχω μεταβολές','Μεταβάλλω μια συνθήκη και εξετάζω τι αλλάζει.']);if(C.hasEvidence('ev_c1_frame'))a.push(['Αλλάζω σημείο αναφοράς','Περιγράφω τις ίδιες καταγραφές ως προς δύο διαφορετικά σημεία αναφοράς και συγκρίνω τι αλλάζει σε καθεμία.']);if(C.hasEvidence('ev_c1_predict'))a.push(['Προβλέπω πριν ελέγξω','Δεσμεύομαι σε μια πρόβλεψη πριν δω την καταγραφή και τη συγκρίνω μετά.']);if(C.hasEvidence('ev_c1_medici'))a.push(['Συνδέω','Συγκρίνω ανταγωνιστικές εξηγήσεις με τα τεκμήρια.']);return a;}
   function render(root,here){
     var q=questions();var key=JSON.stringify(q)+':'+here+':'+C.did('a_c1_completed');if(root.dataset.discoveryKey===key)return;root.dataset.discoveryKey=key;
     root.replaceChildren();var fold=h('details','ec-thread-fold');fold.open=root.dataset.threadOpen==='true';fold.appendChild(h('summary','discovery-kicker','ΝΗΜΑ ΤΗΣ ΕΡΕΥΝΑΣ'+(q.length?' · '+q.length+' ερωτήματα':'')));fold.addEventListener('toggle',function(){root.dataset.threadOpen=String(fold.open);});root.appendChild(fold);
@@ -67,7 +73,7 @@ setup.Discovery = (function () {
   // Documents change inside the passage; a single delegated event also covers keyboard input.
   jQuery(document).on(':passagedisplay', refresh);
   jQuery(document).on('click change pointerup keyup','#passages',function(){setTimeout(refresh,0);});
-  return {current:current,ready:ready,missing:missing,make:make,makeHearing:makeHearing,reconcile:reconcile,refresh:refresh,questions:questions,strategies:strategies,conflictSeen:conflictSeen,conflictsEstablished:conflictsEstablished,labOpen:labOpen,modelOpen:modelOpen,hypothesisOpen:hypothesisOpen};
+  return {current:current,ready:ready,missing:missing,make:make,makeHearing:makeHearing,reconcile:reconcile,refresh:refresh,questions:questions,strategies:strategies,conflictSeen:conflictSeen,conflictsEstablished:conflictsEstablished,labOpen:labOpen,modelOpen:modelOpen,hypothesisOpen:hypothesisOpen,modelSeen:modelSeen,predictSeen:predictSeen,modelWorkDone:modelWorkDone};
 }());
 Macro.add('c1thread',{handler:function(){this.output.appendChild(setup.Discovery.make(String(this.args[0])));}});
 

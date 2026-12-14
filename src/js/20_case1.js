@@ -19,7 +19,7 @@ setup.Case1 = (function () {
 
   /* ---------- Παράγωγη κατάσταση ---------- */
   function docsRead() { return C.hasEvidence('ev_c1_letter') && C.hasEvidence('ev_c1_notes'); }
-  function tested() { return ['ev_c1_terrestrial','ev_c1_rotation','ev_c1_nights','ev_c1_lens','ev_c1_observer','ev_c1_medici'].some(function(id){return C.hasEvidence(id);}); }
+  function tested() { return ['ev_c1_terrestrial','ev_c1_rotation','ev_c1_nights','ev_c1_lens','ev_c1_observer','ev_c1_frame','ev_c1_predict','ev_c1_medici'].some(function(id){return C.hasEvidence(id);}); }
   function hypothesis() { return C.latest(CASE, 'hypotheses', 'h1'); }
   function prediction() { return C.latest(CASE, 'predictions', 'p1'); }
   function hasPrediction() { return !!prediction(); }
@@ -143,7 +143,7 @@ setup.Case1 = (function () {
     root.appendChild(h('p','cx-muted','Προαιρετική προσωπική εκτίμηση. Δεν χρειάζεται να έχεις ήδη εξήγηση.'));
     if(cur)root.appendChild(record('Τελευταία εκτίμηση',cur.text));
     if(after){
-      var ids=['ev_c1_terrestrial','ev_c1_rotation','ev_c1_nights','ev_c1_lens','ev_c1_observer','ev_c1_medici'].filter(function(id){return C.hasEvidence(id);});
+      var ids=['ev_c1_terrestrial','ev_c1_rotation','ev_c1_nights','ev_c1_lens','ev_c1_observer','ev_c1_frame','ev_c1_predict','ev_c1_medici'].filter(function(id){return C.hasEvidence(id);});
       root.appendChild(h('h4','cx-sub','Ευρήματα της έρευνάς σου'));
       ids.forEach(function(id){var d=C.catalog.evidence[id];root.appendChild(record(d.title,C.evidenceNote(id)||d.limits));});
     }

@@ -1,3 +1,7 @@
+# 8f · Tabula Motus (integration candidate)
+
+Βλέπε [8f_RELEASE.md](8f_RELEASE.md) για αλλαγές, αποθήκευση/παλιά saves, ελέγχους και βήματα πριν το push.
+
 # 8e.1 · Hotfix candidate
 
 Βλέπε [8e1_HOTFIX.md](8e1_HOTFIX.md).

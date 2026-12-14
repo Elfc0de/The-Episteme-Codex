@@ -26,8 +26,8 @@
     <<button "🌙">><<goto "Case1_Night">><</button>>
   </div><</if>>
 
-  <<if setup.EightE.labDone()>><div @class="'pin' + (setup.Codex.hasEvidence('ev_c1_medici') ? ' done' : '')" style="top: 45%; left: 82%;">
-    <span class="pin-label">Πίνακας παρατηρήσεων</span>
+  <<if setup.EightE.labDone()>><div @class="'pin' + (setup.EightF.done() ? ' done' : '')" style="top: 45%; left: 82%;">
+    <span class="pin-label">Tabula Motus</span>
     <<button "🪐">><<goto "Case1_Medici">><</button>>
   </div><</if>>
 

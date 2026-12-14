@@ -5,7 +5,7 @@
   <div class="station-tabs">
     [[📜 Γραφείο (Πάδοβα)->Case1_Desk]]
     [[🔭 Τραπέζι Πειραμάτων->Case1_Table]]
-    <span class="station-active">🪐 Πίνακας Μεδίκειων άστρων</span>
+    <span class="station-active">🪐 Tabula Motus</span>
     <<if setup.Discovery.hypothesisOpen()>>[[✍️ Προσωπική εκτίμηση->Case1_Hypothesis]]<</if>>
     [[📚 Βιβλιοθήκη->Library_Shelves]]
     [[🏛️ Hub->Hub]]
@@ -14,12 +14,12 @@
 <</nobr>>
 
 <<c1thread "Case1_Medici">>
-<div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Πίνακας των Μεδίκειων άστρων</div>
+<div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Tabula Motus</div>
 
 <<if not setup.Codex.hasEvidence("ev_c1_nights")>>
 <<c1temporal>>
 <<else>>
-<<nobr>><div class="codex-box"><<c1medici>></div><</nobr>>
+<<c1station8f>>
 <</if>>
 <<c1hearing>>
 

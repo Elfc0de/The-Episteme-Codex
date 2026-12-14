@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabula Motus</title>
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="station" hidden>
+<header>
+<svg class="sigil" viewBox="-25 -25 50 50" fill="none" stroke="currentColor" aria-hidden="true">
+<path d="M0 -21 16 8 0 20 -16 8Z M-16 8H16M0 -21V20M-8 -6L0 20 8 -6" stroke-width=".85"/><circle cy="1" r="10" stroke-width=".65"/>
+</svg>
+<h1></h1><div class="rails" id="nights"></div><button id="help"></button>
+</header>
+<div id="hint" hidden><span role="status"></span><button id="dismiss" aria-label="Κλείσιμο">×</button></div>
+<div class="loom">
+<section class="housing" id="stage">
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<canvas id="scintilla" aria-hidden="true"></canvas>
+<div id="sky">
+<svg id="field" xmlns="http://www.w3.org/2000/svg" viewBox="-400 -260 800 520">
+<defs>
+<linearGradient id="crystal" x1="0" y1="0" x2=".28" y2="1">
+<stop stop-color="#d0fff0" stop-opacity=".065"/><stop offset=".23" stop-color="#96dbc5" stop-opacity=".018"/><stop offset=".65" stop-color="#9bdbbe" stop-opacity=".003"/><stop offset="1" stop-color="#8ae3cc" stop-opacity=".016"/>
+</linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2=".8" y2=".6">
+<stop stop-color="#ffe2a2"/><stop offset=".16" stop-color="#b3905d"/><stop offset=".35" stop-color="#fff3c9"/><stop offset=".68" stop-color="#bf9960" stop-opacity=".36"/><stop offset="1" stop-color="#ffdc90"/>
+</linearGradient>
+<linearGradient id="veil" x1="0" y1="0" x2=".12" y2="1">
+<stop stop-color="#fff1bc" stop-opacity=".12"/><stop offset=".48" stop-color="#d5eed7" stop-opacity=".018"/><stop offset="1" stop-color="#86e4c4" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="glaze" x1="0" y1=".1" x2=".28" y2="1">
+ <stop stop-color="#fff5cb" stop-opacity=".24"/><stop offset=".045" stop-color="#86c7b9" stop-opacity=".095"/>
+ <stop offset=".52" stop-color="#64aea3" stop-opacity=".036"/><stop offset=".88" stop-color="#c5dac1" stop-opacity=".09"/><stop offset="1" stop-color="#fbc979" stop-opacity=".18"/>
+</linearGradient>
+<radialGradient id="corner"><stop stop-color="#fff9cd"/><stop offset=".09" stop-color="#ffcd75" stop-opacity=".9"/><stop offset=".28" stop-color="#ff9a38" stop-opacity=".36"/><stop offset="1" stop-color="#ff8412" stop-opacity="0"/></radialGradient>
+<filter id="softEdge" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.1"/></filter>
+<radialGradient id="corona">
+<stop offset=".42" stop-color="#ed9232" stop-opacity="0"/><stop offset=".60" stop-color="#ffc872" stop-opacity=".09"/><stop offset=".665" stop-color="#ffcf78" stop-opacity=".46"/><stop offset=".72" stop-color="#ffc872" stop-opacity=".12"/><stop offset="1" stop-color="#fa9a39" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="sun"><stop stop-color="#fffccd"/><stop offset=".16" stop-color="#ffbc51" stop-opacity=".75"/><stop offset=".44" stop-color="#e49a30" stop-opacity=".22"/><stop offset="1" stop-color="#fea840" stop-opacity="0"/></radialGradient>
+<radialGradient id="ice"><stop stop-color="white"/><stop offset=".22" stop-color="#d7ffff" stop-opacity=".59"/><stop offset="1" stop-color="#74f6e1" stop-opacity="0"/></radialGradient>
+<radialGradient id="sphere" cx=".32" cy=".22" r=".85"><stop stop-color="#fff6c1"/><stop offset=".6" stop-color="#fbbd6e"/><stop offset=".95" stop-color="#854118"/><stop offset="1" stop-color="#fdf1ae"/></radialGradient>
+<g id="planet">
+<circle r="21" fill="url(#sun)" opacity=".38"/><circle r="9" stroke="#26160c" stroke-width="2" fill="url(#sphere)"/>
+<path d="M-7 -4Q0 -1 8 -4M-8 1Q0 4 8 1M-6 5Q0 7 6 5" fill="none" stroke="#7d3e1a" stroke-width="1.65" opacity=".8"/><path d="M-8 -1Q0 2 8 -1" stroke="#fff9cd" fill="none"/>
+</g>
+<g id="starNode"><circle r="25" fill="url(#ice)" opacity=".67"/><path d="M0 -23 2 -4 10 -10 4 -2 23 0 4 2 10 10 2 4 0 23 -2 4 -10 10 -4 2 -23 0 -4 -2 -10 -10 -2 -4Z" fill="#e0fff8"/><circle r="4" fill="white"/></g>
+<g id="light"><circle r="9" fill="url(#ice)"/><circle r="3" fill="#ffffec" stroke="#123327" stroke-width="1.2"/></g>
+</defs>
+<g id="glass" aria-hidden="true" pointer-events="none"></g>
+<g id="march" aria-hidden="true"></g>
+<g id="band" aria-hidden="true"></g>
+<g id="readings"></g>
+<g id="prediction" aria-hidden="true"></g>
+<g id="reveal"></g>
+</svg>
+</div>
+
+</section>
+<section class="console">
+<div id="phaseA">
+<p id="intro"></p>
+<div id="declare" role="group" aria-labelledby="question"><p id="question"></p></div>
+<div class="divider"></div>
+<div id="pins"></div>
+<button class="primary" id="finishA"></button>
+</div>
+<div id="phaseB" hidden>
+<div id="badge"><span class="lock" aria-hidden="true"></span><div><small></small><strong></strong></div></div>
+<p id="promptB"></p>
+<div id="tuner"><div id="dock" role="button" tabindex="0"><i></i></div>
+<div id="arrows" role="group"></div></div>
+<p id="revision" role="status"></p>
+<button class="primary" id="seal"></button><button class="primary" id="open"></button><button class="primary" id="confirm"></button>
+</div>
+</section>
+</div>
+<section id="notes"></section>
+<section id="teacher" hidden><div></div><button id="export">Εξαγωγή περίληψης</button></section>
+<div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script src="engine.js"></script><script src="feedback.js"></script><script src="hints.js"></script>
+<script src="session.js"></script><script src="teacher.js"></script><script src="station.js"></script>
+<script src="bridge.js"></script><script src="threads.js"></script><script src="scene.js"></script>
+</body></html>

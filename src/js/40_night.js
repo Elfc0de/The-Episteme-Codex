@@ -616,14 +616,14 @@ setup.Night = (function () {
       root.appendChild(RENDER[view.open](session(view.open)));
       if(C.hasEvidence(def.evidence))root.appendChild(C.evidenceButton(def.evidence));
       appendCompletion(root);
-      if(setup.Discovery.modelOpen()&&!C.hasEvidence("ev_c1_medici"))root.appendChild(h("p","cx-muted","Οι καταγραφές επιτρέπουν πλέον να εξεταστεί και η σχέση των μεταβολών τους. Στο τραπέζι υπάρχει ένας πίνακας παρατηρήσεων."));
+      if(setup.Discovery.modelOpen()&&!setup.Discovery.modelSeen())root.appendChild(h("p","cx-muted","Οι καταγραφές επιτρέπουν πλέον να εξεταστεί και η σχέση των μεταβολών τους. Στο τραπέζι υπάρχει το Tabula Motus."));
       return root;
     }
     renderHub(root);
     return root;
   }
 
-  // Transitional temporal comparison until Tabula Motus replaces the Medici mechanism.
+  // Temporal comparison of two nights. It precedes the Tabula Motus station (8f), which replaced the former Medici board.
   function renderTemporal(){
     var root=h('div','cx-workbench nt-wrap');
     if(!isUsed('nights')){if(!place('nights')){root.appendChild(h('p',null,'Δεν υπάρχει διαθέσιμη καταγραφή.'));return root;}}
