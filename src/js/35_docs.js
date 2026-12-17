@@ -114,11 +114,11 @@ setup.Docs = (function () {
   function renderOpened(stage, docId, focus) {
     var doc = D[docId];
     var title = h('h3', 'cx-sub', (docId === 'letter' ? '✉️ ' : '📖 ') + doc.title);
+    title.appendChild(h('small','archive-credit',docId==='letter'?'Επινοημένη επιστολή':'Ανασύνθεση σημειώσεων'));
     title.tabIndex = -1;
     stage.appendChild(title);
     var lim = C.pinLimit();
     stage.appendChild(h('p', 'cx-muted', docId==='letter'?'Πριν απαντήσεις σε μια κριτική, ξεχώρισε τι ακριβώς αμφισβητείται. Καρφίτσωσε τις φράσεις που διατυπώνουν διαφορετικά σημεία σύγκρουσης. Δύο φράσεις μπορεί να εκφράζουν την ίδια ένσταση. Μια ένσταση μπορεί να είναι βάσιμη: δεν χρειάζεται να την απορρίψεις, χρειάζεται να την εξετάσεις.':'Κράτησε τις παρατηρήσεις που θεωρείς σημαντικές, χωρίς να τις συγχέεις με την ερμηνεία τους.'));
-    if(docId==='letter')stage.appendChild(h('p','cx-muted','Μυθοπλαστική επιστολή, όχι αυθεντικό ιστορικό έγγραφο.'));
 
     var paper = h('div', 'dc-paper');
     var pins = [];

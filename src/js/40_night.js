@@ -397,12 +397,15 @@ setup.Night = (function () {
   /* ---------- Δραστηριότητα: δεύτερη νύχτα ---------- */
   function renderNights(sess) {
     var box = h('div', 'nt-body');
-    var layers = [{ theta: 0, t: 0, shape: 'ring', labels: false }, { theta: 0, t: 1, shape: 'dot', labels: true }];
+    var layers = [{ theta: 0, t: 0, shape: 'dot', labels: false }, { theta: 0, t: 1, shape: 'ring', labels: true }];
     var f = buildField();
     f.draw({ layers: layers, trails: 'line', alt: 'Συγκριτικό πεδίο δύο νυχτών στο ίδιο πλαίσιο αναφοράς (προσανατολισμός σωλήνα 0°). Τα δεδομένα υπάρχουν και σε πίνακα.' });
     box.appendChild(h('p', null, 'Δύο διαδοχικές νύχτες, με τον σωλήνα στις 0°. Το πεδίο σχεδιάζεται στο ίδιο πλαίσιο αναφοράς: βορράς πάνω, ανατολή αριστερά.'));
     box.appendChild(h('div', 'nt-field-wrap')).appendChild(f.el);
-    box.appendChild(legendLine(['○ πρώτη νύχτα', '● δεύτερη νύχτα']));
+    var legend=h('p','nt-legend ep-nights');
+    legend.appendChild(h('span',null,'● πρώτη νύχτα'));
+    legend.appendChild(h('span',null,'○ δεύτερη νύχτα'));
+    box.appendChild(legend);
     box.appendChild(dataTable(layers, ['Νύχτα 1', 'Νύχτα 2']));
     if (!sess.done) {
       box.appendChild(classifyForm(CFG.nights, function (vals) { finishClassified('nights', vals); rerender(); }));

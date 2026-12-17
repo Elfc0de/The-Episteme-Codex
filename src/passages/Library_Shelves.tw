@@ -17,6 +17,7 @@
 </div>
 
 <<c1thread "Library_Shelves">>
+<details class="archive-recall"><summary>Ιστορία και μυθοπλασία</summary><<include "Archive_Context">></details>
 
 <div class="scene-stage">
   <img src="images/library_shelves.jpg" alt="Ράφια Βιβλιοθήκης">
@@ -32,7 +33,7 @@
     <span class="pin-label">Φάκελος II: Ντέιβιντ Χιουμ</span>
     <<button "🔒">>
       <<run Dialog.setup("Φάκελος II: Χιουμ (1748)", "codex-dialog");
-      Dialog.wiki("<p>Ο φάκελος της Αιτιότητας και της Επαγωγής θα ανοίξει στη Φάση Β της έρευνας.</p>");
+      Dialog.wiki("<p>Μελλοντικές διαδρομές. Ο φάκελος αυτός δεν είναι ακόμη διαθέσιμος.</p>");
       Dialog.open();>>
     <</button>>
   </div>
@@ -41,7 +42,7 @@
     <span class="pin-label">Φάκελος III: Καρλ Πόπερ</span>
     <<button "🔒">>
       <<run Dialog.setup("Φάκελος III: Πόπερ (1934)", "codex-dialog");
-      Dialog.wiki("<p>Ο φάκελος της Διαψευσιμότητας θα ανοίξει στη Φάση Β της έρευνας.</p>");
+      Dialog.wiki("<p>Μελλοντικές διαδρομές. Ο φάκελος αυτός δεν είναι ακόμη διαθέσιμος.</p>");
       Dialog.open();>>
     <</button>>
   </div>
@@ -50,7 +51,7 @@
     <span class="pin-label">Φάκελος IV: Τόμας Κουν</span>
     <<button "🔒">>
       <<run Dialog.setup("Φάκελος IV: Κουν (1962)", "codex-dialog");
-      Dialog.wiki("<p>Ο φάκελος των Επιστημονικών Επαναστάσεων θα ανοίξει στη Φάση Β της έρευνας.</p>");
+      Dialog.wiki("<p>Μελλοντικές διαδρομές. Ο φάκελος αυτός δεν είναι ακόμη διαθέσιμος.</p>");
       Dialog.open();>>
     <</button>>
   </div>

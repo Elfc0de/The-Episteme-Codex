@@ -12,6 +12,7 @@
 </div>
 
 <<c1thread "Case1_Table">>
+<<if setup.Codex.did("a_c1_completed")>><nav class="ec-research-nav" aria-label="Επανεξέταση">[[Testimonium->Case1_Tower]] [[Εργαστήριο->Case1_Night]] [[Πλάκες και καταγραφές->Case1_Medici]] [[Χάρτης->Mind_Codex]]</nav><</if>>
 
 <div class="scene-stage">
   <img src="images/case1_table.jpg" alt="Τραπέζι Πειραμάτων Γαλιλαίου">

@@ -102,7 +102,7 @@ function atmosphere(){
  function draw(){
   const {width:w,height:h}=stage.getBoundingClientRect();
   if(!w||!h)return;
-  phaseB=state().A.done;
+  phaseB=$('station').dataset.phase==='B';
   const density=Math.min(2,window.devicePixelRatio||1);
   const key=[w,h,density,phaseB].join('/');
   if(key===last)return;
@@ -520,11 +520,28 @@ function render(type,s){
  if(restore||type==='finish_a'||type==='open')notes();
  if(type==='confirm')cards()
 }
+// Read-only views after confirmation. Only the existing projection changes.
+const review=el('div',$('station'),null,{class:'plate-review',role:'group','aria-label':'Επανεξέταση πλακών'});
+$('stage').closest('.loom').before(review);review.hidden=true;
+const projections=[['result','Πρόβλεψη'],[null,'Χωριστές πλάκες'],['star','Στο άστρο'],['jupiter','Στον Δία']];
+const viewButtons=projections.map(([key,label],i)=>{
+ const btn=el('button',review,label,{type:'button','aria-pressed':String(i===0)});
+ btn.onclick=()=>{
+  if(!state().B.done)return;
+  const result=key==='result';
+  $('station').dataset.phase=result?'B':'A';
+  for(const id of ['prediction','reveal'])$(id).style.display=result?'':'none';
+  viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
+  align(result?'star':key,true);aura.draw();announce(label);
+ };
+ return btn
+});
 function cards(){
  if(!state().B.done)return;
+ review.hidden=false;
  for(const c of station.evidence()){
   const entry=el('details',$('notes'),null,{class:'card'});
-  el('summary',entry,c.title);el('p',entry,c.logText);el('p',entry,c.origin)
+  el('summary',entry,c.title);el('p',entry,c.logText);el('p',entry,'Tabula Motus · επινοημένο όργανο και καταγραφές τεσσάρων νυχτών.')
  }
 }
 function act(type,data={}){
@@ -572,6 +589,21 @@ if(teacher){
   a.download='Tabula_Motus.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
 }else $('teacher').remove();
+// Report intrinsic content height, including notes, never the iframe viewport.
+if(window.parent!==window&&typeof ResizeObserver==='function'){
+ document.documentElement.classList.add('ep-embedded');
+ let pending=0;
+ function measure(){
+  cancelAnimationFrame(pending);
+  pending=requestAnimationFrame(()=>{
+   const height=$('station').getBoundingClientRect().height;
+   if(height>0)parent.postMessage({channel:'episteme-8f',kind:'tabula',type:'layout',height},'*')
+  })
+ }
+ new ResizeObserver(measure).observe($('station'));
+ document.addEventListener('fullscreenchange',measure);
+ window.addEventListener('resize',measure);
+}
 const bridge=createBridge({station,parent:window.parent,self:window,location});
 station.onChange((type,s)=>{
  if(!bridge)try{localStorage.setItem(KEY,JSON.stringify(station.snapshot()))}catch{}

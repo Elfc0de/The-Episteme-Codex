@@ -16,6 +16,7 @@
 <<c1thread "Case1_Night">>
 <div class="codex-title" style="font-size: 1.5em; margin-bottom: 8px;">Εργαστήριο παρατήρησης</div>
 
+<<nobr>><<if not setup.EightE.labDone() and setup.Codex.hasEvidence("ev_c1_terrestrial") and setup.Codex.hasEvidence("ev_c1_lantern") and not setup.Codex.hasEvidence("ev_c1_nights")>><div class="ep-transition ep-arrival"><p>Στον επίγειο στόχο, η καταγραφή σου συμφώνησε με τη μαρτυρία. Στον νυχτερινό φανό, όμως, εμφανίστηκε μια ασυμφωνία.</p><p>Η εμπιστοσύνη στο όργανο δεν είναι δεδομένη. Από όσα βλέπεις γύρω από τον Δία, ποια εξαρτώνται από το όργανο και ποια ενδέχεται να ανήκουν στον ίδιο τον ουρανό;</p></div><</if>><</nobr>>
 <<c1station8e "laboratory">>
 <<c1hearing>>
 

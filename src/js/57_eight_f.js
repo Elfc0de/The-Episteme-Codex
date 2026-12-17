@@ -33,7 +33,7 @@ setup.EightF = (function () {
     C.applyFresh();
     updateNext();
   }
-  function updateNext() { if (current) { current.next.hidden = !done(); } }
+  function updateNext() { if (current) { current.next.hidden = !done(); var passage=current.frame.closest&&current.frame.closest('.passage'),intro=passage&&passage.querySelector('.ep-four');if(intro)intro.hidden=frameDone(); } }
 
   /* Ένα μήνυμα snapshot από τον σταθμό. Επιστρέφει true αν έγινε δεκτό (για tests). */
   function update(msg) {
@@ -61,6 +61,17 @@ setup.EightF = (function () {
   }
 
   function mount() {
+    var snapshot=saved(), locked=C.did('a_c1_completed')||done();
+    if(locked && (!snapshot || !snapshot.B || !snapshot.B.done)){
+      var archive=h('section','ep-transition');
+      archive.appendChild(h('p',null,legacy()?'Η αποθήκευση περιέχει τον παλαιότερο πίνακα. Διατηρείται η αρχική καταγραφή του.':'Δεν υπάρχει πλήρες αποθηκευμένο σύνολο πλακών.'));
+      ['ev_c1_medici','ev_c1_frame','ev_c1_predict','ev_c1_nights'].forEach(function(id){
+        if(!C.hasEvidence(id))return;
+        var link=h('button','cx-submit',C.catalog.evidence[id].title);link.type='button';
+        link.onclick=function(){C.openPanel('folder',id);};archive.appendChild(link);
+      });
+      return archive;
+    }
     var root = h('section', 'ec8e-station ec8f-station'), frame = h('iframe', 'ec8e-frame ec8f-frame');
     frame.title = 'Tabula Motus: διαφανείς πλάκες των τεσσάρων νυχτών και σφραγισμένη νύχτα';
     frame.allow = 'fullscreen'; frame.setAttribute('allowfullscreen', '');
@@ -71,8 +82,8 @@ setup.EightF = (function () {
     full.type = 'button';
     full.onclick = function () { if (frame.requestFullscreen) { frame.requestFullscreen().catch(function () {}); } };
     if (!frame.requestFullscreen) { full.hidden = true; }
-    nav.appendChild(full); nav.appendChild(next); root.appendChild(nav); root.appendChild(frame);
-    var item = { frame: frame, next: next };
+    nav.appendChild(full); root.appendChild(nav); root.appendChild(frame); root.appendChild(next);
+    var item = { frame: frame, next: next, locked: locked };
     current = item;
     frame.addEventListener('load', function () {
       if (current !== item || !frame.isConnected) { return; }
@@ -85,8 +96,12 @@ setup.EightF = (function () {
 
   window.addEventListener('message', function (e) {
     var m = e.data;
-    if (!current || !current.frame.isConnected || e.source !== current.frame.contentWindow || !m || m.channel !== CHANNEL || m.kind !== KIND || m.type !== 'snapshot' || !allowedOrigin(e.origin)) { return; }
-    update(m);
+    if (!current || !current.frame.isConnected || e.source !== current.frame.contentWindow || !m || m.channel !== CHANNEL || m.kind !== KIND || !allowedOrigin(e.origin)) { return; }
+    if(m.type==='layout' && Number.isFinite(m.height) && m.height>=100 && m.height<=50000){
+      if(document.fullscreenElement!==current.frame)current.frame.style.height=Math.ceil(m.height+4)+'px';
+      return;
+    }
+    if(m.type==='snapshot'&&!current.locked)update(m);
   });
 
   return { mount: mount, update: update, done: done, modelDone: modelDone, frameDone: frameDone, predictDone: predictDone, legacy: legacy, saved: saved };

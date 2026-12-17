@@ -32,7 +32,7 @@
 
 <div class="codex-btn">[[🏛️ Επιστροφή στο Κεντρικό Αρχείο (Hub)->Hub]]</div>
 
-<div class="ec-research-nav" aria-label="Επιστροφή στην έρευνα">[[Γραφείο->Case1_Desk]] [[Πειράματα->Case1_Table]] [[Βιβλιοθήκη->Case1_Library]] [[Κεντρικό αρχείο->Hub]]</div>
+<div class="ec-research-nav" aria-label="Επιστροφή στην έρευνα">[[Γραφείο->Case1_Desk]] [[Πειράματα->Case1_Table]] [[Αντιπαράθεση->Case1_Debate]] [[Χάρτης αβεβαιότητας->Case1_Calibrate]] [[Βιβλιοθήκη->Case1_Library]] [[Κεντρικό αρχείο->Hub]]</div>
 
 <<else>>
 <div class="codex-box">Η ιστορική υπόθεση παραμένει ανοιχτή. [[Επιστροφή στο Γραφείο->Case1_Desk]]</div>

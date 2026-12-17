@@ -184,3 +184,12 @@ h1{font-size:clamp(20px,2.1vw,36px);white-space:nowrap;letter-spacing:.115em}
 @media(max-width:900px){#nights{gap:0;justify-content:space-evenly;padding:0}#nights button{padding-inline:4px}}
 @media(max-width:350px){#nights button{font-size:13px;padding-inline:1px}}
 @media(min-width:901px) and (max-width:1020px){#nights{gap:6px}#nights button{padding-inline:5px}}
+
+.plate-review{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;padding:.5rem}
+.plate-review[hidden]{display:none}
+.plate-review button{min-height:44px}
+.plate-review button[aria-pressed=true]{border-color:#e6c382;color:#ffe9bb;text-decoration:underline;text-underline-offset:.3em}
+.ep-embedded body{min-height:0}
+.ep-embedded #station{--height:min(44vw,560px);display:flow-root}
+.ep-embedded #station[hidden]{display:none}
+@media(max-width:900px){.ep-embedded #station{--height:62vw}}

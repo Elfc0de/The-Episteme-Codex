@@ -141,11 +141,11 @@ setup.Codex = (function () {
       }
     },
     evidence: {
-      ev_c1_concord: {id:'ev_c1_concord',caseId:'case1',type:'Σύγκριση',title:'Οι δύο καταγραφές του Δία',origin:'Επινοημένες καταγραφές: φύλλο Α ενός συναδέλφου φυσικού φιλοσόφου, φύλλο Β του Γαλιλαίου. Δεν είναι ιστορικά έγγραφα.',conditions:'Ίδιο πλαίσιο αναφοράς. Τέσσερα σημεία συμπίπτουν· δύο όχι.',limits:'Η ασυμφωνία δεν εξηγεί την αιτία της ούτε αποδεικνύει ποια καταγραφή είναι πληρέστερη.',logCategory:'Έρευνα',logText:'Ευθυγράμμισες τις δύο καταγραφές και εντόπισες την ασυμφωνία.'},
+      ev_c1_concord: {id:'ev_c1_concord',caseId:'case1',type:'Σύγκριση',title:'Οι δύο καταγραφές του Δία',origin:'Επινοημένες καταγραφές του φυσικού φιλοσόφου (Α) και του Γαλιλαίου (Β).',conditions:'Ίδιο πλαίσιο αναφοράς. Τέσσερα σημεία συμπίπτουν· δύο όχι.',limits:'Η ασυμφωνία δεν εξηγεί την αιτία της ούτε αποδεικνύει ποια καταγραφή είναι πληρέστερη.',logCategory:'Έρευνα',logText:'Ευθυγράμμισες τις δύο καταγραφές και εντόπισες την ασυμφωνία.'},
       ev_c1_letter: {
         id: 'ev_c1_letter', caseId: 'case1', type: 'Έγγραφο',
         title: 'Επιστολή του Cesare Cremonini',
-        origin: 'Επινοημένη επιστολή (μυθοπλαστική προσομοίωση) που αποδίδει την ένσταση των φυσικών φιλοσόφων της εποχής.',
+        origin: 'Επινοημένη επιστολή που αποδίδει την ένσταση των φυσικών φιλοσόφων της εποχής.',
         conditions: 'Γράφεται πριν από οποιαδήποτε κοινή δοκιμή του οργάνου.',
         limits: 'Θέτει δύο ζητήματα: την αξιοπιστία του οργάνου και τη δυνατότητα ελέγχου μιας παρατήρησης χωρίς άμεση πρόσβαση στο αντικείμενο. Δεν αποτελεί καταγραφή του ουρανού.',
         logCategory: 'Έρευνα', logText: 'Διάβασες την επιστολή του Cremonini.'
@@ -153,7 +153,7 @@ setup.Codex = (function () {
       ev_c1_notes: {
         id: 'ev_c1_notes', caseId: 'case1', type: 'Καταγραφή',
         title: 'Σημειωματάριο παρατηρήσεων του Γαλιλαίου',
-        origin: 'Αναπαράσταση σημειώσεων με βάση τις παρατηρήσεις του Ιανουαρίου 1610 (μυθοπλαστική προσομοίωση).',
+        origin: 'Ανασύνθεση σημειώσεων με βάση τις παρατηρήσεις του Ιανουαρίου 1610.',
         conditions: 'Αρχική καταγραφή του πεδίου του Δία με ένα τηλεσκόπιο.',
         limits: 'Μία μόνο πηγή παρατήρησης, χωρίς ανεξάρτητο έλεγχο· δεν καθορίζει τη φύση των σημείων.',
         logCategory: 'Έρευνα', logText: 'Διάβασες το σημειωματάριο παρατηρήσεων του Γαλιλαίου.'
@@ -161,56 +161,56 @@ setup.Codex = (function () {
       ev_c1_terrestrial: {
         id:'ev_c1_terrestrial', caseId:'case1', type:'Δοκιμή',
         title:'Επίγειος στόχος: καταγραφή και μαρτυρία',
-        origin:'Επινοημένη επίγεια παρατήρηση στην Πάδοβα (μυθοπλαστική προσομοίωση).',
+        origin:'Η επίγεια δοκιμή σου στην Πάδοβα.',
         conditions:'Φως ημέρας. Η καταγραφή του Παρατηρητή προηγήθηκε της αποκάλυψης της ανεξάρτητης μαρτυρίας.',
         limits:'', logCategory:'Εργαστήριο', logText:'Αποθήκευσες καταγραφή και μαρτυρία για επίγειο στόχο.'
       },
       ev_c1_inconclusive: {
         id:'ev_c1_inconclusive', caseId:'case1', type:'Δοκιμή',
         title:'Καταγραφές με τη μαρτυρία του βοηθού',
-        origin:'Παρατηρητής και βοηθός (μυθοπλαστική προσομοίωση).',
+        origin:'Παρατηρητής και βοηθός.',
         conditions:'Η καταγραφή προηγήθηκε της αποκάλυψης της μαρτυρίας.',
         limits:'', logCategory:'Εργαστήριο', logText:'Αποθήκευσες δύο καταγραφές.'
       },
       ev_c1_lantern: {
         id:'ev_c1_lantern', caseId:'case1', type:'Δοκιμή',
         title:'Νυχτερινός φανός: καταγραφή και μαρτυρία',
-        origin:'Επινοημένη νυχτερινή παρατήρηση στην Πάδοβα (μυθοπλαστική προσομοίωση).',
+        origin:'Η νυχτερινή δοκιμή σου στην Πάδοβα.',
         conditions:'Νύχτα. Η καταγραφή προηγήθηκε της αποκάλυψης της μαρτυρίας.',
         limits:'', logCategory:'Εργαστήριο', logText:'Αποθήκευσες τη νυχτερινή καταγραφή και τη μαρτυρία του βοηθού.'
       },
       ev_c1_rotation: {
         id:'ev_c1_rotation',caseId:'case1',type:'Συσχέτιση',title:'Μετατόπιση σημείων με περιστροφή του σωλήνα',
-        origin:'Δικές σου συγκρίσεις στο εργαστήριο (εκπαιδευτική προσομοίωση).',conditions:'Ίδιο πεδίο, φακός και παρατηρητής· επαρκής ευκρίνεια και διαφορετικός προσανατολισμός.',
+        origin:'Οι συγκρίσεις σου στο εργαστήριο.',conditions:'Ίδιο πεδίο, φακός και παρατηρητής· επαρκής ευκρίνεια και διαφορετικός προσανατολισμός.',
         limits:'Η συσχέτιση αφορά τα επιλεγμένα σημεία, όχι όλα τα ουράνια σώματα.',logCategory:'Εργαστήριο',logText:'Τεκμηρίωσες μετατόπιση σημείων με περιστροφή του σωλήνα.'
       },
       ev_c1_jupiter_roll: {
         id:'ev_c1_jupiter_roll',caseId:'case1',type:'Συσχέτιση',title:'Σταθερές θέσεις στο πεδίο του Δία',
-        origin:'Δικές σου συγκρίσεις στο εργαστήριο (εκπαιδευτική προσομοίωση).',conditions:'Ίδιο πεδίο του Δία, φακός και παρατηρητής· δύο επαρκώς ευκρινείς καταγραφές με διαφορετική περιστροφή.',
+        origin:'Οι συγκρίσεις σου στο εργαστήριο.',conditions:'Ίδιο πεδίο του Δία, φακός και παρατηρητής· δύο επαρκώς ευκρινείς καταγραφές με διαφορετική περιστροφή.',
         limits:'Η ανεξαρτησία από αυτή τη μεταβολή δεν αποδεικνύει από μόνη της τη φύση ή την τροχιά των σημείων.',logCategory:'Εργαστήριο',logText:'Τεκμηρίωσες ότι τέσσερα σημεία διατηρούν τη θέση τους με την περιστροφή.'
       },
       ev_c1_nights: {
         id: 'ev_c1_nights', caseId: 'case1', type: 'Δοκιμή',
         title: 'Σύγκριση δύο διαδοχικών νυχτών',
-        origin: 'Επινοημένες παρατηρήσεις δύο νυχτών (μυθοπλαστική προσομοίωση, όχι ιστορικά δεδομένα).',
+        origin: 'Επινοημένες καταγραφές δύο νυχτών.',
         conditions: 'Δύο νύχτες, ίδιο όργανο και ίδιος προσανατολισμός του σωλήνα (0°).',
         limits: 'Δύο καταγραφές δείχνουν τι άλλαξε και τι παρέμεινε σταθερό στο ίδιο πλαίσιο αναφοράς. Δεν αρκούν για να καθορίσουμε την προέλευση των σημείων ή μια γενική εξήγηση της μεταβολής.',
         logCategory: 'Εργαστήριο', logText: 'Σύγκρινες τις καταγραφές δύο διαδοχικών νυχτών με τον ίδιο προσανατολισμό.'
       },
       ev_c1_lens: {
         id:'ev_c1_lens',caseId:'case1',type:'Συσχέτιση',title:'Μεταβολή ορατότητας με αλλαγή φακού',
-        origin:'Δικές σου συγκρίσεις στο εργαστήριο (εκπαιδευτική προσομοίωση).',conditions:'Ίδιο πεδίο, παρατηρητής και προσανατολισμός· διαφορετικός φακός.',
+        origin:'Οι συγκρίσεις σου στο εργαστήριο.',conditions:'Ίδιο πεδίο, παρατηρητής και προσανατολισμός· διαφορετικός φακός.',
         limits:'Η μεταβολή ορατότητας δεν αποδεικνύει από μόνη της την προέλευση. Ένα αμυδρό αντικείμενο μπορεί επίσης να μη διακρίνεται.',logCategory:'Εργαστήριο',logText:'Τεκμηρίωσες τη σχέση ορατότητας σημείων με αλλαγή φακού.'
       },
       ev_c1_observer: {
         id:'ev_c1_observer',caseId:'case1',type:'Συσχέτιση',title:'Σύγκριση δύο παρατηρητών',
-        origin:'Δικές σου συγκρίσεις στο εργαστήριο (εκπαιδευτική προσομοίωση).',conditions:'Το ίδιο όργανο και οι ίδιες συνθήκες· διαφορετικός παρατηρητής.',
+        origin:'Οι συγκρίσεις σου στο εργαστήριο.',conditions:'Το ίδιο όργανο και οι ίδιες συνθήκες· διαφορετικός παρατηρητής.',
         limits:'Η συμφωνία δύο παρατηρητών που χρησιμοποιούν το ίδιο μέσο δεν αποκλείει κοινό σφάλμα του μέσου.',logCategory:'Εργαστήριο',logText:'Τεκμηρίωσες σύγκριση με δεύτερο παρατηρητή.'
       },
       ev_c1_medici: {
         id: 'ev_c1_medici', caseId: 'case1', type: 'Μοντέλο',
         title: 'Πίνακας Μεδίκειων άστρων: δύο μηχανισμοί απέναντι στο σημειωματάριο',
-        origin: 'Επινοημένο όργανο (σχεδιαστική μυθοπλασία, όχι τεκμηριωμένο ιστορικό όργανο) και επινοημένες καταγραφές (μυθοπλαστική προσομοίωση).',
+        origin: 'Επινοημένο όργανο και καταγραφές της έρευνας.',
         conditions: 'Ρύθμιση των τεσσάρων δεικτών από την καταγραφή της νύχτας 1· πρόβλεψη δύο μηχανισμών για άλλες νύχτες και σύγκριση με το σημειωματάριο, με ανοχή ±5 μονάδων. Η μηχανική κίνηση του οργάνου δεν είναι τεκμήριο· τεκμήριο είναι η σύγκριση προβλέψεων και καταγραφών.',
         limits: 'Δείχνει μοτίβο και συμβατότητα ενός μοντέλου με τις καταγραφές, όχι απόδειξη. Άλλα μοντέλα μπορεί να ταιριάζουν εξίσου και ο πίνακας δεν ελέγχει περισσότερα από δύο. Δεν λέει τι είναι τα σημεία και δεν αποδεικνύει ηλιοκεντρισμό.',
         logCategory: 'Εργαστήριο', logText: 'Συνέκρινες δύο μηχανισμούς του πίνακα με τις καταγραφές του σημειωματαρίου.'
@@ -446,7 +446,7 @@ setup.Codex = (function () {
     var s = st();
     var ev = 0;
     Object.keys(s.cases).forEach(function (k) { ev += s.cases[k].evidence.length; });
-    return { evidence: ev, tools: s.tools.length, log: s.activityLog.length, library:(hasEvidence('ev_c1_terrestrial')&&!did('a_c1_read_independent')?1:0)+(hasEvidence('ev_c1_lantern')&&!did('a_c1_read_lantern')?1:0)+((hasEvidence('ev_c1_rotation')||hasEvidence('ev_c1_lens')||hasEvidence('ev_c1_jupiter_roll'))&&!did('a_c1_read_relations')?1:0) };
+    return { evidence: ev, tools: s.tools.length, log: s.activityLog.length, library:(setup.Scriptorium&&setup.Scriptorium.newCount?setup.Scriptorium.newCount():0) };
   }
 
   /* ---------- Κείμενο καταγραφής (για αντιγραφή/ανατροφοδότηση) ---------- */
@@ -516,7 +516,7 @@ setup.Codex = (function () {
       head.appendChild(h('strong', null, def.title));
       head.appendChild(h('span', 'cx-tag', def.type));
       card.appendChild(head);
-      var rows = [['Προέλευση', def.origin], ['Συνθήκες', def.conditions]];
+      var rows = [['Προέλευση', (evId==='ev_c1_frame'||evId==='ev_c1_predict') ? 'Tabula Motus · επινοημένο όργανο και καταγραφές τεσσάρων νυχτών.' : def.origin], ['Συνθήκες', def.conditions]];
       if (def.question) { rows.push(['Ερώτημα',def.question]); }
       if (def.status) { rows.push(['Κατάσταση',({open:'Ανοιχτό',partial:'Μερικό',closed:'Απαντημένο ως προς το συγκεκριμένο ερώτημα'})[def.status]||def.status]); }
       var visual = setup.EightE ? setup.EightE.visual(evId) : null; if(!visual && setup.Tower && setup.Tower.evidenceView)visual=setup.Tower.evidenceView(evId);
@@ -608,7 +608,7 @@ setup.Codex = (function () {
     if(focusId){var card=Array.from(root.querySelectorAll('[data-folder-id]')).find(function(x){return x.dataset.folderId===focusId;});if(card){card.classList.add('ec-folder-focus');if(card.tagName==='DETAILS')card.open=true;var p=card.parentElement;while(p&&p!==root){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}card.tabIndex=-1;setTimeout(function(){if(card.isConnected){card.scrollIntoView({block:'nearest'});card.focus({preventScroll:true});}},80);}}
     clearFresh('folder');return root;
   }
-  function panelMind(){var root=h('section','ec-mind-shell');root.appendChild(setup.Motion.synthesis());if(hasTool('tool_galileo_calibration')){var d=h('details','ec-earned-tools');d.appendChild(h('summary',null,'Κατακτημένο εργαλείο'));d.appendChild(panelTools());root.appendChild(d);}return root;}
+  function panelMind(){var root=h('section','ec-mind-shell');root.appendChild(setup.Motion.synthesis());if(setup.MindKit&&setup.MindKit.mapAvailable())root.appendChild(setup.MindKit.mapPanel({open:true}));if(hasTool('tool_galileo_calibration')){var d=h('details','ec-earned-tools');d.appendChild(h('summary',null,'Κατακτημένο εργαλείο'));d.appendChild(panelTools());root.appendChild(d);}return root;}
   var PANELS = {
     mind: ['Νοητικός Codex', panelMind],
     folder: ['Φάκελος Υπόθεσης', function(){return panelFolder('evidence');}],

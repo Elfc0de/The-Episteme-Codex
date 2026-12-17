@@ -2,10 +2,11 @@
 <<nobr>>
 <div class="station-nav"><div class="station-tabs">[[Βιβλιοθήκη->Library_Shelves]] <span class="station-active">Γαλιλαίος</span> <<if $codex.nav.returnTo is "Case1_Tower">>[[Επιστροφή στην παρατήρηση->Case1_Tower]]<</if>> [[Γραφείο->Case1_Desk]] <<if setup.Discovery.labOpen()>>[[Τραπέζι Πειραμάτων->Case1_Table]]<</if>></div></div>
 <section class="bib-room"><header class="bib-head"><span class="pr-kicker">BIBLIOTHECA EPISTEME · I</span><h2>Το αρχείο της παρατήρησης</h2><p>Διάλεξε πώς θέλεις να κατανοήσεις τη σχέση ανάμεσα σε αυτό που υπάρχει και σε αυτό που βλέπεις.</p></header>
+<details class="archive-recall"><summary>Ιστορία και μυθοπλασία</summary><<include "Archive_Context">></details>
 <div class="bib-paths">
 <article class="bib-path"><div class="bib-number">I</div><span class="pr-kicker">INSTRUMENTARIUM</span><h3>Οπτικός Θάλαμος</h3><p>Δύο παρατηρητές, δύο διαφορετικές εικόνες. Αναπαράγαγε τις καταγραφές με το οπτικό όργανο.</p><div class="bib-action">[[Χειρίσου το όργανο->Case1_Prism]]</div><<if setup.Codex.did('a_c1_prism_complete')>><p class="bib-small">Η άσκηση έχει ολοκληρωθεί.</p><</if>></article>
 <article class="bib-path"><div class="bib-number">II</div><span class="pr-kicker">ILLUSTRATIO</span><h3>Η φλόγα και το γυαλί</h3><p>Ένα σύντομο οπτικό βοήθημα. Δες τι αλλάζει όταν παρεμβάλλεται ένα φίλτρο.</p><div class="bib-action">[[Δες το παράδειγμα->Case1_Illustratio]]</div></article>
-<article class="bib-path"><div class="bib-number">III</div><span class="pr-kicker">SCRIPTORIUM</span><h3>Αναγνωστήριο <span class="tm-library-badge" data-tm-library-badge></span></h3><p>Σύντομες σημειώσεις φιλοσοφίας της επιστήμης, ιστορικό πλαίσιο και πραγματικές πηγές.</p><div class="bib-action">[[Άνοιξε τα βιβλία->Case1_Scriptorium]]</div></article>
+<article class="bib-path"><div class="bib-number">III</div><span class="pr-kicker">SCRIPTORIUM</span><h3>Αναγνωστήριο <span class="tm-library-badge" data-tm-library-badge></span></h3><p>Τέσσερις θεματικές ενότητες: το όργανο ως μάρτυρας, η προέλευση αυτού που βλέπουμε, η δοκιμή μιας εξήγησης και η Πάδοβα του 1610.</p><div class="bib-action">[[Άνοιξε τα βιβλία->Case1_Scriptorium]]</div></article>
 </div><p class="bib-small">Οι διαδρομές είναι ανεξάρτητες. Το οπτικό βοήθημα και το αναγνωστήριο δεν δίνουν βαθμό, τεκμήριο ή ανταμοιβή.</p></section>
 <</nobr>>
 

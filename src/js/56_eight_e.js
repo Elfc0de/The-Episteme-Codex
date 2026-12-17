@@ -19,7 +19,9 @@ setup.EightE=(function(){
  function log(id,text,repeat){C.logActivity('case1',id,'Εργαστήριο',text,repeat);}
  function persist(){if(setup.persist)setup.persist.sync();}
  function refresh(){persist();setup.Discovery.refresh();if(typeof cxRefreshCounts==='function')cxRefreshCounts();C.applyFresh();updateNext();}
- function updateNext(){if(!current)return;var b=current.next;b.hidden=current.kind==='testimonium'?!lantern():!labDone();}
+ function updateNext(){if(!current)return;var b=current.next;if(current.summary)current.summary.hidden=!(labDone()&&C.hasEvidence('ev_c1_jupiter_roll')&&(C.hasEvidence('ev_c1_rotation')||C.hasEvidence('ev_c1_lens'))&&!C.hasEvidence('ev_c1_nights'));
+  if(current.summary&&current.frame.closest){var passage=current.frame.closest('.passage'),intro=passage&&passage.querySelector('.ep-arrival');if(intro)intro.hidden=labDone();}
+  b.hidden=current.kind==='testimonium'?!lantern():!labDone();}
  function outcome(r){return r.witness.outcome==='agreement'?'ev_c1_terrestrial':r.witness.outcome==='disagreement'?'ev_c1_lantern':'ev_c1_inconclusive';}
  function testUpdate(msg){
   var s=st(),before=s.testimonium,after=msg.snapshot;
@@ -76,6 +78,15 @@ setup.EightE=(function(){
   refresh();
  }
  function mount(kind){
+  if(C.did&&C.did('a_c1_completed')){
+   var archive=h('section','ep-transition');
+   archive.appendChild(h('strong',null,'Επανεξέταση καταγραφών'));
+   var items=kind==='testimonium'?['ev_c1_terrestrial','ev_c1_lantern','ev_c1_inconclusive'].map(visual):[relationPanel()];
+   items.filter(Boolean).forEach(function(panel){archive.appendChild(panel);});
+   if(!items.some(Boolean))archive.appendChild(h('p',null,'Δεν υπάρχουν αποθηκευμένες εικόνες για αυτόν τον σταθμό.'));
+   var folder=h('button','cx-submit','Τεκμήρια και όρια');folder.type='button';folder.onclick=function(){C.openPanel('folder');};archive.appendChild(folder);
+   return archive;
+  }
   var root=h('section','ec8e-station'),frame=h('iframe','ec8e-frame');
   frame.title=kind==='testimonium'?'Testimonium: επίγειες παρατηρήσεις':'Εργαστήριο παρατήρησης και πίνακας συσχετίσεων';
   frame.allow='fullscreen';frame.setAttribute('allowfullscreen','');
@@ -84,6 +95,11 @@ setup.EightE=(function(){
   var full=h('button','cx-submit','Μεγέθυνση εργαστηρίου');full.type='button';full.onclick=function(){if(frame.requestFullscreen)frame.requestFullscreen().catch(function(){});};if(!frame.requestFullscreen)full.hidden=true;
   nav.appendChild(full);nav.appendChild(next);root.appendChild(nav);root.appendChild(frame);
   var item={kind:kind,frame:frame,next:next};current=item;
+  if(kind==='laboratory'){
+   var summary=h('div','ep-transition');summary.hidden=true;summary.setAttribute('role','status');
+   summary.appendChild(h('p',null,'Οι έλεγχοί σου προσφέρουν πλέον συγκεκριμένους λόγους εμπιστοσύνης στις παρατηρήσεις σου, αλλά και λόγους επιφύλαξης. Τέσσερα φωτεινά σημεία διατηρούν τη θέση τους ακόμη και όταν περιστρέφεται το όργανο.'));summary.appendChild(h('p',null,'Αν πρόκειται για πραγματικά ουράνια σώματα, ποια σχέση έχουν με τον Δία; Και τι θα σήμαινε για την καθιερωμένη κοσμολογία η ύπαρξη ενός άλλου κέντρου περιφοράς;'));
+   root.insertBefore(summary,nav);item.summary=summary;
+  }
   frame.addEventListener('load',function(){
    if(current!==item||!frame.isConnected)return;
    var s=st();

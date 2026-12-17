@@ -93,7 +93,7 @@ setup.Atlas = (function () {
     root.appendChild(h('h1','atlas-title','Atlas Coelestis'));
     var subtitle=h('p','atlas-subtitle');root.appendChild(subtitle);root.appendChild(stage);stage.appendChild(visual);stage.appendChild(panel);
     var data=h('div');root.appendChild(data);
-    root.appendChild(h('p','atlas-note','Σχηματική απεικόνιση του γεωκεντρικού κοσμοειδώλου, όχι ακριβές πτολεμαϊκό μοντέλο. Η περιστροφή αφορά τον χάρτη, όχι την κίνηση των πλανητών. Οι έξι θέσεις είναι μυθοπλαστική προσομοίωση του παιχνιδιού.'));
+    root.appendChild(h('p','atlas-note','Σχηματική απεικόνιση του γεωκεντρικού κοσμοειδώλου, όχι ακριβές πτολεμαϊκό μοντέλο. Η περιστροφή αφορά τον χάρτη, όχι την κίνηση των πλανητών. Οι έξι θέσεις είναι επινοημένες.'));
     function sync(){if(setup.persist){setup.persist.sync();}}
     function go(p){s.departed=true;sync();Engine.play(p);}
     function draw(){clear(visual);var art=makeArt();if(s.stage===0){world(art,s);}else{observation(art,s);}visual.appendChild(art);}

@@ -33,7 +33,9 @@ setup.Discovery = (function () {
     var pendingGround=med&&!C.hasEvidence('ev_c1_terrestrial'), pending=med&&!ok;
     var key=String(ok)+':'+String(pendingGround)+':'+String(pending)+':'+String((c.tower&&c.tower.attempts||[]).length);
     if(root.dataset.hearingKey===key)return;root.dataset.hearingKey=key;root.replaceChildren();root.hidden=!(ok||pending);
-    if(ok){root.appendChild(h('p',null,'Ο Cremonini είναι έτοιμος να συζητήσει τα ευρήματά σου.'));var b=h('button','cx-submit','Αντιπαράθεση με τον Cremonini');b.type='button';b.onclick=function(){Engine.play('Case1_Debate');};root.appendChild(b);}
+    if(ok){if(State.passage==='Case1_Medici'&&C.hasEvidence('ev_c1_predict')&&C.hasEvidence('ev_c1_frame')&&!C.did('a_c1_debate')){
+      var bridge=h('div','ep-transition');['Έχεις εξετάσει το όργανο, τη συμπεριφορά των φωτεινών σημείων και τη σχέση τους με τον Δία.','Μπορούν όμως τα τεκμήριά σου να στηρίξουν την ερμηνεία που προτείνεις;','Ο Cremonini περιμένει την απάντησή σου.'].forEach(function(t){bridge.appendChild(h('p',null,t));});root.appendChild(bridge);
+    }else if(!C.did('a_c1_completed'))root.appendChild(h('p',null,'Ο Cremonini είναι έτοιμος να συζητήσει τα ευρήματά σου.'));var b=h('button','cx-submit','Αντιπαράθεση με τον Cremonini');b.type='button';b.onclick=function(){Engine.play('Case1_Debate');};root.appendChild(b);}
     else if(pending){root.appendChild(h('p',null,pendingGround?'Οι συγκρίσεις αποθηκεύτηκαν. Η επίγεια δοκιμή δεν έχει ακόμη δώσει επιβεβαιωμένη καταγραφή. Η έρευνα παραμένει ανοιχτή.':'Οι συγκρίσεις αποθηκεύτηκαν. Η έρευνα παραμένει ανοιχτή· μπορείς να επανεξετάσεις τις καταγραφές σου.'));var b=h('button','cx-submit','Επιστροφή στο τραπέζι');b.type='button';b.onclick=function(){Engine.play('Case1_Table');};root.appendChild(b);}
   }
   function makeHearing(){var root=h('div','confront-bar ec-hearing-status');root.dataset.hearingHere='true';root.setAttribute('aria-live','polite');hearing(root);return root;}
