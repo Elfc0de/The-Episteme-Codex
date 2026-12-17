@@ -1358,6 +1358,106 @@ body{background-image:radial-gradient(ellipse at 55% 22%,#241d1480,#0c0b09ed 88%
 .passage .sc-return{width:auto;min-height:44px;margin:0 0 .6rem;padding:.45rem .8rem;font:inherit;color:#ecd9b1;background:#11201e;border:1px solid #887652;cursor:pointer}
 .passage .sc-units :is(.sc-head,.sc-all,.sc-open-map):focus-visible,.passage .sc-sum:focus-visible,.sc-maplink:focus-visible,.passage .sc-return:focus-visible{outline:2px solid #ffe6aa;outline-offset:3px}
 @media(max-width:540px){.passage .sc-units .sc-head{padding:.75rem .7rem;gap:.6rem}.passage .sc-body{padding-inline:.7rem}.passage .sc-units .sc-all,.passage .sc-units .sc-open-map,.sc-maplink{width:100%}}
+
+/* DEV-11 · Epistemic Constellation */
+.ec11{--sun:#f0d398;--sea:#a8d9d4;--ink:#071513;--key:#dbc28955;position:relative;container:ep11 / inline-size;isolation:isolate;color:#e8e5d7;background:radial-gradient(ellipse at 34% 39%,#16343199,transparent 54%),linear-gradient(145deg,#0e211e,#081313 65%);padding:clamp(10px,2.4vw,32px);max-width:1120px;margin:0 auto;overflow-wrap:anywhere;line-height:1.55}
+.ec11 *{box-sizing:border-box;min-width:0}
+.ec11 [hidden]{display:none!important}
+.ec11 svg{display:block;width:100%;height:auto;overflow:visible}
+.ec11 :is(h2,h3,p){text-transform:none;letter-spacing:normal}
+.ec11 .ec11-heading{text-align:center;border-bottom:1px solid var(--key);padding-bottom:.75rem}
+.ec11 .ec11-heading h2{color:#f6e5bb;font:normal clamp(1.55rem,4cqw,2.3rem)/1.2 Georgia,serif;margin:.4rem auto;letter-spacing:.015em}
+.ec11 .ec11-kicker{display:block;color:#ccba8e;letter-spacing:.21em;font:normal .74rem/1.6 Georgia,serif;letter-spacing:.21em}
+.ec11 summary{cursor:pointer;color:var(--sun);padding:.55rem .1em;min-height:44px}
+.ec11 .ec11-info{max-width:76ch;margin:auto}
+.ec11 .ec11-info p{margin:0 auto .8rem;text-align:left;line-height:1.6;font-size:1rem}
+.ec11 .ec11-hint{margin:.25rem auto 0;max-width:68ch;color:#c5dfd9;font-size:.98rem}
+.ec11 .ec11-field{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(0,1fr);align-items:center;gap:3%;position:relative;padding:.6rem 0}
+.ec11 .ec11-disc{position:relative;aspect-ratio:400/388;width:100%;max-width:580px;justify-self:center;container-type:inline-size;background:radial-gradient(circle,#dda65b1f 0,transparent 18%,#203e3919 41%,transparent 68%)}
+.ec11 .ec11-orbit,.ec11 .ec11-web{position:absolute;inset:0;height:100%;pointer-events:none}
+.ec11 .ec11-web{z-index:1}
+.ec11 .ec11-prism{position:absolute;left:50%;top:50%;width:23.5%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;filter:drop-shadow(0 0 7px #edba6d66)}
+.ec11 .ec11-orbit{opacity:.83}
+.ec11 .ec11-echo{opacity:0}
+.ec11 .ec11-prism .ec-node-jewel{animation:none}
+.passage .ec11 button,.ec11 button,.passage button.ec11-entry{font:normal 1rem/1.32 Georgia,serif;min-height:44px;max-width:100%;padding:.55rem .8rem;white-space:normal;color:var(--sun,#eed8a8);background:transparent;box-shadow:none;border:1px solid transparent;text-transform:none;letter-spacing:normal;cursor:pointer;margin:0;touch-action:manipulation;overflow-wrap:anywhere}
+.passage .ec11 button:hover,.passage button.ec11-entry:hover{color:#fff3cd;background-color:#ead1990c}
+.ec11 :is(button,summary,[tabindex]):focus-visible,.passage button.ec11-entry:focus-visible{outline:2px solid #fff0b8!important;outline-offset:3px}
+.passage button.ec11-entry{border-block:1px solid #bca16c88;display:block;margin:.7rem auto}
+.passage .ec11 .ec11-node{position:absolute;z-index:2;transform:translate(-50%,-50%);width:35%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.2cqw .15rem;border-radius:26%;background:radial-gradient(ellipse,#0c211f 26%,#0a1a18da 51%,transparent 73%);font-size:clamp(.94rem,3.35cqw,1.13rem);line-height:1.15;color:#ede4cf}
+.passage .ec11 :is(.ec11-A,.ec11-C){width:53%}
+.ec11 .ec11-port{display:block;width:clamp(68px,22cqw,119px);max-width:94%;margin-bottom:3px}
+.ec11 .ec11-name{hyphens:auto;text-shadow:0 1px 5px #06120f}
+.ec11 .ec11-number{font:normal clamp(.83rem,3cqw,.95rem)/1.4 Georgia,serif;color:#b1cfc7;margin-top:.18rem}
+.ec11 .ec11-rail{display:flex;flex-direction:column;gap:clamp(4px,1.6cqw,18px);z-index:2}
+.ec11 .ec11-rail .ec11-kicker{padding-left:.6rem}
+.passage .ec11 .ec11-law{position:relative;display:grid;grid-template-columns:clamp(44px,6cqw,62px) 1fr;gap:.7em;align-items:center;text-align:left;padding:.6rem .4rem;color:#e7e4d1;font-size:clamp(1rem,1.9cqw,1.13rem)}
+.ec11 .ec11-seal{border-radius:50%;background:#102320d9}
+.passage .ec11 .is-lit .ec11-name,.passage .ec11 .is-lit .ec11-seal{color:var(--sea);filter:drop-shadow(0 0 4px #a0ded444)}
+.passage .ec11 .ec11-law[aria-pressed=true]{color:#fff0c1;border-left:2px solid var(--sun);background:linear-gradient(90deg,#fbd89b14,transparent)}
+.passage .ec11 .ec11-node[aria-pressed=true]{color:#fff0c1;background:radial-gradient(ellipse,#244238 8%,#132927e8 51%,transparent 73%)}
+.ec11 .ec11-node[aria-pressed=true] .ec11-name,.ec11 .ec11-law[aria-pressed=true] span:last-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
+.ec11 .ec11-node[aria-pressed=true] .ec11-port,.ec11 .ec11-law[aria-pressed=true] svg{filter:drop-shadow(0 0 5px #f6d79099)}
+.ec11 .ec11-node[aria-pressed=true]:before{content:'◆';color:var(--sun);position:absolute;top:0;left:8%;font-size:.76rem}
+.ec11 .ec11-note{margin:.3rem auto .7rem;font-size:.86rem;color:#bdc9be;text-align:center}
+.ec11 .ec11-panel{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.2rem;min-height:8rem;border-block:1px solid var(--key);padding:1.15rem .6rem;background:linear-gradient(90deg,transparent,#86c6bc09,transparent);scroll-margin-block:1rem}
+.ec11 .ec11-example{flex:1 1 11rem;display:grid;justify-items:center;align-content:center;gap:.35rem;text-align:center;line-height:1.4;color:#bbd4cc}
+.ec11 .ec11-example svg{max-width:184px}
+.ec11 .ec11-example strong{font-weight:normal;color:var(--sun)}
+.ec11 .ec11-example :is(small,span){font-size:.91rem}
+.ec11 .ec11-copy{flex:3 1 25rem;max-width:66ch}
+.ec11 .ec11-copy h3{margin:0;font:normal 1.16rem/1.4 Georgia,serif;color:#f8deb0}
+.ec11 .ec11-copy p{margin:.6rem 0;font-size:1rem;line-height:1.5}
+.ec11 .ec11-copy strong{display:block;color:var(--sea);font-weight:normal;font-size:.96rem}
+.ec11 .ec11-axiom{max-width:32ch;margin:.5rem;text-align:center;color:#fae3b1;font:normal clamp(1.3rem,3cqw,1.9rem)/1.45 Georgia,serif}
+.ec11 .ec11-prompt{color:#acc8be;text-align:center}
+.ec11 .ec11-list{display:grid;gap:.25rem}
+.passage .ec11 .ec11-link{text-align:left;color:#c3dad5;border-left:1px solid var(--key)}
+.passage .ec11 .ec11-link[aria-pressed=true]{border-left:3px solid var(--sun);color:var(--sun)}
+.ec11 .ec11-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.passage .ec11 .ec11-primary{border:1px solid #cdaa68;min-width:min(10em,100%);background:#d9b36412;color:#f5dcaa;letter-spacing:.07em}
+.passage .ec11 .ec11-primary.is-ready{background:#e2c283;color:#0c1e19;box-shadow:0 0 22px #efca802e}
+.passage .ec11 .ec11-back{color:#bbd7d0;text-decoration:underline;text-underline-offset:.25rem}
+.ec11 .ec11-grains,.ec11 .ec11-current,.ec11 .ec11-faint{opacity:0}
+.ec11 .ec11-hot{filter:drop-shadow(0 0 3px #f6e7ab88)}
+.ec11.is-complete .ec11-prism{filter:drop-shadow(0 0 12px #ffcf82ad)}
+@container ep11 (max-width:725px){
+ .ec11 .ec11-field{grid-template-columns:100%;gap:1.2rem}
+ .ec11 .ec11-disc{max-width:485px}
+ .ec11 .ec11-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+ .ec11 .ec11-rail .ec11-kicker{grid-column:1/-1}
+ .passage .ec11 .ec11-law{font-size:.98rem;gap:.4rem}
+}
+@container ep11 (max-width:430px){
+ .ec11 .ec11-rail{grid-template-columns:100%}
+ .ec11 .ec11-field{padding-top:.2rem}
+ .ec11 .ec11-disc{aspect-ratio:1/1.32}
+ .ec11 .ec11-orbit{height:auto;top:50%;transform:translateY(-50%)}
+ .passage .ec11 .ec11-node{font-size:.95rem;width:48%;min-height:60px;padding:.3rem 0}
+ .passage .ec11 :is(.ec11-A,.ec11-B){top:9%!important;transform:translate(-50%,0);flex-direction:column-reverse}
+ .passage .ec11 :is(.ec11-D,.ec11-C){top:91%!important;transform:translate(-50%,-100%)}
+ .passage .ec11 :is(.ec11-A,.ec11-D){left:25%!important}
+ .passage .ec11 :is(.ec11-B,.ec11-C){left:75%!important}
+ .ec11 .ec11-port{width:min(92%,85px)}
+ .ec11 .ec11-number{display:none}
+ .ec11 .ec11-panel{padding-inline:.15rem}
+ .ec11 .ec11-actions button{width:100%}
+}
+@container ep11 (max-width:265px){.ec11 .ec11-disc{min-height:372px}.ec11 .ec11-name{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:no-preference){
+ .ec11 .ec11-echo{animation:ec11-recede .58s ease-out both}
+ .ec11 .ec11-node .ec11-port,.ec11 .ec11-law .ec11-seal{animation:ec11-rise .55s ease-out both}
+ .ec11 .ec11-grains{animation:ec11-drift .82s ease-out both}
+ .ec11 .ec11-current{animation:ec11-flight .74s ease-in-out both}
+ .ec11 .ec11-faint{animation:ec11-quiet .76s both}
+ .ec11 .ec11-unfold,.ec11 .ec11-unfold+.ec11-copy{animation:ec11-rise .38s .44s ease-out both}
+ .ec11.is-closed .ec11-prism svg{animation:ec11-breathe 1.5s ease-in-out}
+}
+@keyframes ec11-recede{from{opacity:.8}to{opacity:0}}
+@keyframes ec11-rise{from{opacity:.06;translate:0 5px}to{opacity:1;translate:0}}
+@keyframes ec11-drift{0%{opacity:0;stroke-dashoffset:24}40%{opacity:.76}100%{opacity:0;stroke-dashoffset:-26}}
+@keyframes ec11-flight{0%{opacity:0;stroke-dashoffset:0}15%,84%{opacity:1}100%{opacity:0;stroke-dashoffset:-.99}}
+@keyframes ec11-quiet{0%,100%{opacity:0}35%{opacity:.46}}
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">/* === Πολιτική ιστορικού ===
    Ο παίκτης δεν μπορεί να γυρίσει πίσω (Back/Forward/Undo): μετά τη δήλωση πρόβλεψης και την
    παρατήρηση δεν αλλάζει η αρχική δέσμευση. Το ιστορικό κρατά μόνο την τρέχουσα στιγμή.
@@ -5545,6 +5645,471 @@ setup.MindSpace = (function () {
   }
   return {mount:mount,map:map,debate:debate,focus:focus}
 }());
+/* DEV-11 · §3–4, §6 */
+setup.ConstellationText = {
+  "intro": "Στον Φάκελο Ι έμαθες να ρωτάς τι δείχνει ένα όργανο και τι όχι. Η ίδια ερώτηση χωράει και στη σημερινή ενημέρωση, που συχνά φτάνει σε μικρά κομμάτια: ένα απόσπασμα, έναν τίτλο, ένα reel. Βλέπουμε πόσες κοινοποιήσεις έχει μια πληροφορία, όχι πόσοι έλεγξαν αν στηρίζεται. Και τα θέματα που εμφανίζονται συχνά μπορεί να επηρεάζουν ποια θεωρούμε σημαντικά. Ας εξετάσουμε υπό ποιες προϋποθέσεις δικαιολογείται ένας ισχυρισμός.",
+  "instruction": "Επίλεξε ένα φαινόμενο και μία αρχή, με όποια σειρά θέλεις. Μπορεί να υπάρχουν περισσότερες από μία ουσιαστικές συνδέσεις.",
+  "end": "Οι καιροί αλλάζουν. Η τεχνολογία εξελίσσεται. Τα ερωτήματα παραμένουν.",
+  "nodes": {
+    "A": [
+      "Το απόσπασμα",
+      "Ένα σύντομο απόσπασμα, ένας τίτλος ή ένα reel παρουσιάζει μόνο ένα μέρος του ευρύτερου υλικού. Τα συμφραζόμενα συχνά δεν φτάνουν μαζί του.",
+      "12 δευτερόλεπτα από 48 λεπτά",
+      "Αποσπασματικότητα"
+    ],
+    "B": [
+      "Πολλές αναδημοσιεύσεις",
+      "Πολλές αναρτήσεις μπορεί να βασίζονται στην ίδια πηγή. Ο αριθμός τους δεν μετρά κατ' ανάγκη ανεξάρτητες επιβεβαιώσεις.",
+      "12 αναρτήσεις · 1 αρχική πηγή",
+      "Αναπαραγωγή και ανεξαρτησία"
+    ],
+    "C": [
+      "Κοινοποιήσεις και απήχηση",
+      "Βλέπουμε πόσες κοινοποιήσεις έχει μια πληροφορία. Δεν γνωρίζουμε από τον αριθμό αυτό πόσοι εξέτασαν τη θεμελίωσή της.",
+      "40.000 κοινοποιήσεις · Αριθμός ελέγχων: άγνωστος",
+      "Κοινωνική επιβεβαίωση / πληροφοριακοί καταρράκτες (ως πιθανοί μηχανισμοί, όχι διάγνωση)"
+    ],
+    "D": [
+      "Τι εμφανίζεται συχνά",
+      "Ποια θέματα εμφανίζονται συχνά και ποια σπάνια μπορεί να επηρεάζει ποια θεωρούμε σημαντικά.",
+      "Θέμα 1: 30 εμφανίσεις · Θέμα 2: 2 εμφανίσεις (ενδεικτική ροή)",
+      "Επιλεκτική προβολή (agenda-setting)"
+    ]
+  },
+  "principles": {
+    "P1": [
+      "Έλεγχος του μέσου και των συνθηκών",
+      "Ένα μέσο μπορεί να αλλάζει όσα φαίνονται. Ρωτάμε από ποιο μέσο και υπό ποιες συνθήκες προέκυψε η εικόνα.",
+      "Θυμήσου τον επίγειο στόχο και τις δοκιμές του τηλεσκοπίου στο Εργαστήριο."
+    ],
+    "P2": [
+      "Ανεξάρτητη επιβεβαίωση",
+      "Η συμφωνία ανεξάρτητων, κατάλληλων παρατηρήσεων ή πηγών μπορεί να ενισχύσει έναν ισχυρισμό. Η επανάληψη από μόνη της δεν αρκεί.",
+      "Θυμήσου τη σύγκριση των δύο παρατηρητών και τι δεν μπορούσε να ελέγξει η συμφωνία τους."
+    ],
+    "P3": [
+      "Επάρκεια και όρια των τεκμηρίων",
+      "Ένα στοιχείο στηρίζει μόνο όσα καλύπτει. Ρωτάμε τι δείχνει, τι δεν δείχνει και αν υπάρχουν άλλες συμβατές εξηγήσεις.",
+      "Θυμήσου γιατί χρειάστηκαν περισσότερες νύχτες παρατήρησης και ποιο ήταν το όριο της πρόβλεψής σου."
+    ],
+    "P4": [
+      "Παρατήρηση, προσδοκίες και πλαίσιο",
+      "Αυτό που προσέχουμε και πώς το ερμηνεύουμε μπορεί να επηρεάζεται από τις προσδοκίες και το πλαίσιο.",
+      "Θυμήσου πώς η επιλογή πλαισίου αναφοράς άλλαξε την ανάγνωση των καταγραφών στο Tabula Motus."
+    ]
+  },
+  "pairs": {
+    "A-P1": [
+      "Κ",
+      "Ο τρόπος επιλογής και παρουσίασης του υλικού περιορίζει όσα φτάνουν στον θεατή. Η εξέταση ολόκληρου του υλικού μπορεί να αλλάξει την ερμηνεία.",
+      "Δεν ξέρουμε αν το απόσπασμα παραμορφώνει κάτι, ώσπου να εξετάσουμε και το υπόλοιπο."
+    ],
+    "A-P3": [
+      "Κ",
+      "Τα 12 δευτερόλεπτα στηρίζουν μόνο όσα καταγράφονται σε αυτά. Ένα συμπέρασμα που υπερβαίνει το διαθέσιμο απόσπασμα χρειάζεται επιπλέον στοιχεία.",
+      "Το υπόλοιπο υλικό μπορεί να ενισχύει ή να αλλάζει την αρχική ερμηνεία."
+    ],
+    "A-P4": [
+      "Σ",
+      "Χωρίς τα συμφραζόμενα, η ίδια δήλωση μπορεί να διαβαστεί με περισσότερους από έναν τρόπους.",
+      "Δεν ξέρουμε ποια ερμηνεία δικαιολογείται καλύτερα χωρίς το ευρύτερο πλαίσιο."
+    ],
+    "B-P1": [
+      "Σ",
+      "Πολλές αναρτήσεις μπορεί να κληρονομούν τους ίδιους περιορισμούς της κοινής πηγής.",
+      "Δεν ξέρουμε αν υπάρχει συγκεκριμένος περιορισμός ή τι θα έδειχνε μια ανεξάρτητη καταγραφή."
+    ],
+    "B-P2": [
+      "Κ",
+      "Δώδεκα αναρτήσεις που αναπαράγουν μία αρχική πηγή δεν αποτελούν δώδεκα ανεξάρτητες επιβεβαιώσεις.",
+      "Δεν ξέρουμε αν η πηγή είναι ακριβής ή αν οι χρήστες την εξέτασαν."
+    ],
+    "B-P3": [
+      "Σ",
+      "Ο αριθμός των αναρτήσεων μας πληροφορεί για την αναπαραγωγή, όχι για την επάρκεια της αρχικής πηγής.",
+      "Δεν γνωρίζουμε τι τεκμηριώνει η ίδια η πηγή ή αν υπάρχουν πρόσθετα στοιχεία."
+    ],
+    "B-P4": [
+      "Σ",
+      "Αν οι αναδημοσιεύσεις γίνονται με κοινές προσδοκίες ή ερμηνείες, η συμφωνία τους μπορεί να είναι λιγότερο ανεξάρτητη από όσο φαίνεται.",
+      "Τα διαθέσιμα στοιχεία δεν αποκαλύπτουν τι περίμενε ή σκεφτόταν ο κάθε χρήστης."
+    ],
+    "C-P2": [
+      "Σ",
+      "Ακόμη κι αν 50 άνθρωποι επαναλάβουν ανεξάρτητα έναν ισχυρισμό, δεν γνωρίζουμε αν οι 50 εξέτασαν τη θεμελίωσή του. Η ανεξαρτησία δεν ταυτίζεται με τον έλεγχο.",
+      "Δεν ξέρουμε πόσοι έλεγξαν τον ισχυρισμό."
+    ],
+    "C-P3": [
+      "Κ",
+      "Ο αριθμός των κοινοποιήσεων δείχνει πόσο διαδόθηκε μια πληροφορία, όχι πόσο καλά στηρίζεται.",
+      "Δεν γνωρίζουμε ούτε ότι έγινε έλεγχος ούτε ότι δεν έγινε. Ο αριθμός των ελέγχων παραμένει άγνωστος."
+    ],
+    "C-P4": [
+      "Κ",
+      "Ένας πιθανός λόγος διάδοσης είναι ότι οι χρήστες επηρεάζονται από τις επιλογές των προηγουμένων ή από κοινές προσδοκίες.",
+      "Η μεγάλη απήχηση από μόνη της δεν αρκεί για να δείξει ότι υπάρχουν κοινές προσδοκίες ή πληροφοριακός καταρράκτης."
+    ],
+    "D-P1": [
+      "Σ",
+      "Ο τρόπος επιλογής και ταξινόμησης του περιεχομένου μιας ροής μπορεί να επηρεάζει τι γίνεται ορατό.",
+      "Δεν ξέρουμε από τη συχνότητα προβολής πώς έγινε η επιλογή ή αν υπήρχε συγκεκριμένη πρόθεση."
+    ],
+    "D-P3": [
+      "Σ",
+      "Η διαθέσιμη ροή είναι μέρος του ευρύτερου πληροφοριακού πεδίου. Μια εικόνα που σχηματίζεται από αυτό το μέρος έχει όρια.",
+      "Δεν γνωρίζουμε τι λείπει ή αν το ορατό μέρος είναι αντιπροσωπευτικό."
+    ],
+    "D-P4": [
+      "Κ",
+      "Τα θέματα που προβάλλονται συχνότερα μπορεί να επηρεάζουν ποια αντιλαμβανόμαστε ως σημαντικά. Εδώ μεταφέρουμε αναλογικά τη σημασία του πλαισίου.",
+      "Δεν συμπεραίνουμε ότι η επίδραση είναι ίδια για όλους ή ότι η επιλογή γίνεται σκόπιμα."
+    ],
+    "A-P2": [
+      "—",
+      "Η σύγκριση του αποσπάσματος με ολόκληρο το ίδιο υλικό αποκαθιστά συμφραζόμενα, δεν προσφέρει από μόνη της ανεξάρτητη επιβεβαίωση. Τι δεύτερη πηγή θα αναζητούσες;"
+    ],
+    "C-P1": [
+      "—",
+      "Ο αριθμός των κοινοποιήσεων δεν μας δείχνει πώς καταγράφηκε ή παρουσιάστηκε ο ισχυρισμός. Θα χρειαζόμασταν το ίδιο το υλικό για να εξετάσουμε το μέσο."
+    ],
+    "D-P2": [
+      "—",
+      "Η συχνότητα προβολής θεμάτων δεν μας λέει αν οι πηγές τους είναι ανεξάρτητες. Για αυτόν τον έλεγχο θα χρειαζόμασταν στοιχεία προέλευσης."
+    ]
+  },
+  "terms": [
+    [
+      "Κοινωνική επιβεβαίωση (social proof)",
+      "Οι επιλογές ή οι αντιδράσεις των άλλων μπορεί να γίνουν ένδειξη με βάση την οποία κρίνουμε κι εμείς κάτι."
+    ],
+    [
+      "Πληροφοριακός καταρράκτης (information cascade)",
+      "Όταν διαδοχικά άνθρωποι ακολουθούν τις επιλογές των προηγουμένων, παραμερίζοντας τη δική τους πληροφορία, μπορεί να σχηματιστεί πληροφοριακός καταρράκτης."
+    ],
+    [
+      "Επιλεκτική προβολή θεμάτων (agenda-setting)",
+      "Η συχνότητα και η έμφαση με την οποία εμφανίζονται θέματα μπορεί να επηρεάζουν τη σημασία που τους αποδίδουμε."
+    ]
+  ]
+};
+
+/* DEV-11 · temporary view of the existing Codex. */
+setup.Constellation=(function(){
+ 'use strict';
+ const T=setup.ConstellationText,C=setup.Codex,h=setup.UI.h,svg=setup.UI.svg;
+ const ids=Object.keys(T.nodes),principles=Object.keys(T.principles);
+ const valid=k=>Object.prototype.hasOwnProperty.call(T.pairs,k)&&T.pairs[k][0]!=='—';
+ const allowed=()=>C.did('a_c1_completed')||(C.did('a_c1_debate_calibrate')&&setup.Discovery.ready());
+ const saved=()=>State.variables.codex.cases.case1.constellation;
+ function visit(){
+   if(!allowed())return null;
+   const old=saved()||{},opened=[...new Set((Array.isArray(old.opened)?old.opened:[]).filter(valid))];
+   const state={opened,shown:old.shown===true,closed:old.closed===true&&old.shown===true,
+     focus:opened.includes(old.focus)||ids.includes(old.focus)||principles.includes(old.focus)?old.focus:''};
+   const persist=()=>{
+     State.variables.codex.cases.case1.constellation={...state,opened:state.opened.slice()};
+     setup.persist.sync();
+   };
+   C.logActivity('case1','a_c1_modern','Σύγχρονη εφαρμογή','Άνοιξες τον Αστερισμό της Γνώσης.');
+   function pair(key){
+     if(!Object.prototype.hasOwnProperty.call(T.pairs,key))return;
+     state.closed=false;
+     if(valid(key)&&!state.opened.includes(key))state.opened.push(key);
+     state.focus=valid(key)?key:'';
+     persist();return key;
+   }
+   function pick(key){
+     const isNode=ids.includes(key);
+     if(!isNode&&!principles.includes(key))return;
+     const other=state.closed?'':state.focus;
+     if(isNode&&principles.includes(other))return pair(key+'-'+other);
+     if(!isNode&&ids.includes(other))return pair(other+'-'+key);
+     state.closed=false;state.focus=key;persist();return key;
+   }
+   function finish(){
+     state.shown=state.closed=true;
+     if(!C.did('a_c1_completed')){
+       C.logActivity('case1','a_c1_modern_check','Σύγχρονη εφαρμογή','Έκλεισες τη σύνθεση του Αστερισμού της Γνώσης.');
+       C.logActivity('case1','a_c1_completed','Codex','Ολοκλήρωσες τον Φάκελο Ι.');
+       if(!C.hasTool('tool_galileo_calibration'))C.grantTool('tool_galileo_calibration');
+       try{if(setup.AudioDirector)setup.AudioDirector.route(State.passage)}catch(e){}
+     }
+     persist();
+   }
+   function reopen(){state.closed=false;persist()}
+   const complete=()=>ids.every(id=>state.opened.some(k=>k[0]===id));
+   return {state,pick,pair,finish,reopen,complete,persist};
+ }
+ function append(p,e){p.appendChild(e);return e}
+ function el(p,t,c,s){return append(p,h(t,c,s))}
+ function shape(p,t,a){return append(p,svg(t,a))}
+ function button(p,c,s,f){const b=el(p,'button',c,s);b.type='button';b.onclick=f;return b}
+ const press=(b,v)=>b.setAttribute('aria-pressed',String(v));
+ const gold='#f5d28f',ice='#9fddd9',milk='#fff2ca';
+ function dot(p,cx,cy,r,fill,opacity=1){return shape(p,'circle',{cx,cy,r,fill,opacity})}
+ function line(p,d,stroke=gold,opacity=1,width=1,dash='none'){
+   return shape(p,'path',{d,stroke,opacity,fill:'none','stroke-width':width,'stroke-linecap':'round','stroke-dasharray':dash})
+ }
+ function ring(p,cx,cy,r,stroke,opacity,dash='none'){
+   return shape(p,'circle',{cx,cy,r,stroke,opacity,fill:'none','stroke-dasharray':dash})
+ }
+ function diagram(host,id,lit){
+   const a=shape(host,'svg',{viewBox:'0 0 144 66',class:'ec11-glyph','aria-hidden':'true',focusable:'false'});
+   if(id==='A'){
+     line(a,'M6 33H138',ice,lit ? .72:.29);
+     for(let i=0;i<33;i++){
+       let x=8+i*4,l=i%4?3:7;
+       line(a,'M'+x+' '+(33-l)+'v'+2*l,ice,lit ? .52:.16);
+     }
+     if(lit){
+       line(a,'M6 22V12H53M69 12H138V22M6 44V54H53M69 54H138V44',ice,.84);
+       line(a,'M53 8V58M69 8V58',gold,.57,.8,'1 3');
+     }
+     shape(a,'rect',{x:58,y:23,width:6,height:20,rx:2,fill:gold});
+     dot(a,61,33,13,gold,.12);dot(a,61,33,2,milk);
+   }else if(id==='B'){
+     for(let i=0;i<12;i++){
+       const x=11+i*11,y=lit?12+(i%2)*6:26+Math.sin(i*1.83)*11;
+       if(lit)line(a,'M'+x+' '+y+' Q'+x+' 39 72 55',ice,.7,1.35,'0.5 3.1');
+       dot(a,x,y,5,ice,.13);dot(a,x,y,2.4,milk);
+     }
+     if(lit){dot(a,72,55,10,gold,.14);ring(a,72,55,7,gold,.76);dot(a,72,55,3.8,gold)}
+   }else if(id==='C'){
+     let cx=lit?40:72;
+     for(let i=0;i<104;i++){
+       let r=Math.sqrt(i)*2.8,t=i*2.39996;
+       dot(a,cx+1.24*r*Math.cos(t),33+r*Math.sin(t),.8+(i%5)*.24,i%4?gold:milk,.38+(i%6)*.11);
+     }
+     if(lit){
+       ring(a,112,33,22,ice,.88,'117 22');
+       const t=shape(a,'text',{x:112,y:43,'text-anchor':'middle',fill:ice,'font-size':32});t.textContent='?';
+     }
+   }else{
+     if(lit){
+       shape(a,'ellipse',{cx:72,cy:33,rx:70,ry:30,fill:'none',stroke:ice,opacity:.65,'stroke-dasharray':'1 4'});
+       for(let x of [15,129]){let t=shape(a,'text',{x,y:39,fill:ice,'text-anchor':'middle','font-size':18});t.textContent='?'}
+     }
+     for(let i=0;i<30;i++)dot(a,36+(i%10)*8,17+Math.floor(i/10)*8,2.5,gold,.94);
+     for(let x of [67,77])shape(a,'rect',{x:x-2.7,y:45,width:5.4,height:5.4,transform:'rotate(45 '+x+' 48)',fill:ice});
+   }
+   return a
+ }
+ function emblem(host,i){
+   const a=shape(host,'svg',{viewBox:'0 0 48 48','aria-hidden':'true'});
+   ring(a,24,24,21,gold,.44,'1 3');
+   if(i===0){ring(a,24,24,12,ice,.7);line(a,'M24 5V43M5 24H43');dot(a,24,24,3,gold)}
+   if(i===1){[17,31].forEach(x=>{ring(a,x,24,11,x===17?ice:gold,.96);dot(a,x,24,2,gold)})}
+   if(i===2){line(a,'M14 11H9V37H14M34 11H39V37H34');[17,24,31].forEach(x=>dot(a,x,24,1.7,ice))}
+   if(i===3){line(a,'M7 24Q24 1 41 24Q24 47 7 24Z');ring(a,24,24,7,ice,.95);dot(a,24,24,2,ice)}
+ }
+ const short=['12″ / 48′','12 αναρτήσεις','40.000','30 · 2'];
+ const initialData=['12 δευτερόλεπτα από 48 λεπτά','12 αναρτήσεις','40.000 κοινοποιήσεις','Θέμα 1: 30 εμφανίσεις · Θέμα 2: 2 εμφανίσεις (ενδεικτική ροή)'];
+ const caption=['Απόσπασμα 12″ · Το υπόλοιπο υλικό παραμένει άγνωστο.','','','Λοιπές πληροφορίες: άγνωστες'];
+ function scene(){
+   const model=visit(),root=h('section','ec11');root.lang='el';
+   if(!model)return root;
+   const s=model.state;
+   let current=s.focus;
+   const header=el(root,'header','ec11-heading');
+   el(header,'small','ec11-kicker','ΝΟΗΤΙΚΟΣ CODEX · ΓΑΛΙΛΑΙΟΣ');
+   el(header,'h2',null,'Ο Αστερισμός της Γνώσης');
+   const info=el(header,'details','ec11-info');
+   el(info,'summary',null,'Πληροφορίες');el(info,'p',null,T.intro);info.open=!saved()&&!s.closed;
+   const instruction=el(header,'p','ec11-hint',T.instruction);
+   const main=el(root,'div','ec11-field');
+   const disc=el(main,'div','ec11-disc');
+   disc.setAttribute('role','group');disc.setAttribute('aria-label','Φαινόμενα');
+   const original=setup.Motion.synthesis();
+   const orbit=shape(disc,'svg',{viewBox:'0 0 400 388',class:'ec11-orbit','aria-hidden':'true'});
+   for(const cls of ['.ec-orbital-frame','.ec-motion-orbit']){
+     let layer=original.querySelector(cls).cloneNode(true);layer.removeAttribute('class');append(orbit,layer)
+   }
+   const fading=shape(orbit,'g',{class:'ec11-echo'});
+   Array.from(original.querySelectorAll('.ec-syn-node')).slice(0,4).forEach(n=>append(fading,n.querySelector('.ec-node-jewel').cloneNode(true)));
+   const prism=el(disc,'div','ec11-prism');
+   prism.setAttribute('role','img');prism.setAttribute('aria-label','Πρίσμα του Γαλιλαίου');
+   const crystal=shape(prism,'svg',{viewBox:'150 17 100 100','aria-hidden':'true'});
+   [32,40,47].forEach((r,i)=>ring(crystal,200,67,r,i===1?ice:gold,.68-i*.14,i===0?'none':'1 3'));
+   append(crystal,original.querySelector('.ec-node-jewel').cloneNode(true));
+   const controls={},ports={};
+   ids.forEach((id,i)=>{
+     const lens=setup.Motion.lenses[i],btn=button(disc,'ec11-node ec11-'+id,null,()=>select(id));
+     btn.style.left=lens.x/4+'%';btn.style.top=lens.y/3.88+'%';
+     controls[id]=btn;
+     ports[id]=el(btn,'span','ec11-port');
+     el(btn,'span','ec11-name',T.nodes[id][0]);
+     el(btn,'small','ec11-number',short[i]);
+   });
+   const rail=el(main,'div','ec11-rail');rail.setAttribute('role','group');rail.setAttribute('aria-label','Αρχές');
+   el(rail,'span','ec11-kicker','ΑΡΧΕΣ');
+   principles.forEach((id,i)=>{
+     const btn=button(rail,'ec11-law',null,()=>select(id));
+     controls[id]=btn;ports[id]=el(btn,'span','ec11-seal');emblem(ports[id],i);
+     el(btn,'span',null,T.principles[id][0]);
+   });
+   const web=shape(main,'svg',{class:'ec11-web','aria-hidden':'true',focusable:'false'});
+   const notice=el(root,'p','ec11-note','Οι αριθμοί των διαγραμμάτων είναι ενδεικτικοί.');
+   const panel=el(root,'div','ec11-panel');
+   panel.setAttribute('aria-live','polite');panel.setAttribute('aria-atomic','true');
+   const history=el(root,'details','ec11-history');
+   el(history,'summary',null,'Επανεξέταση συνδέσεων');
+   const record=el(history,'div','ec11-list');
+   const foot=el(root,'nav','ec11-actions');
+   const synth=button(foot,'ec11-primary','Σύνθεση',()=>{
+     if(s.closed){model.reopen();current=s.focus}
+     else{model.finish();current='';history.open=false;info.open=false}
+     paint(true);showPanel();
+   });
+   button(foot,'ec11-back','Επιστροφή στον Νοητικό Codex',()=>Engine.play('Mind_Codex'));
+   const atlas=button(foot,'ec11-back','Αναθεωρημένος Άτλαντας',()=>Engine.play('Case1_Atlas'));
+   const hub=button(foot,'ec11-back','Επιστροφή στο Κεντρικό Αρχείο',()=>Engine.play('Hub'));
+   function showPanel(){
+     if(!root.isConnected)return;
+     const r=panel.getBoundingClientRect();
+     if(r.bottom>window.innerHeight||r.top<0)panel.scrollIntoView({block:'nearest',behavior:'instant'})
+   }
+   function select(id){
+     current=model.pick(id);info.open=false;history.open=false;
+     paint(true);
+     if(T.pairs[current])showPanel();
+   }
+   function explain(){
+     panel.replaceChildren();
+     if(s.closed){el(panel,'p','ec11-axiom',T.end);return}
+     if(!current){el(panel,'p','ec11-prompt','Φαινόμενο  ◇  Πρίσμα του Γαλιλαίου  ◇  Αρχή');return}
+     const [a,p]=current.split('-'),key=ids.includes(a)?a:null,law=key?p:a;
+     const node=T.nodes[key],pr=T.principles[law],pair=T.pairs[current];
+     const lit=s.opened.some(k=>k[0]===key);
+     if(node){
+       const fig=el(panel,'div','ec11-example');
+       diagram(fig,key,lit);
+       el(fig,'strong',null,lit?node[2]:initialData[ids.indexOf(key)]);
+       if(lit&&caption[ids.indexOf(key)])el(fig,'span',null,caption[ids.indexOf(key)]);
+       if(key==='A')el(fig,'small',null,'Σχηματική απεικόνιση');
+     }
+     const copy=el(panel,'div','ec11-copy');
+     el(copy,'h3',null,[node&&node[0],pr&&pr[0]].filter(Boolean).join(' · '));
+     if(!pair)el(copy,'p',null,(node||pr)[1]);
+     else if(pair[0]==='—')el(copy,'p',null,pair[1]);
+     else{
+       ['Τι δείχνει','Τι μένει ανοιχτό'].forEach((t,i)=>{
+         const item=el(copy,'p');el(item,'strong',null,t);el(item,'span',null,pair[i+1])
+       });
+     }
+     if(pr){
+       const more=el(copy,'details','ec11-more');el(more,'summary',null,pair?'Περισσότερα · Φάκελος Ι':'Υπενθύμιση από τον Φάκελο Ι');
+       if(pair){
+         if(valid(current)){
+           el(more,'strong',null,node[3]);
+           const terms=key==='C'?T.terms.slice(0,2):key==='D'?T.terms.slice(2):[];
+           terms.forEach(([term,descr])=>{let par=el(more,'p');el(par,'strong',null,term);el(par,'span',null,descr)});
+         }
+         el(more,'p',null,node[1]);el(more,'p',null,pr[1])
+       }
+       el(more,'p',null,pr[2]);
+       button(more,'ec11-back','Στη Βιβλιοθήκη →',()=>Engine.play('Case1_Scriptorium'));
+     }
+   }
+   function threads(pulse){
+     if(!root.isConnected)return;
+     const region=main.getBoundingClientRect();
+     if(!region.width||!region.height)return;
+     web.setAttribute('viewBox','0 0 '+region.width+' '+region.height);web.replaceChildren();
+     function xy(e){let r=e.getBoundingClientRect();return [r.left-region.left+r.width/2,r.top-region.top+r.height/2]}
+     const center=xy(prism);
+     const paths=s.opened.filter(k=>k!==current||s.closed);
+     if(!s.closed&&T.pairs[current])paths.push(current);
+     paths.forEach(k=>{
+       const [a,p]=k.split('-'),start=xy(ports[p]),end=xy(ports[a]);
+       const strong=T.pairs[k][0]==='Κ',real=valid(k),active=current===k&&!s.closed;
+       if(!real&&!pulse)return;
+       const color=real?(strong?gold:ice):'#ddd7bf';
+       const bend=(ids.indexOf(a)-1.5)*7,split=(principles.indexOf(p)-1.5)*6;
+       let [x,y]=center,[sx,sy]=start,[ex,ey]=end;
+       let dx=ex-x,dy=ey-y,L=Math.hypot(dx,dy)||1;
+       const d='M'+sx+' '+sy+' C'+(sx*.7+x*.3)+' '+(sy+bend)+' '+(x+(sx-x)*.35)+' '+(y+bend+Math.sign(sy-y)*14)+' '+x+' '+y+' Q'+((x+ex)/2-dy*split/L)+' '+((y+ey)/2+dx*split/L)+' '+ex+' '+ey;
+       const group=shape(web,'g',{class:!real?'ec11-faint':active?'ec11-hot':'ec11-trace',opacity:active?1:s.closed ? .77:.38});
+       line(group,d,color,.24,strong ? .8:.55);
+       line(group,d,color,.9,strong?2.1:1.55,strong?'0.2 5.3 0.6 7':'0.2 4.5');
+       if(real&&pulse&&(active||s.closed)){
+         const grain=line(group,d,milk,1,3,'0.5 9');
+         grain.setAttribute('class','ec11-grains');
+         const head=line(group,d,milk,1,3.8,'0.01 0.99');head.setAttribute('pathLength','1');
+         head.setAttribute('class','ec11-current');
+       }
+     })
+   }
+   function paint(pulse){
+     root.classList.toggle('is-closed',s.closed);
+     const ready=model.complete();
+     root.classList.toggle('is-complete',s.closed&&ready);
+     synth.classList.toggle('is-ready',!s.closed&&ready);
+     synth.textContent=s.closed?'Επανεξέταση':'Σύνθεση';
+     atlas.hidden=hub.hidden=!C.did('a_c1_completed');
+     instruction.hidden=notice.hidden=info.hidden=s.closed;
+     const focus=s.closed?[]:current.split('-');
+     for(const [id,b] of Object.entries(controls)){
+       press(b,focus.includes(id));
+       const lit=s.opened.some(key=>key.split('-').includes(id));
+       b.classList.toggle('is-lit',lit);
+       if(ids.includes(id)){
+         ports[id].replaceChildren();diagram(ports[id],id,lit);
+         b.querySelector('small').textContent=lit?['12″ / 48′','12 → 1','40.000 · ?','30 · 2 · ?'][ids.indexOf(id)]:short[ids.indexOf(id)];
+       }
+     }
+     const flash=pulse&&valid(current)&&!s.closed;
+     history.hidden=!s.opened.length||s.closed;record.replaceChildren();
+     s.opened.forEach(k=>{
+       let [a,p]=k.split('-');
+       const link=button(record,'ec11-link',T.nodes[a][0]+' · '+T.principles[p][0],()=>{
+         current=model.pair(k);history.open=false;info.open=false;paint(true);panel.tabIndex=-1;panel.focus({preventScroll:true});showPanel()
+       });
+       press(link,current===k)
+     });
+     explain();threads(pulse);
+     if(flash)panel.firstElementChild.classList.add('ec11-unfold');
+   }
+   paint(false);
+   requestAnimationFrame(()=>{
+     if(!root.isConnected)return;
+     threads(false);
+     if(typeof ResizeObserver==='undefined')return;
+     const resize=new ResizeObserver(()=>threads(false));
+     resize.observe(main);resize.observe(disc);resize.observe(rail);
+     jQuery(document).one(':passageinit',()=>resize.disconnect());
+   });
+   return root
+ }
+ let prior=null;
+ function entry(){
+   const b=h('button','ec11-entry','Ο Αστερισμός της Γνώσης');
+   b.type='button';
+   b.onclick=()=>{
+     const mind=b.closest('.mind-codex');
+     prior=Array.from(mind.querySelectorAll('.ec-syn-choice'),e=>e.getAttribute('aria-pressed')==='true');
+     Engine.play('Case1_Modern')
+   };
+   return b
+ }
+ function after(){
+   const last=Array.from(document.querySelectorAll('#passages .passage')).pop();
+   if(!last)return;
+   if(State.passage==='Mind_Codex'&&prior){
+     last.querySelectorAll('.ec-syn-choice').forEach((btn,i)=>{
+       if(!btn.disabled&&typeof prior[i]==='boolean'&&prior[i]!== (btn.getAttribute('aria-pressed')==='true'))btn.click()
+     });prior=null;
+   }
+   if(State.passage==='Case1_Scriptorium'&&saved()&&allowed()){
+     const tabs=last.querySelector('.station-tabs');
+     if(tabs&&!tabs.querySelector('.ec11-entry'))button(tabs,'ec11-entry','Επιστροφή στον Αστερισμό',()=>Engine.play('Case1_Modern'))
+   }
+ }
+ jQuery(document).on(':passagedisplay',after);
+ Macro.add('ep11scene',{handler:function(){this.output.appendChild(scene())}});
+ Macro.add('ep11entry',{handler:function(){if(allowed())this.output.appendChild(entry())}});
+ return {visit,allowed,scene};
+}());
+
 /* Increment 6d: local audio, independent of research state. No external streaming. */
 setup.AudioDirector = (function () {
   'use strict';
@@ -5558,6 +6123,7 @@ setup.AudioDirector = (function () {
     if(/^(Library_|Case1_(Library|Prism|Illustratio|Scriptorium))/.test(p))return {music:'discovery',ambient:null};
     if(/^Case1_(Tower|Night)/.test(p))return {music:'emergent',ambient:'wind'};
     if(/^Case1_(Table|Calibrate|Medici|Hypothesis)/.test(p))return {music:'emergent',ambient:'workshop'};
+    if(p==='Case1_Modern'&&setup.Codex&&setup.Codex.did('a_c1_completed'))return {music:'discovery',ambient:null};
     if(/^Case1_(Modern|Mod_)/.test(p))return {music:null,ambient:null};
     if(/^Case1_(Debate|Authority|Naive)/.test(p))return {music:'emergent',ambient:'library'};
     return {music:'sanctuary',ambient:null};
@@ -5997,115 +6563,13 @@ setup.persist = (function () {
 &lt;div class=&quot;codex-box&quot;&gt;Η συζήτηση θα γίνει όταν η έρευνά σου έχει αποκτήσει βάθος. [[Επιστροφή στο Γραφείο-&gt;Case1_Desk]]&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 </tw-passagedata><tw-passagedata pid="15" name="Case1_Modern" tags="" position="1075,1025" size="100,100">&lt;&lt;if setup.Codex.did(&quot;a_c1_debate_calibrate&quot;) and setup.Discovery.ready()&gt;&gt;
-&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_modern&quot;, &quot;Σύγχρονη εφαρμογή&quot;, &quot;Άνοιξες την ομαδική συνομιλία του 2026 με το βίντεο από το TikTok.&quot;)&gt;&gt;
-&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Επιστροφή στο Σήμερα: Ο Νέος «Φακός»&lt;/div&gt;
-
-&lt;div class=&quot;codex-box&quot;&gt;
-&lt;strong&gt;Έτος 2026 — Ομαδική συνομιλία της τάξης.&lt;/strong&gt;
-
-Μόλις έπεσε ένα βίντεο 14 δευτερολέπτων από το TikTok που έχει ήδη 90.000 προβολές. Ένας πολύ αγαπητός διεθνής αθλητής φαίνεται σε μια συνέντευξη να λέει κάτι εξωφρενικά προσβλητικό για τους θαυμαστές του.
-
-Η ομαδική παίρνει φωτιά μέσα σε δύο λεπτά:
-//«Τέλος το follow! Το είδαμε με τα ίδια μας τα μάτια στο βίντεο — ακούγεται πεντακάθαρα τι λέει. Κάντε το όλοι story!»//
-
-
-&lt;/div&gt;
-
-&lt;strong&gt;Πώς αντιδράς;&lt;/strong&gt;
-
-&lt;div class=&quot;codex-btn&quot;&gt;[[«Το ανεβάζω story αμέσως — το βίντεο είναι καθαρό, δεν γίνεται να είναι ψέμα ό,τι βλέπουμε μπροστά μας.»-&gt;Case1_Mod_Naive]]&lt;/div&gt;
-&lt;div class=&quot;codex-btn&quot;&gt;[[«Πλέον τα πάντα στο ίντερνετ είναι AI και ψέματα. Δεν πιστεύω κανένα βίντεο, ό,τι κι αν δείχνει.»-&gt;Case1_Mod_Cynic]]&lt;/div&gt;
-&lt;div class=&quot;codex-btn&quot;&gt;[[«Πριν το κοινοποιήσω, ελέγχω τον “φακό”: ψάχνω το πλήρες αμοντάριστο βίντεο, ποιος λογαριασμός το ανέβασε και αν το επιβεβαιώνει ανεξάρτητη πηγή.»-&gt;Case1_End]]&lt;/div&gt;
-
-&lt;div class=&quot;ec-research-nav&quot; aria-label=&quot;Επιστροφή στην έρευνα&quot;&gt;[[Γραφείο-&gt;Case1_Desk]] [[Πειράματα-&gt;Case1_Table]] [[Βιβλιοθήκη-&gt;Case1_Library]] [[Κεντρικό αρχείο-&gt;Hub]]&lt;/div&gt;
-
+&lt;&lt;ep11scene&gt;&gt;
 &lt;&lt;else&gt;&gt;
 &lt;div class=&quot;codex-box&quot;&gt;Η ιστορική υπόθεση παραμένει ανοιχτή. [[Επιστροφή στο Γραφείο-&gt;Case1_Desk]]&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
-</tw-passagedata><tw-passagedata pid="16" name="Case1_Mod_Naive" tags="" position="950,1150" size="100,100">&lt;&lt;if setup.Codex.did(&quot;a_c1_debate_calibrate&quot;) and setup.Discovery.ready()&gt;&gt;
-&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_modern_naive&quot;, &quot;Σύγχρονη εφαρμογή&quot;, &quot;Ανέβασες το βίντεο ως story χωρίς να ελέγξεις την προέλευσή του.&quot;)&gt;&gt;
-&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Η Παγίδα της Οθόνης (Αφελής Εμπειρισμός)&lt;/div&gt;
-
-&lt;div class=&quot;codex-box&quot;&gt;
-Το ανεβάζεις story με ένα αγανακτισμένο σχόλιο. Μέσα σε δέκα λεπτά έχει ήδη 30 reactions και 6 συμμαθητές σου το ξαναμοιράζονται.
-
-Δύο ώρες αργότερα, βγαίνει το πλήρες βίντεο της συνέντευξης: η φράση ήταν &lt;strong&gt;κομμένη από ένα αστείο&lt;/strong&gt; που έλεγε ο αθλητής (και το κλιπ του TikTok είχε ελαφρώς αλλοιωμένο ήχο από AI για να ακούγεται πιο επιθετικό). Τώρα αναγκάζεσαι να κατεβάσεις το story και να γράψεις απολογία στην ομαδική.
-&lt;/div&gt;
-
-&lt;div class=&quot;codex-box ec-caution&quot;&gt;
-&lt;strong&gt;🔍 Γνωστική Συνέπεια:&lt;/strong&gt; Έπεσες στην ίδια ακριβώς παγίδα που έστησε ο Cremonini το 1610. Το &lt;em&gt;«το είδα στο βίντεο, άρα ισχύει»&lt;/em&gt; είναι ο σύγχρονος &lt;strong&gt;αφελής εμπειρισμός&lt;/strong&gt;: η οθόνη του κινητού είναι ένας «φακός» που κόβει, μοντάρει και μπορεί να παραμορφώσει την πραγματικότητα αν δεν τον ελέγξεις.
-&lt;/div&gt;
-
-&lt;div class=&quot;codex-btn&quot;&gt;[[↩️ Επιστροφή στην ομαδική: Δοκίμασε άλλη προσέγγιση-&gt;Case1_Modern]]&lt;/div&gt;
-
-&lt;div class=&quot;ec-research-nav&quot; aria-label=&quot;Επιστροφή στην έρευνα&quot;&gt;[[Γραφείο-&gt;Case1_Desk]] [[Πειράματα-&gt;Case1_Table]] [[Βιβλιοθήκη-&gt;Case1_Library]] [[Κεντρικό αρχείο-&gt;Hub]]&lt;/div&gt;
-
-&lt;&lt;else&gt;&gt;
-&lt;div class=&quot;codex-box&quot;&gt;Η ιστορική υπόθεση παραμένει ανοιχτή. [[Επιστροφή στο Γραφείο-&gt;Case1_Desk]]&lt;/div&gt;
-&lt;&lt;/if&gt;&gt;
-</tw-passagedata><tw-passagedata pid="17" name="Case1_Mod_Cynic" tags="" position="1075,1150" size="100,100">&lt;&lt;if setup.Codex.did(&quot;a_c1_debate_calibrate&quot;) and setup.Discovery.ready()&gt;&gt;
-&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_modern_cynic&quot;, &quot;Σύγχρονη εφαρμογή&quot;, &quot;Απέρριψες το βίντεο χωρίς να ελέγξεις την προέλευσή του.&quot;)&gt;&gt;
-&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Η Παγίδα του Κυνισμού (Ο Σύγχρονος Cremonini)&lt;/div&gt;
-
-&lt;div class=&quot;codex-box&quot;&gt;
-Γράφεις στην ομαδική: &lt;em&gt;«Χαλαρώστε, όλα AI και ψέματα είναι πια, δεν πιστεύω τίποτα»&lt;/em&gt;.
-
-Στην αρχή ακούγεται «ψαγμένο» — μέχρι που ένας συμμαθητής σου απαντά:
-//«Δηλαδή αν αύριο βγει ένα πραγματικό βίντεο από πέντε διαφορετικές κάμερες για ένα σοβαρό γεγονός, θα λες πάλι “όλα ψέματα είναι”; Τότε δεν κρίνεις τίποτα, απλώς κλείνεις τα μάτια!»//
-
-Έχει δίκιο. Το να απορρίπτεις τα πάντα χωρίς έλεγχο δεν σε κάνει πιο έξυπνο· σε αφήνει εξίσου τυφλό με εκείνον που πιστεύει τα πάντα.
-&lt;/div&gt;
-
-&lt;div class=&quot;codex-box ec-caution&quot;&gt;
-&lt;strong&gt;🔍 Γνωστική Συνέπεια:&lt;/strong&gt; Έγινες ο σύγχρονος Cesare Cremonini. Το ότι ένα όργανο (ένας φακός το 1610 ή μια οθόνη σήμερα) &lt;em&gt;μπορεί&lt;/em&gt; να παραμορφώσει την πραγματικότητα δεν σημαίνει ότι πρέπει να το πετάξουμε — σημαίνει ότι πρέπει να το &lt;strong&gt;ελέγχουμε και να το βαθμονομούμε&lt;/strong&gt;.
-&lt;/div&gt;
-
-&lt;div class=&quot;codex-btn&quot;&gt;[[↩️ Επιστροφή στην ομαδική: Δοκίμασε άλλη προσέγγιση-&gt;Case1_Modern]]&lt;/div&gt;
-
-&lt;div class=&quot;ec-research-nav&quot; aria-label=&quot;Επιστροφή στην έρευνα&quot;&gt;[[Γραφείο-&gt;Case1_Desk]] [[Πειράματα-&gt;Case1_Table]] [[Βιβλιοθήκη-&gt;Case1_Library]] [[Κεντρικό αρχείο-&gt;Hub]]&lt;/div&gt;
-
-&lt;&lt;else&gt;&gt;
-&lt;div class=&quot;codex-box&quot;&gt;Η ιστορική υπόθεση παραμένει ανοιχτή. [[Επιστροφή στο Γραφείο-&gt;Case1_Desk]]&lt;/div&gt;
-&lt;&lt;/if&gt;&gt;
-</tw-passagedata><tw-passagedata pid="18" name="Case1_End" tags="" position="1200,1150" size="100,100">&lt;&lt;if setup.Codex.did(&quot;a_c1_debate_calibrate&quot;) and setup.Discovery.ready()&gt;&gt;
-&lt;&lt;set _firstCompletion = not setup.Codex.did(&quot;a_c1_completed&quot;)&gt;&gt;
-&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_modern_check&quot;, &quot;Σύγχρονη εφαρμογή&quot;, &quot;Έλεγξες την προέλευση του βίντεο και βρήκες το πλήρες, αμοντάριστο υλικό.&quot;)&gt;&gt;
-&lt;&lt;run setup.Codex.logActivity(&quot;case1&quot;, &quot;a_c1_completed&quot;, &quot;Codex&quot;, &quot;Ολοκλήρωσες τον Φάκελο Ι.&quot;)&gt;&gt;
-&lt;&lt;run setup.Codex.grantTool(&quot;tool_galileo_calibration&quot;)&gt;&gt;
-
-&lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.5em; margin-bottom: 8px;&quot;&gt;Φάκελος I Ολοκληρώθηκε: Το Μάθημα του Γαλιλαίου&lt;/div&gt;
-
-&lt;div class=&quot;codex-box&quot;&gt;
-Πριν πατήσεις «κοινοποίηση», κάνεις ό,τι έκανε ο Γαλιλαίος στην Πάδοβα: &lt;strong&gt;ελέγχεις τον ίδιο τον φακό&lt;/strong&gt;.
-
-Βλέπεις ότι το βίντεο ανέβηκε από έναν ανώνυμο λογαριασμό που φτιάχτηκε χθες. Μέσα σε δύο λεπτά βρίσκεις το πλήρες, αμοντάριστο βίντεο της συνέντευξης στο επίσημο κανάλι της διοργάνωσης: η φράση ήταν &lt;strong&gt;κομμένη από ένα αστείο&lt;/strong&gt; και ο ήχος στο κλιπ του TikTok είχε αλλοιωθεί με AI.
-
-Στέλνεις το αυθεντικό link στην ομαδική. Το κύμα παραπληροφόρησης σταματά πριν καν εξαπλωθεί.
-&lt;/div&gt;
-
-&lt;div class=&quot;codex-box ec-insight&quot;&gt;
-&lt;strong&gt;✅ Ολοκλήρωση Φακέλου I — Απολογισμός:&lt;/strong&gt;
-&lt;&lt;if not (setup.Codex.did(&quot;a_c1_modern_naive&quot;) or setup.Codex.did(&quot;a_c1_modern_cynic&quot;))&gt;&gt;
-  Εφάρμοσες αμέσως τη μέθοδο ελέγχου του μέσου στο παρόν.
-&lt;&lt;else&gt;&gt;
-  Διόρθωσες πορεία και έλεγξες την πηγή πριν κοινοποιήσεις.
-&lt;&lt;/if&gt;&gt;
-&lt;br&gt;&lt;br&gt;
-&lt;strong&gt;Το Κλειδί του Φακέλου (1610 → 2026):&lt;/strong&gt; Είτε κοιτάζεις μέσα από ένα μπρούντζινο τηλεσκόπιο είτε μέσα από την οθόνη ενός κινητού, η παρατήρηση δεν είναι ποτέ «γυμνή». Η κριτική σκέψη δεν σημαίνει ούτε τυφλή πίστη στα μάτια μας ούτε απόλυτο κυνισμό — σημαίνει &lt;strong&gt;έλεγχο και βαθμονόμηση του μέσου&lt;/strong&gt;.
-&lt;/div&gt;
-
-&lt;&lt;prismrevelation &quot;completed&quot; _firstCompletion&gt;&gt;
-&lt;div class=&quot;cognitive-hub&quot;&gt;[[Επιστροφή στον Άτλαντα: η αναθεωρημένη εικόνα-&gt;Case1_Atlas]]&lt;/div&gt;
-
-&lt;div class=&quot;cognitive-hub&quot;&gt;[[Δες το πρίσμα στον νοητικό Codex-&gt;Mind_Codex]]&lt;/div&gt;
-
-&lt;div class=&quot;codex-btn&quot;&gt;[[🏛️ Επιστροφή στο Κεντρικό Αρχείο (Hub)-&gt;Hub]]&lt;/div&gt;
-
-&lt;div class=&quot;ec-research-nav&quot; aria-label=&quot;Επιστροφή στην έρευνα&quot;&gt;[[Γραφείο-&gt;Case1_Desk]] [[Πειράματα-&gt;Case1_Table]] [[Αντιπαράθεση-&gt;Case1_Debate]] [[Χάρτης αβεβαιότητας-&gt;Case1_Calibrate]] [[Βιβλιοθήκη-&gt;Case1_Library]] [[Κεντρικό αρχείο-&gt;Hub]]&lt;/div&gt;
-
-&lt;&lt;else&gt;&gt;
-&lt;div class=&quot;codex-box&quot;&gt;Η ιστορική υπόθεση παραμένει ανοιχτή. [[Επιστροφή στο Γραφείο-&gt;Case1_Desk]]&lt;/div&gt;
-&lt;&lt;/if&gt;&gt;
+</tw-passagedata><tw-passagedata pid="16" name="Case1_Mod_Naive" tags="" position="950,1150" size="100,100">&lt;&lt;include &quot;Case1_Modern&quot;&gt;&gt;
+</tw-passagedata><tw-passagedata pid="17" name="Case1_Mod_Cynic" tags="" position="1075,1150" size="100,100">&lt;&lt;include &quot;Case1_Modern&quot;&gt;&gt;
+</tw-passagedata><tw-passagedata pid="18" name="Case1_End" tags="" position="1200,1150" size="100,100">&lt;&lt;include &quot;Case1_Modern&quot;&gt;&gt;
 </tw-passagedata><tw-passagedata pid="19" name="Case1_Hypothesis" tags="" position="825,775" size="100,100">&lt;&lt;if setup.Discovery.hypothesisOpen()&gt;&gt;
 &lt;&lt;set $codex.nav.returnTo = &quot;Case1_Desk&quot;&gt;&gt;
 &lt;&lt;nobr&gt;&gt;
@@ -6322,7 +6786,7 @@ setup.persist = (function () {
 &lt;&lt;else&gt;&gt;
 &lt;div class=&quot;codex-box&quot;&gt;Η έρευνα αρχίζει στον ουράνιο άτλαντα. [[Επιστροφή στον Άτλαντα-&gt;Case1_Atlas]]&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
-</tw-passagedata><tw-passagedata pid="30" name="Mind_Codex" tags="" position="950,400" size="100,100">&lt;&lt;nobr&gt;&gt;&lt;section @class=&quot;&#39;cognitive mind-codex &#39; + (setup.Codex.did(&#39;a_c1_completed&#39;) ? &#39;mind-completed&#39; : (setup.Codex.hasTool(&#39;tool_galileo_calibration&#39;) ? &#39;mind-tool&#39; : &#39;&#39;))&quot;&gt;&lt;div class=&quot;cognitive-kicker&quot;&gt;ARCHITECTURA MENTIS&lt;/div&gt;&lt;h2&gt;Ο νοητικός Codex&lt;/h2&gt;&lt;p&gt;Δεν είναι συλλογή αντικειμένων. Είναι οι τρόποι με τους οποίους μαθαίνεις να διερευνάς την πραγματικότητα.&lt;/p&gt;&lt;&lt;epistemicsynthesis&gt;&gt;&lt;&lt;c1mindmap &quot;open&quot;&gt;&gt;&lt;div class=&quot;mind-entries&quot;&gt;&lt;article&gt;&lt;span&gt;I · GALILEO&lt;/span&gt;&lt;strong&gt;Παρατήρηση και μέσο&lt;/strong&gt;&lt;&lt;if setup.Codex.did(&#39;a_c1_completed&#39;)&gt;&gt;&lt;p&gt;Ο φάκελος ολοκληρώθηκε. Μπορείς να επανεξετάσεις τα ευρήματά σου.&lt;/p&gt;&lt;&lt;elseif setup.Codex.hasTool(&#39;tool_galileo_calibration&#39;)&gt;&gt;&lt;p&gt;Το εργαλείο «Έλεγχος του μέσου» αποκτήθηκε. Η έρευνα συνεχίζεται.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;p&gt;Πώς ξεχωρίζεις αυτό που παρατηρείς από αυτό που πραγματικά συμβαίνει;&lt;/p&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if setup.Instruments.started()&gt;&gt;[[Επιστροφή στην έρευνα-&gt;Case1_Desk]]&lt;&lt;else&gt;&gt;[[Άνοιξε τον φάκελο-&gt;Case1_Atlas]]&lt;&lt;/if&gt;&gt;&lt;/article&gt;&lt;article&gt;&lt;span&gt;II · HUME&lt;/span&gt;&lt;strong&gt;Επαγωγή και αιτιότητα&lt;/strong&gt;&lt;p&gt;Τι δικαιολογεί μια προσδοκία;&lt;/p&gt;&lt;small&gt;Υπό ανάπτυξη&lt;/small&gt;&lt;/article&gt;&lt;article&gt;&lt;span&gt;III · POPPER&lt;/span&gt;&lt;strong&gt;Διαψευσιμότητα&lt;/strong&gt;&lt;p&gt;Τι θα μπορούσε να ανατρέψει μια υπόθεση;&lt;/p&gt;&lt;small&gt;Υπό ανάπτυξη&lt;/small&gt;&lt;/article&gt;&lt;article&gt;&lt;span&gt;IV · KUHN&lt;/span&gt;&lt;strong&gt;Παραδείγματα&lt;/strong&gt;&lt;p&gt;Πώς επηρεάζει ένα θεωρητικό πλαίσιο την έρευνα;&lt;/p&gt;&lt;small&gt;Υπό ανάπτυξη&lt;/small&gt;&lt;/article&gt;&lt;/div&gt;&lt;p class=&quot;mind-note&quot;&gt;Οι φάκελοι δεν αποτελούν βαθμίδες ή βαθμολογία. Οι καταστάσεις απεικονίζουν μόνο την πορεία της έρευνας.&lt;/p&gt;[[Επιστροφή στο Κεντρικό Αρχείο-&gt;Hub]]&lt;/section&gt;&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="31" name="Case1_Concordantia" tags="" position="1050,250" size="100,100">&lt;&lt;if setup.Instruments.revealed()&gt;&gt;
+</tw-passagedata><tw-passagedata pid="30" name="Mind_Codex" tags="" position="950,400" size="100,100">&lt;&lt;nobr&gt;&gt;&lt;section @class=&quot;&#39;cognitive mind-codex &#39; + (setup.Codex.did(&#39;a_c1_completed&#39;) ? &#39;mind-completed&#39; : (setup.Codex.hasTool(&#39;tool_galileo_calibration&#39;) ? &#39;mind-tool&#39; : &#39;&#39;))&quot;&gt;&lt;div class=&quot;cognitive-kicker&quot;&gt;ARCHITECTURA MENTIS&lt;/div&gt;&lt;h2&gt;Ο νοητικός Codex&lt;/h2&gt;&lt;p&gt;Δεν είναι συλλογή αντικειμένων. Είναι οι τρόποι με τους οποίους μαθαίνεις να διερευνάς την πραγματικότητα.&lt;/p&gt;&lt;&lt;ep11entry&gt;&gt;&lt;&lt;epistemicsynthesis&gt;&gt;&lt;&lt;c1mindmap &quot;open&quot;&gt;&gt;&lt;div class=&quot;mind-entries&quot;&gt;&lt;article&gt;&lt;span&gt;I · GALILEO&lt;/span&gt;&lt;strong&gt;Παρατήρηση και μέσο&lt;/strong&gt;&lt;&lt;if setup.Codex.did(&#39;a_c1_completed&#39;)&gt;&gt;&lt;p&gt;Ο φάκελος ολοκληρώθηκε. Μπορείς να επανεξετάσεις τα ευρήματά σου.&lt;/p&gt;&lt;&lt;elseif setup.Codex.hasTool(&#39;tool_galileo_calibration&#39;)&gt;&gt;&lt;p&gt;Το εργαλείο «Έλεγχος του μέσου» αποκτήθηκε. Η έρευνα συνεχίζεται.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;p&gt;Πώς ξεχωρίζεις αυτό που παρατηρείς από αυτό που πραγματικά συμβαίνει;&lt;/p&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if setup.Instruments.started()&gt;&gt;[[Επιστροφή στην έρευνα-&gt;Case1_Desk]]&lt;&lt;else&gt;&gt;[[Άνοιξε τον φάκελο-&gt;Case1_Atlas]]&lt;&lt;/if&gt;&gt;&lt;/article&gt;&lt;article&gt;&lt;span&gt;II · HUME&lt;/span&gt;&lt;strong&gt;Επαγωγή και αιτιότητα&lt;/strong&gt;&lt;p&gt;Τι δικαιολογεί μια προσδοκία;&lt;/p&gt;&lt;small&gt;Υπό ανάπτυξη&lt;/small&gt;&lt;/article&gt;&lt;article&gt;&lt;span&gt;III · POPPER&lt;/span&gt;&lt;strong&gt;Διαψευσιμότητα&lt;/strong&gt;&lt;p&gt;Τι θα μπορούσε να ανατρέψει μια υπόθεση;&lt;/p&gt;&lt;small&gt;Υπό ανάπτυξη&lt;/small&gt;&lt;/article&gt;&lt;article&gt;&lt;span&gt;IV · KUHN&lt;/span&gt;&lt;strong&gt;Παραδείγματα&lt;/strong&gt;&lt;p&gt;Πώς επηρεάζει ένα θεωρητικό πλαίσιο την έρευνα;&lt;/p&gt;&lt;small&gt;Υπό ανάπτυξη&lt;/small&gt;&lt;/article&gt;&lt;/div&gt;&lt;p class=&quot;mind-note&quot;&gt;Οι φάκελοι δεν αποτελούν βαθμίδες ή βαθμολογία. Οι καταστάσεις απεικονίζουν μόνο την πορεία της έρευνας.&lt;/p&gt;[[Επιστροφή στο Κεντρικό Αρχείο-&gt;Hub]]&lt;/section&gt;&lt;&lt;/nobr&gt;&gt;</tw-passagedata><tw-passagedata pid="31" name="Case1_Concordantia" tags="" position="1050,250" size="100,100">&lt;&lt;if setup.Instruments.revealed()&gt;&gt;
 &lt;&lt;set $codex.nav.returnTo = &quot;Case1_Desk&quot;&gt;&gt;
 &lt;&lt;nobr&gt;&gt;&lt;div class=&quot;station-nav&quot;&gt;&lt;div class=&quot;station-tabs&quot;&gt;[[Άτλας-&gt;Case1_Atlas]]&lt;span class=&quot;station-active&quot;&gt;Οι δύο καταγραφές&lt;/span&gt;[[Κεντρικό Αρχείο-&gt;Hub]]&lt;&lt;if setup.Instruments.started()&gt;&gt;[[Γραφείο-&gt;Case1_Desk]]&lt;&lt;/if&gt;&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;&lt;c1instrument &quot;concord&quot;&gt;&gt;&lt;&lt;c1thread &quot;Case1_Concordantia&quot;&gt;&gt;&lt;&lt;/nobr&gt;&gt;

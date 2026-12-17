@@ -11,6 +11,7 @@ setup.AudioDirector = (function () {
     if(/^(Library_|Case1_(Library|Prism|Illustratio|Scriptorium))/.test(p))return {music:'discovery',ambient:null};
     if(/^Case1_(Tower|Night)/.test(p))return {music:'emergent',ambient:'wind'};
     if(/^Case1_(Table|Calibrate|Medici|Hypothesis)/.test(p))return {music:'emergent',ambient:'workshop'};
+    if(p==='Case1_Modern'&&setup.Codex&&setup.Codex.did('a_c1_completed'))return {music:'discovery',ambient:null};
     if(/^Case1_(Modern|Mod_)/.test(p))return {music:null,ambient:null};
     if(/^Case1_(Debate|Authority|Naive)/.test(p))return {music:'emergent',ambient:'library'};
     return {music:'sanctuary',ambient:null};
