@@ -115,6 +115,8 @@ setup.Constellation=(function(){
    if(!model)return root;
    const s=model.state;
    let current=s.focus;
+   const top=el(root,'nav','ep111-top');
+   button(top,'ep111-return','← Πίσω στον Νοητικό Codex',()=>Engine.play('Mind_Codex'));
    const header=el(root,'header','ec11-heading');
    el(header,'small','ec11-kicker','ΝΟΗΤΙΚΟΣ CODEX · ΓΑΛΙΛΑΙΟΣ');
    el(header,'h2',null,'Ο Αστερισμός της Γνώσης');
@@ -160,7 +162,7 @@ setup.Constellation=(function(){
    el(history,'summary',null,'Επανεξέταση συνδέσεων');
    const record=el(history,'div','ec11-list');
    const foot=el(root,'nav','ec11-actions');
-   const synth=button(foot,'ec11-primary','Σύνθεση',()=>{
+   const synth=button(top,'ec11-primary','Σύνθεση',()=>{
      if(s.closed){model.reopen();current=s.focus}
      else{model.finish();current='';history.open=false;info.open=false}
      paint(true);showPanel();
@@ -168,6 +170,48 @@ setup.Constellation=(function(){
    button(foot,'ec11-back','Επιστροφή στον Νοητικό Codex',()=>Engine.play('Mind_Codex'));
    const atlas=button(foot,'ec11-back','Αναθεωρημένος Άτλαντας',()=>Engine.play('Case1_Atlas'));
    const hub=button(foot,'ec11-back','Επιστροφή στο Κεντρικό Αρχείο',()=>Engine.play('Hub'));
+   const survey=el(foot,'a','ep111-survey','Αξιολόγηση εμπειρίας · 5 λεπτά');
+   survey.href='https://docs.google.com/forms/d/e/1FAIpQLScmkYAmChJRAM-GZIBXMMk9WKUkf-d7zWMHYTJR_3552fTcyA/viewform?usp=publish-editor';survey.target='_blank';survey.rel='noopener noreferrer';
+   const motion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+   let launch=-1,flight=0,follow=0,visible=true;
+   function cancelFlight(){
+     if(flight)cancelAnimationFrame(flight);flight=0;
+   }
+   function glow(group,curve,color){
+     if(!curve.getTotalLength)return;
+     const length=curve.getTotalLength();if(!length)return;
+     const at=t=>curve.getPointAtLength(length*t);
+     // A short, tapered string also communicates direction in the static view.
+     const markers=[.28,.84].map(t=>{
+       const p=at(t),q=at(t-.012),g=shape(group,'g',{class:'ep111-marker',transform:'translate('+p.x+' '+p.y+') rotate('+Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI+')'});
+       dot(g,-10,0,1.05,color);dot(g,-5,0,1.65,color);
+       line(g,'M-1 -3L3 0L-1 3',milk,1,1.6);return g
+     });
+     if(!motion||motion.matches||launch<0||!visible||document.hidden)return;
+     const dots=Array.from({length:8},(_,i)=>dot(group,0,0,i===0?3.5:2.55-i*.22,i<2?milk:color,0));
+     const aura=dot(group,0,0,8,color,0);
+     function tick(now){
+       flight=0;
+       if(!root.isConnected||!visible||document.hidden||motion.matches)return;
+       const elapsed=Math.max(0,now-launch);
+       const first=elapsed<1500;
+       const head=first?elapsed/1320:((elapsed-1500)%8500)/5900;
+       const fade=first?1:.5;
+       dots.concat(aura).forEach((e,i)=>{
+         const halo=i===dots.length,t=head-(halo?0:i)*Math.min(.018,6/length);
+         if(t<0||t>1||(!first&&i>=4)){e.setAttribute('opacity',0);return}
+         const p=at(t);e.setAttribute('cx',p.x);e.setAttribute('cy',p.y);
+         e.setAttribute('opacity',halo ? .18:fade*(1-i*.09));
+       });
+       flight=requestAnimationFrame(tick);
+     }
+     flight=requestAnimationFrame(tick);
+   }
+   function revealText(){
+     if(!motion||motion.matches||!valid(current))return showPanel();
+     const y=window.scrollY;
+     follow=setTimeout(()=>{if(root.isConnected&&Math.abs(window.scrollY-y)<6)showPanel()},1440);
+   }
    function showPanel(){
      if(!root.isConnected)return;
      const r=panel.getBoundingClientRect();
@@ -176,7 +220,7 @@ setup.Constellation=(function(){
    function select(id){
      current=model.pick(id);info.open=false;history.open=false;
      paint(true);
-     if(T.pairs[current])showPanel();
+     if(T.pairs[current])revealText();
    }
    function explain(){
      panel.replaceChildren();
@@ -216,6 +260,7 @@ setup.Constellation=(function(){
      }
    }
    function threads(pulse){
+     cancelFlight();
      if(!root.isConnected)return;
      const region=main.getBoundingClientRect();
      if(!region.width||!region.height)return;
@@ -235,8 +280,9 @@ setup.Constellation=(function(){
        const d='M'+sx+' '+sy+' C'+(sx*.7+x*.3)+' '+(sy+bend)+' '+(x+(sx-x)*.35)+' '+(y+bend+Math.sign(sy-y)*14)+' '+x+' '+y+' Q'+((x+ex)/2-dy*split/L)+' '+((y+ey)/2+dx*split/L)+' '+ex+' '+ey;
        const group=shape(web,'g',{class:!real?'ec11-faint':active?'ec11-hot':'ec11-trace',opacity:active?1:s.closed ? .77:.38});
        line(group,d,color,.24,strong ? .8:.55);
-       line(group,d,color,.9,strong?2.1:1.55,strong?'0.2 5.3 0.6 7':'0.2 4.5');
-       if(real&&pulse&&(active||s.closed)){
+       const trace=line(group,d,color,.9,strong?2.1:1.55,strong?'0.2 5.3 0.6 7':'0.2 4.5');
+       if(real&&active)glow(group,trace,color);
+       if(real&&pulse&&s.closed){
          const grain=line(group,d,milk,1,3,'0.5 9');
          grain.setAttribute('class','ec11-grains');
          const head=line(group,d,milk,1,3.8,'0.01 0.99');head.setAttribute('pathLength','1');
@@ -250,6 +296,7 @@ setup.Constellation=(function(){
      root.classList.toggle('is-complete',s.closed&&ready);
      synth.classList.toggle('is-ready',!s.closed&&ready);
      synth.textContent=s.closed?'Επανεξέταση':'Σύνθεση';
+     survey.hidden=!s.closed;
      atlas.hidden=hub.hidden=!C.did('a_c1_completed');
      instruction.hidden=notice.hidden=info.hidden=s.closed;
      const focus=s.closed?[]:current.split('-');
@@ -267,10 +314,12 @@ setup.Constellation=(function(){
      s.opened.forEach(k=>{
        let [a,p]=k.split('-');
        const link=button(record,'ec11-link',T.nodes[a][0]+' · '+T.principles[p][0],()=>{
-         current=model.pair(k);history.open=false;info.open=false;paint(true);panel.tabIndex=-1;panel.focus({preventScroll:true});showPanel()
+         current=model.pair(k);history.open=false;info.open=false;paint(true);panel.tabIndex=-1;panel.focus({preventScroll:true});revealText()
        });
        press(link,current===k)
      });
+     if(follow)clearTimeout(follow);
+     launch=pulse&&!s.closed&&valid(current)&&motion&&!motion.matches?performance.now():-1;
      explain();threads(pulse);
      if(flash)panel.firstElementChild.classList.add('ec11-unfold');
    }
@@ -281,17 +330,31 @@ setup.Constellation=(function(){
      if(typeof ResizeObserver==='undefined')return;
      const resize=new ResizeObserver(()=>threads(false));
      resize.observe(main);resize.observe(disc);resize.observe(rail);
-     jQuery(document).one(':passageinit',()=>resize.disconnect());
+     const refresh=()=>threads(false);
+     const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+       const next=entries[0].isIntersecting;
+       if(next!==visible){visible=next;refresh()}
+     });
+     if(observer)observer.observe(main);
+     if(motion&&motion.addEventListener)motion.addEventListener('change',refresh);
+     if(document.addEventListener)document.addEventListener('visibilitychange',refresh);
+     jQuery(document).one(':passageinit',()=>{
+       resize.disconnect();if(observer)observer.disconnect();
+       if(motion&&motion.removeEventListener)motion.removeEventListener('change',refresh);
+       if(document.removeEventListener)document.removeEventListener('visibilitychange',refresh);
+       cancelFlight();if(follow)clearTimeout(follow)
+     });
    });
    return root
  }
  let prior=null;
- function entry(){
-   const b=h('button','ec11-entry','Ο Αστερισμός της Γνώσης');
+ function entry(modal){
+   const b=h('button','ec11-entry','Σύγχρονη Εφαρμογή · Αστερισμός της Γνώσης');
    b.type='button';
    b.onclick=()=>{
-     const mind=b.closest('.mind-codex');
+     const mind=b.closest(modal?'.ec-mind-shell':'.mind-codex');
      prior=Array.from(mind.querySelectorAll('.ec-syn-choice'),e=>e.getAttribute('aria-pressed')==='true');
+     if(modal)Dialog.close();
      Engine.play('Case1_Modern')
    };
    return b
@@ -312,5 +375,5 @@ setup.Constellation=(function(){
  jQuery(document).on(':passagedisplay',after);
  Macro.add('ep11scene',{handler:function(){this.output.appendChild(scene())}});
  Macro.add('ep11entry',{handler:function(){if(allowed())this.output.appendChild(entry())}});
- return {visit,allowed,scene};
+ return {visit,allowed,scene,entry};
 }());

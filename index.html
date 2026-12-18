@@ -1447,8 +1447,8 @@ body{background-image:radial-gradient(ellipse at 55% 22%,#241d1480,#0c0b09ed 88%
 @media(prefers-reduced-motion:no-preference){
  .ec11 .ec11-echo{animation:ec11-recede .58s ease-out both}
  .ec11 .ec11-node .ec11-port,.ec11 .ec11-law .ec11-seal{animation:ec11-rise .55s ease-out both}
- .ec11 .ec11-grains{animation:ec11-drift .82s ease-out both}
- .ec11 .ec11-current{animation:ec11-flight .74s ease-in-out both}
+ .ec11 .ec11-grains{animation:ec11-drift 1.32s ease-out both}
+ .ec11 .ec11-current{animation:ec11-flight 1.32s ease-in-out both}
  .ec11 .ec11-faint{animation:ec11-quiet .76s both}
  .ec11 .ec11-unfold,.ec11 .ec11-unfold+.ec11-copy{animation:ec11-rise .38s .44s ease-out both}
  .ec11.is-closed .ec11-prism svg{animation:ec11-breathe 1.5s ease-in-out}
@@ -1458,6 +1458,58 @@ body{background-image:radial-gradient(ellipse at 55% 22%,#241d1480,#0c0b09ed 88%
 @keyframes ec11-drift{0%{opacity:0;stroke-dashoffset:24}40%{opacity:.76}100%{opacity:0;stroke-dashoffset:-26}}
 @keyframes ec11-flight{0%{opacity:0;stroke-dashoffset:0}15%,84%{opacity:1}100%{opacity:0;stroke-dashoffset:-.99}}
 @keyframes ec11-quiet{0%,100%{opacity:0}35%{opacity:.46}}
+
+/* DEV-11.1 · same controls in the Codex and its sidebar dialog */
+#ui-bar .ep111-survey,.ec11 .ep111-survey{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:normal .94rem/1.35 Georgia,serif;color:#ccded6;text-decoration:underline;text-underline-offset:.25em;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#ui-bar .ep111-survey:hover,.ec11 .ep111-survey:hover{color:#ffe1a0}
+#ui-dialog-body .ec-mind-shell button.ec11-entry{display:block;width:100%;margin:0 auto .8rem;background:transparent;color:#f0d398;border:1px solid #c9ab6655;min-height:44px;padding:.6rem;white-space:normal;font:normal 1rem/1.35 Georgia,serif}
+.ep111-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0 0 .45rem}
+.passage .ec11 .ep111-return{color:#c6dfd8;padding-inline:.15rem;text-decoration:underline;text-underline-offset:.23em}
+.ec11 .ec11-web{pointer-events:none}
+.ec11 .ep111-marker{filter:drop-shadow(0 0 2px #e4dfa4)}
+.ec11 .ec11-hot{filter:drop-shadow(0 0 3px #f6e7abbd)}
+@media(min-width:1000px) and (min-height:900px){
+ .ec11 .ec11-disc{max-width:min(53vh,548px)}
+ .ec11 .ec11-info p{line-height:1.45}
+ .ec11 .ec11-heading h2{margin:.15rem auto}
+ .ec11 .ec11-field{padding:.2rem 0}
+ .ec11 .ec11-heading{padding-bottom:.35rem}
+}
+@media(min-width:1000px) and (max-height:899px){
+ .ec11 .ec11-disc{max-width:clamp(398px,58vh,510px)}
+ .ec11 .ec11-heading h2{font-size:1.68rem;margin:.13rem auto}
+ .ec11 .ec11-field{padding:.2rem 0}
+}
+@container ep11 (max-width:430px){
+ .ep111-top{justify-content:center}
+ .ep111-top button{width:100%}
+}
+.ec-synthesis .ep111-frame{position:relative;max-width:390px;margin:6px auto;isolation:isolate}
+.ec-synthesis .ep111-frame .ec-syn-art{width:100%;max-width:100%!important;height:auto;display:block;margin:0}
+@media(max-width:720px){.ec-synthesis .ep111-frame{max-width:310px}}
+:is(.passage,#ui-dialog-body) .ec-synthesis button.ep111-center{
+ position:absolute;z-index:3;transform:translate(-50%,-50%);width:24%;aspect-ratio:1;min-width:44px;min-height:44px;border-radius:50%;border:1px solid #f5d49070;background:transparent;margin:0;padding:0;box-shadow:none;cursor:pointer
+}
+:is(.passage,#ui-dialog-body) .ec-synthesis button.ep111-center:disabled{opacity:0;pointer-events:none}
+:is(.passage,#ui-dialog-body) .ec-synthesis button.ep111-action{display:block;position:relative;margin:0 auto .5rem;min-height:44px;width:100%;max-width:100%;font:normal .96rem/1.4 Georgia,serif;white-space:normal;overflow-wrap:anywhere;background:transparent;color:#ecd697;padding:.45rem .25rem;border:none;box-shadow:none;cursor:pointer;text-decoration:underline;text-underline-offset:.24em}
+:is(.passage,#ui-dialog-body) .ep111-ready button.ep111-center{box-shadow:0 0 16px #f4c57859,inset 0 0 15px #e3c0783b;border-color:#efcf90}
+:is(.passage,#ui-dialog-body) .ec-synthesis button.ep111-center:hover{border-color:#fff1b1;background:#dfb46f12}
+:is(#ui-dialog-body,.passage,#ui-bar) :is(.ep111-action,.ep111-center,.ec11-entry,.ep111-survey):focus-visible{outline:2px solid #fff3bd!important;outline-offset:3px}
+.ep111-projecting .ec-syn-art> :not(.ep111-layer){opacity:.22!important;animation:none!important}
+.ep111-projecting .ec-syn-node[data-lens="0"] .ec-node-jewel{visibility:hidden}
+.ep111-docked .ec-syn-node[data-lens="0"] .ec-node-jewel{filter:drop-shadow(0 0 5px #efc76db3)}
+.ep111-docked .ec-syn-node[data-lens="0"]:not(.is-lit){opacity:.73}
+@media(prefers-reduced-motion:no-preference){
+ .ep111-ready .ec-syn-core{animation:ep111-pulse 3.2s ease-in-out infinite!important}
+}
+@keyframes ep111-pulse{0%,100%{filter:drop-shadow(0 0 2px #e4ba74aa)}50%{filter:drop-shadow(0 0 9px #ffcd75);opacity:.84}}
+@media(prefers-reduced-motion:reduce){
+ .ec11 .ec11-faint{opacity:0}
+ .ec11 .ec11-trace .ec11-current{opacity:.72;stroke-dashoffset:-.75}
+ .ep111-ready .ec-syn-core{animation:none!important;filter:drop-shadow(0 0 5px #d3b063)}
+}
+
+.ep111-frame>.ep112-birth{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transform-origin:center;mask-image:radial-gradient(ellipse closest-side,#000 76%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 76%,transparent 100%)}
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">/* === Πολιτική ιστορικού ===
    Ο παίκτης δεν μπορεί να γυρίσει πίσω (Back/Forward/Undo): μετά τη δήλωση πρόβλεψης και την
    παρατήρηση δεν αλλάζει η αρχική δέσμευση. Το ιστορικό κρατά μόνο την τρέχουσα στιγμή.
@@ -2068,7 +2120,7 @@ setup.Codex = (function () {
     if(focusId){var card=Array.from(root.querySelectorAll('[data-folder-id]')).find(function(x){return x.dataset.folderId===focusId;});if(card){card.classList.add('ec-folder-focus');if(card.tagName==='DETAILS')card.open=true;var p=card.parentElement;while(p&&p!==root){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}card.tabIndex=-1;setTimeout(function(){if(card.isConnected){card.scrollIntoView({block:'nearest'});card.focus({preventScroll:true});}},80);}}
     clearFresh('folder');return root;
   }
-  function panelMind(){var root=h('section','ec-mind-shell');root.appendChild(setup.Motion.synthesis());if(setup.MindKit&&setup.MindKit.mapAvailable())root.appendChild(setup.MindKit.mapPanel({open:true}));if(hasTool('tool_galileo_calibration')){var d=h('details','ec-earned-tools');d.appendChild(h('summary',null,'Κατακτημένο εργαλείο'));d.appendChild(panelTools());root.appendChild(d);}return root;}
+  function panelMind(){var root=h('section','ec-mind-shell');if(setup.Constellation&&setup.Constellation.allowed())root.appendChild(setup.Constellation.entry(true));root.appendChild(setup.Motion.synthesis());if(setup.MindKit&&setup.MindKit.mapAvailable())root.appendChild(setup.MindKit.mapPanel({open:true}));if(hasTool('tool_galileo_calibration')){var d=h('details','ec-earned-tools');d.appendChild(h('summary',null,'Κατακτημένο εργαλείο'));d.appendChild(panelTools());root.appendChild(d);}return root;}
   var PANELS = {
     mind: ['Νοητικός Codex', panelMind],
     folder: ['Φάκελος Υπόθεσης', function(){return panelFolder('evidence');}],
@@ -5441,7 +5493,7 @@ setup.Motion = (function () {
     function refresh(){var n=on.filter(Boolean).length;nodes.forEach(function(g,i){g.classList.toggle('is-lit',on[i]);buttons[i].setAttribute('aria-pressed',String(on[i]));rows[i].hidden=!on[i];});edges.forEach(function(e){e.el.classList.toggle('is-lit',on[e.i]&&on[e.j]);});light.setAttribute('r',3+n*1.35);center.classList.toggle('is-lit',n>0);hint.textContent=n===0?'Επίλεξε τον Γαλιλαίο για να δεις το ερώτημά του.':n===1?'Μία οπτική: ένα ερευνητικό ερώτημα.':'Πολλαπλές οπτικές: συνδύασε τα ερωτήματα, χωρίς να θεωρείς ότι οι απαντήσεις τους συμφωνούν αναγκαστικά.';}
     refresh();return root;
   }
-  function revelation(kind,autoplay){
+  function revelation(kind,autoplay,geometryOnly){
     var root=h('section','ec-revelation'),tool=kind==='tool';
     root.appendChild(h('p','cognitive-kicker',tool?'PRISMA I · INSTRUMENTUM':'PRISMA I · OBSERVATIO'));
     var art=add(root,'svg',{viewBox:'0 0 440 300',class:'ec-reveal-art',role:'img','aria-label':'Γεωμετρική συναρμολόγηση ενός πρίσματος από τέσσερα επίπεδα'});frame(art,220,150,130);
@@ -5460,6 +5512,7 @@ setup.Motion = (function () {
     var gleam=add(art,'g',{class:'ec-reveal-gleam',fill:'none',stroke:'#fff1d6'});
     add(gleam,'path',{d:'M220 51L299 150 220 249 141 150Z M220 51L202 169 220 249 M141 150L202 169 299 150',pathLength:'1','stroke-width':'1.8'});
     add(gleam,'circle',{cx:202,cy:169,r:10,fill:'#fff1d6','fill-opacity':'.18','stroke-width':'.6'});
+    if(geometryOnly)return art;
     var heading=h('h3','ec-reveal-title',tool?'Έλεγχος του μέσου':'Η τέχνη της παρατήρησης');root.appendChild(heading);root.appendChild(h('p','ec-reveal-text',tool?'Ένα εργαλείο σκέψης απέκτησε μορφή. Η έρευνά σου συνεχίζεται.':'Το να βλέπεις και το να γνωρίζεις δεν είναι το ίδιο πράγμα. Η έρευνα ολοκληρώθηκε.'));
     button(root,'Επανάληψη της οπτικοποίησης',function(){replay(root);},'motion-button ec-replay');
     button(root,'Παράλειψη κίνησης',function(){finish(root);},'motion-button ec-skip');
@@ -5477,7 +5530,68 @@ Macro.add('prismrevelation',{handler:function(){this.output.appendChild(setup.Mo
    Isolated sandbox; visual only. Parent sends only play/still. SVG fallback stays available. */
 setup.Birth=(function(){
 'use strict';
-var source="<!doctype html>\n<html lang=\"el\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"theme-color\" content=\"#070d14\">\n<title>Birth of Knowledge · The Episteme Codex<\/title>\n<style>\n*{box-sizing:border-box} :root{color-scheme:dark;--gold:#ddbd80;--ink:#eeece5;--dim:#a1afbb;--mono:Consolas,\"Courier New\",monospace}\nbody{margin:0;color:var(--ink);background:#070d14;font:14px Arial,sans-serif}\nmain{position:relative;isolation:isolate;min-height:460px;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 68% 47%,#122331,#080e16 52%,#06090e 85%)}\ncanvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}\nheader,footer,.scene,.phase{position:absolute;left:5.2%;right:5.2%}\nheader{top:0;height:85px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #aebac526}\n.brand{display:flex;align-items:center;gap:14px;font:12px Georgia,serif;letter-spacing:.23em;text-transform:uppercase}\n.brand svg{width:34px;height:39px;color:var(--gold)}\n.motion,button{color:inherit;background:transparent;border:0;cursor:pointer;font:11px var(--mono);letter-spacing:.06em}\nbutton{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:4px 10px}\nbutton:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:hover{color:#ffe0a6}\n.switch{width:25px;height:14px;border:1px solid #78838b;border-radius:20px;position:relative}.switch:after{content:\"\";position:absolute;top:3px;left:3px;width:6px;height:6px;background:#a0abb3;border-radius:50%}[aria-pressed=true] .switch:after{left:14px;background:var(--gold)}\n.scene{top:28%;pointer-events:none;right:auto}\n.eyebrow,.phasehead,.time{font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase}\n.eyebrow{display:flex;gap:11px;align-items:center;color:var(--gold)}.eyebrow:before{content:\"\";height:1px;width:32px;background:var(--gold)}\nh1{font:normal clamp(42px,6.65vw,100px)/.98 Georgia,\"Times New Roman\",serif;letter-spacing:-.065em;margin:24px 0}\nh1 em{font-weight:normal;color:#e3c698}\n.phase{bottom:110px;right:auto}.phasehead{color:var(--gold)}.phasehead span{color:#8796a2;margin-left:10px}\n.phase p{font:italic 19px/1.5 Georgia,serif;color:#ccced0;margin:10px 0 0}\nfooter{bottom:23px}.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}\n.track{height:2px;background:#adb9c02b}.track i{display:block;width:100%;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}\n.transport{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.time{color:#a5b0ba;letter-spacing:.1em}.time b{font-weight:normal;color:#eee7db}.actions{display:flex;align-items:center;gap:16px}.actions button:last-child{border:1px solid #b6bdc040;border-radius:3px;padding-inline:16px}.actions svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}\n@media(max-width:700px){main{min-height:650px}header{height:66px}.brand{font-size:10px;gap:7px}.brand svg{width:25px}.motion{font-size:10px;letter-spacing:0;padding:4px}.scene{top:14%}h1{font-size:clamp(32px,8vw,56px);margin:14px 0}h1 br{display:none}h1 em:before{content:\" \"}.phase{bottom:114px}.phase p{font-size:16px}.actions{gap:4px}.time{font-size:9px}footer{bottom:18px}}\n@media(max-height:620px) and (min-width:701px){main{min-height:460px}header{height:60px}.scene{top:23%}h1{font-size:57px}.phase{bottom:86px}.phase p{font-size:16px}footer{bottom:6px}}\n<\/style>\n<\/head>\n<body><main>\n<canvas id=\"sky\" role=\"img\" aria-label=\"An orbital study in cyan and gold. Particles connect and four triangular facets meet in a luminous diamond.\"><\/canvas>\n<header><div class=\"brand\"><svg viewBox=\"0 0 36 42\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"M18 2 34 31 18 40 2 31Z M18 2v38M2 31l16-10 16 10M8 20l10 5 10-5\"/><\/svg>The Episteme Codex<\/div><button id=\"motion\" class=\"motion\" aria-pressed=\"false\"><span class=\"switch\"><\/span>Μειωμένη κίνηση<\/button><\/header>\n<section class=\"scene\"><div class=\"eyebrow\">SEQUENCE 01 · ΓΕΝΝΗΣΗ ΤΗΣ ΓΝΩΣΗΣ<\/div><h1>Birth of<br><em>Knowledge<\/em><\/h1><\/section>\n<section class=\"phase\" aria-live=\"polite\" aria-atomic=\"true\"><div class=\"phasehead\" id=\"phase\"><\/div><p id=\"verse\"><\/p><\/section>\n<footer><div class=\"rail\" aria-hidden=\"true\"><div class=\"track\"><i><\/i><\/div><div class=\"track\"><i><\/i><\/div><div class=\"track\"><i><\/i><\/div><div class=\"track\"><i><\/i><\/div><\/div><div class=\"transport\"><div class=\"time\"><b id=\"time\">00:00<\/b> / 00:18<\/div><div class=\"actions\"><button id=\"replay\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 6a5.5 5.5 0 1 1-.2 4M3 2v4h4\"/><\/svg>Επανάληψη<\/button><button id=\"skip\">Παράλειψη<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m5 3 5 5-5 5m7-10v10\"/><\/svg><\/button><\/div><\/div><\/footer>\n<\/main><script>\n\"use strict\";\nconst $=id=>document.getElementById(id),canvas=$(\"sky\"),ctx=canvas.getContext(\"2d\"),tau=2*Math.PI;\nif(!ctx)throw new Error(\"Canvas unavailable\");\nlet seed=41627;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}\nconst clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(x=clamp(x),x*x*(3-2*x)),mix=(a,b,t)=>a+(b-a)*t;\nconst vertices=[[0,-1.17,0],[.83,0,0],[0,1.17,0],[-.83,0,0],[.09,-.04,.64]],faces=[[0,1,4],[1,2,4],[2,3,4],[3,0,4]];\nconst centroid=f=>[0,1,2].map(k=>f.reduce((s,n)=>s+vertices[n][k],0)/3);\nconst dust=Array.from({length:1500},()=>[random(),random(),random(),random()]);\nconst stars=Array.from({length:460},(_,i)=>{const f=faces[i%4],a=random(),b=random()*(1-a);\n const target=[0,1,2].map(k=>vertices[f[0]][k]*a+vertices[f[1]][k]*b+vertices[f[2]][k]*(1-a-b));\n if(i%3===0){const u=random();target.forEach((v,k)=>target[k]=mix(vertices[f[0]][k],vertices[f[1]][k],u))}\n return {target,start:[(random()-.5)*3.65,(random()-.5)*2.65,(random()-.5)*2.8],k:random(),s:random(),phase:random()*tau}});\nconst phases=[[\"Παρατήρηση\",\"Χίλια σημεία, το καθένα μόνο του.\"],[\"Συσχέτιση\",\"Ένα σημείο δίνει νόημα σε ένα άλλο.\"],[\"Σύνθεση\",\"Τέσσερα επίπεδα συγκλίνουν γύρω από μια ιδέα.\"],[\"Κατανόηση\",\"Το μοτίβο γίνεται ένας τρόπος να βλέπεις.\"]];\nconst cuts=[0,4.2,8.6,14.4,18],bars=[...document.querySelectorAll(\".track i\")];\nlet w,h,cx,cy,scale,t=0,last=null,frame=0,phase=-1,reduced=matchMedia(\"(prefers-reduced-motion: reduce)\").matches,override=false;\nconst bg=document.createElement(\"canvas\");\nfunction resize(){const box=canvas.getBoundingClientRect();w=box.width;h=box.height;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);\n cx=w*(w<=700?.50:.674);cy=h*(w<=700?.52:.486);scale=w<=700?Math.min(w*.265,h*.177):Math.min(w*.157,h*.259);\n bg.width=Math.round(w);bg.height=Math.round(h);const b=bg.getContext(\"2d\");\n for(const [x,y,z,q] of dust){const px=x*w,py=y*h;b.fillStyle='rgba(179,204,217,'+(.03+q*.27)+')';b.fillRect(px,py,z*1.35+.3,z*1.35+.3)}\n draw()}\nfunction glow(x,y,r,c,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(.24,'rgba('+c+','+a*.36+')');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}\nfunction line(a,b,color,width=1){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}\nfunction draw(){ctx.clearRect(0,0,w,h);ctx.drawImage(bg,0,0,w,h);const yaw=.36+.57*ease(t/18),pitch=-.19+.26*ease(t/18),sn=Math.sin(yaw),cs=Math.cos(yaw);\n function projectOrbit([x,y,z]){const xx=x*cs+z*sn,zz=z*cs-x*sn,yy=y*Math.cos(pitch)-zz*Math.sin(pitch),depth=y*Math.sin(pitch)+zz*Math.cos(pitch),p=4.8/(4.8-depth);return {x:cx+scale*p*xx,y:cy+scale*p*yy,z:depth,p}}\n // Settle face-on so both diagonals bisect one another in the final frame.\n const settle=1-ease(t/15.5),turn=-.4*settle,tilt=.14*settle;\n function project([x,y,z]){\n   const u=x*Math.cos(turn)+z*Math.sin(turn),v=z*Math.cos(turn)-x*Math.sin(turn);\n   const depth=y*Math.sin(tilt)+v*Math.cos(tilt),p=4.8/(4.8-depth);\n   return {x:cx+scale*p*u,y:cy+scale*p*(y*Math.cos(tilt)-v*Math.sin(tilt)),z:depth,p}\n }\n const warm=\"245,195,114\",cool=\"122,217,231\",white=\"255,239,201\",ink=(c,a)=>'rgba('+c+','+a+')';\n glow(cx,cy,scale*2.35,\"57,107,133\",.16);glow(cx-scale*.29,cy+scale*.12,scale*1.25,\"160,121,67\",.08);\n // Project each inclined orbit so its near and far arcs have different weights.\n for(let ring=0;ring<5;ring++){const radius=[1.54,1.59,1.89,1.43,1.97][ring],incl=[.17,.17,.50,.92,.16][ring],tilt=[-.28,-.28,.17,-.87,-.28][ring];\n function orbit(a,r=radius){const x=r*Math.cos(a),y=r*Math.sin(a)*incl,z=r*Math.sin(a)*.58;\n return projectOrbit([x*Math.cos(tilt)-y*Math.sin(tilt),x*Math.sin(tilt)+y*Math.cos(tilt),z])}\n let prev=orbit(0);for(let n=1;n<=160;n++){const a=tau*n/160,pt=orbit(a);if(ring!==4||n%3===0)line(prev,pt,ink(ring<2?warm:cool,(ring===0?.26:.12)*(.68+.32*Math.sin(a))),.7);\n if(ring===0&&n%2===0)line(pt,orbit(a,radius+(n%10===0?.044:.017)),ink(warm,.38),.8);prev=pt}\n const bead=orbit(.72+ring*1.65+t*.024);glow(bead.x,bead.y,7,ring<2?warm:cool,.3);ctx.fillStyle=ink(ring<2?warm:cool,.8);ctx.fillRect(bead.x-1,bead.y-1,2,2)}\n const sheets=faces.map((f,i)=>{const c=centroid(f),amount=ease((t-7.7-i*.46)/4.85),v=f.map(n=>vertices[n].map((x,k)=>c[k]*(1+(1-amount)*.88)+(x-c[k])*(.78+.22*amount)));\n return {pts:v.map(project),i,opacity:ease((t-7.25-i*.45)/2.25),depth:project(c).z}}).sort((a,b)=>a.depth-b.depth);\n for(const {pts,i,opacity} of sheets){if(!opacity)continue;const [a,b,c]=pts,col=i===2||i===3?warm:cool;\n ctx.save();ctx.globalAlpha=opacity;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.closePath();\n const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);grad.addColorStop(0,ink(col,.33));grad.addColorStop(.46,ink(col,.035));grad.addColorStop(.83,ink(col,.13));grad.addColorStop(1,ink(white,.38));ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle=ink(col,.73);ctx.lineWidth=1.05;ctx.stroke();ctx.clip();\n for(let j=1;j<40;j++){const u=j/40;line({x:mix(a.x,b.x,u),y:mix(a.y,b.y,u)},{x:mix(a.x,c.x,u),y:mix(a.y,c.y,u)},ink(col,j%5===0?.17:.047),.65)}\n for(let j=1;j<15;j++){const u=j/15;line({x:mix(b.x,a.x,u),y:mix(b.y,a.y,u)},{x:mix(b.x,c.x,u),y:mix(b.y,c.y,u)},ink(col,.09),.65)}ctx.restore()}\n const positions=stars.map(o=>{const u=ease((t-1.6-o.k*2.2)/(9.3+o.s*1.7));return project(o.start.map((v,k)=>mix(v+Math.sin(t*.23+o.phase+k)*.10,o.target[k],u)))});\n const links=ease((t-2)/4)*(1-.69*ease((t-9)/6));\n if(links>0){for(let i=0;i<130;i++){const a=positions[i];for(let j=i+1;j<130;j++){const b=positions[j],dist=Math.hypot(a.x-b.x,a.y-b.y)/scale;if(dist<.43&&Math.abs(a.z-b.z)<.55)line(a,b,ink(i%3?cool:warm,(1-dist/.43)*.45*links),.72)}}}\n positions.forEach((a,i)=>{const o=stars[i],col=o.s>.55?warm:cool,r=(.36+1.05*o.s*o.s)*a.p;\n if(o.s>.91)glow(a.x,a.y,r*7,col,.25);\n ctx.fillStyle=ink(col,.26+o.s*.65);ctx.beginPath();ctx.arc(a.x,a.y,r,0,tau);ctx.fill()});\n const end=ease((t-12.5)/3.3);if(end){for(const v of vertices){const a=project(v);glow(a.x,a.y,scale*.13,warm,.45*end);glow(a.x,a.y,4,white,end)}\n const a=project(vertices[4]),pulse=Math.exp(-Math.pow((t-15.35)/.94,2));glow(a.x,a.y,scale*(.24+pulse*.5),warm,.19+ .36*pulse)}\n const index=t<cuts[1]?0:t<cuts[2]?1:t<cuts[3]?2:3;\n if(index!==phase){phase=index;$(\"phase\").innerHTML=\"0\"+(index+1)+\" <span>\"+phases[index][0]+\"<\/span>\";$(\"verse\").textContent=phases[index][1]}\n $(\"time\").textContent=\"00:\"+String(Math.floor(t)).padStart(2,\"0\");bars.forEach((b,i)=>b.style.transform=\"scaleX(\"+clamp((t-cuts[i])/(cuts[i+1]-cuts[i]))+\")\");\n $(\"skip\").disabled=t>=18;$(\"skip\").style.opacity=t>=18?.42:1}\nfunction tick(now){if(last!==null)t=Math.min(18,t+(now-last)/1000);last=now;draw();if(t<18)frame=requestAnimationFrame(tick)}\nfunction play(start){cancelAnimationFrame(frame);last=null;t=start;draw();if(!document.hidden&&t<18)frame=requestAnimationFrame(tick)}\nfunction showMode(){ $(\"motion\").setAttribute(\"aria-pressed\",String(reduced));play(reduced?18:0)}\n$(\"skip\").onclick=()=>play(18);$(\"replay\").onclick=()=>play(reduced?18:0);\n$(\"motion\").onclick=()=>{override=true;reduced=!reduced;showMode()};\nmatchMedia(\"(prefers-reduced-motion: reduce)\").addEventListener(\"change\",e=>{if(!override){reduced=e.matches;showMode()}});\ndocument.addEventListener(\"visibilitychange\",()=>{cancelAnimationFrame(frame);last=null;if(!document.hidden&&t<18)frame=requestAnimationFrame(tick)});\nwindow.addEventListener(\"resize\",resize);resize();play(18);\nwindow.addEventListener(\"message\",e=>{if(e.source!==parent||!e.data||e.data.type!==\"ec-birth-command\")return;if(e.data.play)play(reduced?18:0);else play(18)});\n$(\"motion\").setAttribute(\"aria-pressed\",String(reduced));parent.postMessage({type:\"ec-birth-ready\"},\"*\");\n<\/script><\/body><\/html>\n";
+// Both the sandbox and the synthesis use the original Birth canvas renderer.
+function birthScene(canvas,projection){
+const ctx=canvas.getContext("2d"),tau=2*Math.PI;
+if(!ctx)throw new Error("Canvas unavailable");
+let seed=41627;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(x=clamp(x),x*x*(3-2*x)),mix=(a,b,t)=>a+(b-a)*t;
+const vertices=[[0,-1.17,0],[.83,0,0],[0,1.17,0],[-.83,0,0],[.09,-.04,.64]],faces=[[0,1,4],[1,2,4],[2,3,4],[3,0,4]];
+const centroid=f=>[0,1,2].map(k=>f.reduce((s,n)=>s+vertices[n][k],0)/3);
+const dust=Array.from({length:1500},()=>[random(),random(),random(),random()]);
+const stars=Array.from({length:460},(_,i)=>{const f=faces[i%4],a=random(),b=random()*(1-a);
+ const target=[0,1,2].map(k=>vertices[f[0]][k]*a+vertices[f[1]][k]*b+vertices[f[2]][k]*(1-a-b));
+ if(i%3===0){const u=random();target.forEach((v,k)=>target[k]=mix(vertices[f[0]][k],vertices[f[1]][k],u))}
+ return {target,start:[(random()-.5)*3.65,(random()-.5)*2.65,(random()-.5)*2.8],k:random(),s:random(),phase:random()*tau}});
+let w,h,cx,cy,scale,t=0;
+const bg=document.createElement("canvas");
+function resize(box=canvas.getBoundingClientRect()){w=box.width;h=box.height;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
+ if(projection){cx=w*.5;cy=h*.5;scale=Math.min(w,h)*.228}else{
+ cx=w*(w<=700?.50:.674);cy=h*(w<=700?.52:.486);scale=w<=700?Math.min(w*.265,h*.177):Math.min(w*.157,h*.259);
+ }
+ bg.width=Math.round(w);bg.height=Math.round(h);const b=bg.getContext("2d");
+ for(const [x,y,z,q] of dust){const px=x*w,py=y*h;b.fillStyle='rgba(179,204,217,'+(.03+q*.27)+')';b.fillRect(px,py,z*1.35+.3,z*1.35+.3)}
+ }
+
+function glow(x,y,r,c,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(.24,'rgba('+c+','+a*.36+')');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function line(a,b,color,width=1){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function draw(){ctx.clearRect(0,0,w,h);ctx.drawImage(bg,0,0,w,h);const yaw=.36+.57*ease(t/18),pitch=-.19+.26*ease(t/18),sn=Math.sin(yaw),cs=Math.cos(yaw);
+ function projectOrbit([x,y,z]){const xx=x*cs+z*sn,zz=z*cs-x*sn,yy=y*Math.cos(pitch)-zz*Math.sin(pitch),depth=y*Math.sin(pitch)+zz*Math.cos(pitch),p=4.8/(4.8-depth);return {x:cx+scale*p*xx,y:cy+scale*p*yy,z:depth,p}}
+ // Settle face-on so both diagonals bisect one another in the final frame.
+ const settle=1-ease(t/15.5),turn=-.4*settle,tilt=.14*settle;
+ function project([x,y,z]){
+   const u=x*Math.cos(turn)+z*Math.sin(turn),v=z*Math.cos(turn)-x*Math.sin(turn);
+   const depth=y*Math.sin(tilt)+v*Math.cos(tilt),p=4.8/(4.8-depth);
+   return {x:cx+scale*p*u,y:cy+scale*p*(y*Math.cos(tilt)-v*Math.sin(tilt)),z:depth,p}
+ }
+ const warm="245,195,114",cool="122,217,231",white="255,239,201",ink=(c,a)=>'rgba('+c+','+a+')';
+ glow(cx,cy,scale*2.35,"57,107,133",.16);glow(cx-scale*.29,cy+scale*.12,scale*1.25,"160,121,67",.08);
+ // Project each inclined orbit so its near and far arcs have different weights.
+ for(let ring=0;ring<5;ring++){const radius=[1.54,1.59,1.89,1.43,1.97][ring],incl=[.17,.17,.50,.92,.16][ring],tilt=[-.28,-.28,.17,-.87,-.28][ring];
+ function orbit(a,r=radius){const x=r*Math.cos(a),y=r*Math.sin(a)*incl,z=r*Math.sin(a)*.58;
+ return projectOrbit([x*Math.cos(tilt)-y*Math.sin(tilt),x*Math.sin(tilt)+y*Math.cos(tilt),z])}
+ let prev=orbit(0);for(let n=1;n<=160;n++){const a=tau*n/160,pt=orbit(a);if(ring!==4||n%3===0)line(prev,pt,ink(ring<2?warm:cool,(ring===0?.26:.12)*(.68+.32*Math.sin(a))),.7);
+ if(ring===0&&n%2===0)line(pt,orbit(a,radius+(n%10===0?.044:.017)),ink(warm,.38),.8);prev=pt}
+ const bead=orbit(.72+ring*1.65+t*.024);glow(bead.x,bead.y,7,ring<2?warm:cool,.3);ctx.fillStyle=ink(ring<2?warm:cool,.8);ctx.fillRect(bead.x-1,bead.y-1,2,2)}
+ const sheets=faces.map((f,i)=>{const c=centroid(f),amount=ease((t-7.7-i*.46)/4.85),v=f.map(n=>vertices[n].map((x,k)=>c[k]*(1+(1-amount)*.88)+(x-c[k])*(.78+.22*amount)));
+ return {pts:v.map(project),i,opacity:ease((t-7.25-i*.45)/2.25),depth:project(c).z}}).sort((a,b)=>a.depth-b.depth);
+ for(const {pts,i,opacity} of sheets){if(!opacity)continue;const [a,b,c]=pts,col=i===2||i===3?warm:cool;
+ ctx.save();ctx.globalAlpha=opacity;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.closePath();
+ const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);grad.addColorStop(0,ink(col,.33));grad.addColorStop(.46,ink(col,.035));grad.addColorStop(.83,ink(col,.13));grad.addColorStop(1,ink(white,.38));ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle=ink(col,.73);ctx.lineWidth=1.05;ctx.stroke();ctx.clip();
+ for(let j=1;j<40;j++){const u=j/40;line({x:mix(a.x,b.x,u),y:mix(a.y,b.y,u)},{x:mix(a.x,c.x,u),y:mix(a.y,c.y,u)},ink(col,j%5===0?.17:.047),.65)}
+ for(let j=1;j<15;j++){const u=j/15;line({x:mix(b.x,a.x,u),y:mix(b.y,a.y,u)},{x:mix(b.x,c.x,u),y:mix(b.y,c.y,u)},ink(col,.09),.65)}ctx.restore()}
+ const positions=stars.map(o=>{const u=ease((t-1.6-o.k*2.2)/(9.3+o.s*1.7));return project(o.start.map((v,k)=>mix(v+Math.sin(t*.23+o.phase+k)*.10,o.target[k],u)))});
+ const links=ease((t-2)/4)*(1-.69*ease((t-9)/6));
+ if(links>0){for(let i=0;i<130;i++){const a=positions[i];for(let j=i+1;j<130;j++){const b=positions[j],dist=Math.hypot(a.x-b.x,a.y-b.y)/scale;if(dist<.43&&Math.abs(a.z-b.z)<.55)line(a,b,ink(i%3?cool:warm,(1-dist/.43)*.45*links),.72)}}}
+ positions.forEach((a,i)=>{const o=stars[i],col=o.s>.55?warm:cool,r=(.36+1.05*o.s*o.s)*a.p;
+ if(o.s>.91)glow(a.x,a.y,r*7,col,.25);
+ ctx.fillStyle=ink(col,.26+o.s*.65);ctx.beginPath();ctx.arc(a.x,a.y,r,0,tau);ctx.fill()});
+ const end=ease((t-12.5)/3.3);if(end){for(const v of vertices){const a=project(v);glow(a.x,a.y,scale*.13,warm,.45*end);glow(a.x,a.y,4,white,end)}
+ const a=project(vertices[4]),pulse=Math.exp(-Math.pow((t-15.35)/.94,2));glow(a.x,a.y,scale*(.24+pulse*.5),warm,.19+ .36*pulse)}
+}
+return {resize,paint(seconds){t=seconds;draw()}};
+}
+var source="<!doctype html>\n<html lang=\"el\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"theme-color\" content=\"#070d14\">\n<title>Birth of Knowledge · The Episteme Codex<\/title>\n<style>\n*{box-sizing:border-box} :root{color-scheme:dark;--gold:#ddbd80;--ink:#eeece5;--dim:#a1afbb;--mono:Consolas,\"Courier New\",monospace}\nbody{margin:0;color:var(--ink);background:#070d14;font:14px Arial,sans-serif}\nmain{position:relative;isolation:isolate;min-height:460px;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 68% 47%,#122331,#080e16 52%,#06090e 85%)}\ncanvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}\nheader,footer,.scene,.phase{position:absolute;left:5.2%;right:5.2%}\nheader{top:0;height:85px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #aebac526}\n.brand{display:flex;align-items:center;gap:14px;font:12px Georgia,serif;letter-spacing:.23em;text-transform:uppercase}\n.brand svg{width:34px;height:39px;color:var(--gold)}\n.motion,button{color:inherit;background:transparent;border:0;cursor:pointer;font:11px var(--mono);letter-spacing:.06em}\nbutton{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:4px 10px}\nbutton:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:hover{color:#ffe0a6}\n.switch{width:25px;height:14px;border:1px solid #78838b;border-radius:20px;position:relative}.switch:after{content:\"\";position:absolute;top:3px;left:3px;width:6px;height:6px;background:#a0abb3;border-radius:50%}[aria-pressed=true] .switch:after{left:14px;background:var(--gold)}\n.scene{top:28%;pointer-events:none;right:auto}\n.eyebrow,.phasehead,.time{font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase}\n.eyebrow{display:flex;gap:11px;align-items:center;color:var(--gold)}.eyebrow:before{content:\"\";height:1px;width:32px;background:var(--gold)}\nh1{font:normal clamp(42px,6.65vw,100px)/.98 Georgia,\"Times New Roman\",serif;letter-spacing:-.065em;margin:24px 0}\nh1 em{font-weight:normal;color:#e3c698}\n.phase{bottom:110px;right:auto}.phasehead{color:var(--gold)}.phasehead span{color:#8796a2;margin-left:10px}\n.phase p{font:italic 19px/1.5 Georgia,serif;color:#ccced0;margin:10px 0 0}\nfooter{bottom:23px}.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}\n.track{height:2px;background:#adb9c02b}.track i{display:block;width:100%;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}\n.transport{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.time{color:#a5b0ba;letter-spacing:.1em}.time b{font-weight:normal;color:#eee7db}.actions{display:flex;align-items:center;gap:16px}.actions button:last-child{border:1px solid #b6bdc040;border-radius:3px;padding-inline:16px}.actions svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}\n@media(max-width:700px){main{min-height:650px}header{height:66px}.brand{font-size:10px;gap:7px}.brand svg{width:25px}.motion{font-size:10px;letter-spacing:0;padding:4px}.scene{top:14%}h1{font-size:clamp(32px,8vw,56px);margin:14px 0}h1 br{display:none}h1 em:before{content:\" \"}.phase{bottom:114px}.phase p{font-size:16px}.actions{gap:4px}.time{font-size:9px}footer{bottom:18px}}\n@media(max-height:620px) and (min-width:701px){main{min-height:460px}header{height:60px}.scene{top:23%}h1{font-size:57px}.phase{bottom:86px}.phase p{font-size:16px}footer{bottom:6px}}\n<\/style>\n<\/head>\n<body><main>\n<canvas id=\"sky\" role=\"img\" aria-label=\"An orbital study in cyan and gold. Particles connect and four triangular facets meet in a luminous diamond.\"><\/canvas>\n<header><div class=\"brand\"><svg viewBox=\"0 0 36 42\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"M18 2 34 31 18 40 2 31Z M18 2v38M2 31l16-10 16 10M8 20l10 5 10-5\"/><\/svg>The Episteme Codex<\/div><button id=\"motion\" class=\"motion\" aria-pressed=\"false\"><span class=\"switch\"><\/span>Μειωμένη κίνηση<\/button><\/header>\n<section class=\"scene\"><div class=\"eyebrow\">SEQUENCE 01 · ΓΕΝΝΗΣΗ ΤΗΣ ΓΝΩΣΗΣ<\/div><h1>Birth of<br><em>Knowledge<\/em><\/h1><\/section>\n<section class=\"phase\" aria-live=\"polite\" aria-atomic=\"true\"><div class=\"phasehead\" id=\"phase\"><\/div><p id=\"verse\"><\/p><\/section>\n<footer><div class=\"rail\" aria-hidden=\"true\"><div class=\"track\"><i><\/i><\/div><div class=\"track\"><i><\/i><\/div><div class=\"track\"><i><\/i><\/div><div class=\"track\"><i><\/i><\/div><\/div><div class=\"transport\"><div class=\"time\"><b id=\"time\">00:00<\/b> / 00:18<\/div><div class=\"actions\"><button id=\"replay\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 6a5.5 5.5 0 1 1-.2 4M3 2v4h4\"/><\/svg>Επανάληψη<\/button><button id=\"skip\">Παράλειψη<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m5 3 5 5-5 5m7-10v10\"/><\/svg><\/button><\/div><\/div><\/footer>\n<\/main><script>\n\"use strict\";\n"+birthScene.toString()+"\nconst $=id=>document.getElementById(id),scene=birthScene($(\"sky\"),false),clamp=x=>Math.max(0,Math.min(1,x));\nconst phases=[[\"Παρατήρηση\",\"Χίλια σημεία, το καθένα μόνο του.\"],[\"Συσχέτιση\",\"Ένα σημείο δίνει νόημα σε ένα άλλο.\"],[\"Σύνθεση\",\"Τέσσερα επίπεδα συγκλίνουν γύρω από μια ιδέα.\"],[\"Κατανόηση\",\"Το μοτίβο γίνεται ένας τρόπος να βλέπεις.\"]];\nconst cuts=[0,4.2,8.6,14.4,18],bars=[...document.querySelectorAll(\".track i\")];\nlet t=0,last=null,frame=0,phase=-1,reduced=matchMedia(\"(prefers-reduced-motion: reduce)\").matches,override=false;\nfunction resize(){scene.resize();draw()}\nfunction draw(){scene.paint(t);\n const index=t<cuts[1]?0:t<cuts[2]?1:t<cuts[3]?2:3;\n if(index!==phase){phase=index;$(\"phase\").innerHTML=\"0\"+(index+1)+\" <span>\"+phases[index][0]+\"<\/span>\";$(\"verse\").textContent=phases[index][1]}\n $(\"time\").textContent=\"00:\"+String(Math.floor(t)).padStart(2,\"0\");bars.forEach((b,i)=>b.style.transform=\"scaleX(\"+clamp((t-cuts[i])/(cuts[i+1]-cuts[i]))+\")\");\n $(\"skip\").disabled=t>=18;$(\"skip\").style.opacity=t>=18?.42:1}\nfunction tick(now){if(last!==null)t=Math.min(18,t+(now-last)/1000);last=now;draw();if(t<18)frame=requestAnimationFrame(tick)}\nfunction play(start){cancelAnimationFrame(frame);last=null;t=start;draw();if(!document.hidden&&t<18)frame=requestAnimationFrame(tick)}\nfunction showMode(){ $(\"motion\").setAttribute(\"aria-pressed\",String(reduced));play(reduced?18:0)}\n$(\"skip\").onclick=()=>play(18);$(\"replay\").onclick=()=>play(reduced?18:0);\n$(\"motion\").onclick=()=>{override=true;reduced=!reduced;showMode()};\nmatchMedia(\"(prefers-reduced-motion: reduce)\").addEventListener(\"change\",e=>{if(!override){reduced=e.matches;showMode()}});\ndocument.addEventListener(\"visibilitychange\",()=>{cancelAnimationFrame(frame);last=null;if(!document.hidden&&t<18)frame=requestAnimationFrame(tick)});\nwindow.addEventListener(\"resize\",resize);resize();play(18);\nwindow.addEventListener(\"message\",e=>{if(e.source!==parent||!e.data||e.data.type!==\"ec-birth-command\")return;if(e.data.play)play(reduced?18:0);else play(18)});\n$(\"motion\").setAttribute(\"aria-pressed\",String(reduced));parent.postMessage({type:\"ec-birth-ready\"},\"*\");\n<\/script><\/body><\/html>\n";
 var instances=new WeakMap();
 function attach(root,autoplay){
   if(typeof document==='undefined'||typeof window==='undefined'||!document.createElement)return;
@@ -5495,7 +5609,7 @@ function attach(root,autoplay){
   iframe.srcdoc=source;root.appendChild(iframe);
 }
 function command(root,play){var state=instances.get(root);if(!state){attach(root,play);return;}state.play=play;state.send();}
-return {attach:attach,command:command};
+return {attach:attach,command:command,projection:canvas=>birthScene(canvas,true)};
 }());
 
 /* DEV-10 · The visual layer reads MindKit. All decisions stay in 58/59. */
@@ -5910,6 +6024,8 @@ setup.Constellation=(function(){
    if(!model)return root;
    const s=model.state;
    let current=s.focus;
+   const top=el(root,'nav','ep111-top');
+   button(top,'ep111-return','← Πίσω στον Νοητικό Codex',()=>Engine.play('Mind_Codex'));
    const header=el(root,'header','ec11-heading');
    el(header,'small','ec11-kicker','ΝΟΗΤΙΚΟΣ CODEX · ΓΑΛΙΛΑΙΟΣ');
    el(header,'h2',null,'Ο Αστερισμός της Γνώσης');
@@ -5955,7 +6071,7 @@ setup.Constellation=(function(){
    el(history,'summary',null,'Επανεξέταση συνδέσεων');
    const record=el(history,'div','ec11-list');
    const foot=el(root,'nav','ec11-actions');
-   const synth=button(foot,'ec11-primary','Σύνθεση',()=>{
+   const synth=button(top,'ec11-primary','Σύνθεση',()=>{
      if(s.closed){model.reopen();current=s.focus}
      else{model.finish();current='';history.open=false;info.open=false}
      paint(true);showPanel();
@@ -5963,6 +6079,48 @@ setup.Constellation=(function(){
    button(foot,'ec11-back','Επιστροφή στον Νοητικό Codex',()=>Engine.play('Mind_Codex'));
    const atlas=button(foot,'ec11-back','Αναθεωρημένος Άτλαντας',()=>Engine.play('Case1_Atlas'));
    const hub=button(foot,'ec11-back','Επιστροφή στο Κεντρικό Αρχείο',()=>Engine.play('Hub'));
+   const survey=el(foot,'a','ep111-survey','Αξιολόγηση εμπειρίας · 5 λεπτά');
+   survey.href='https://docs.google.com/forms/d/e/1FAIpQLScmkYAmChJRAM-GZIBXMMk9WKUkf-d7zWMHYTJR_3552fTcyA/viewform?usp=publish-editor';survey.target='_blank';survey.rel='noopener noreferrer';
+   const motion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+   let launch=-1,flight=0,follow=0,visible=true;
+   function cancelFlight(){
+     if(flight)cancelAnimationFrame(flight);flight=0;
+   }
+   function glow(group,curve,color){
+     if(!curve.getTotalLength)return;
+     const length=curve.getTotalLength();if(!length)return;
+     const at=t=>curve.getPointAtLength(length*t);
+     // A short, tapered string also communicates direction in the static view.
+     const markers=[.28,.84].map(t=>{
+       const p=at(t),q=at(t-.012),g=shape(group,'g',{class:'ep111-marker',transform:'translate('+p.x+' '+p.y+') rotate('+Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI+')'});
+       dot(g,-10,0,1.05,color);dot(g,-5,0,1.65,color);
+       line(g,'M-1 -3L3 0L-1 3',milk,1,1.6);return g
+     });
+     if(!motion||motion.matches||launch<0||!visible||document.hidden)return;
+     const dots=Array.from({length:8},(_,i)=>dot(group,0,0,i===0?3.5:2.55-i*.22,i<2?milk:color,0));
+     const aura=dot(group,0,0,8,color,0);
+     function tick(now){
+       flight=0;
+       if(!root.isConnected||!visible||document.hidden||motion.matches)return;
+       const elapsed=Math.max(0,now-launch);
+       const first=elapsed<1500;
+       const head=first?elapsed/1320:((elapsed-1500)%8500)/5900;
+       const fade=first?1:.5;
+       dots.concat(aura).forEach((e,i)=>{
+         const halo=i===dots.length,t=head-(halo?0:i)*Math.min(.018,6/length);
+         if(t<0||t>1||(!first&&i>=4)){e.setAttribute('opacity',0);return}
+         const p=at(t);e.setAttribute('cx',p.x);e.setAttribute('cy',p.y);
+         e.setAttribute('opacity',halo ? .18:fade*(1-i*.09));
+       });
+       flight=requestAnimationFrame(tick);
+     }
+     flight=requestAnimationFrame(tick);
+   }
+   function revealText(){
+     if(!motion||motion.matches||!valid(current))return showPanel();
+     const y=window.scrollY;
+     follow=setTimeout(()=>{if(root.isConnected&&Math.abs(window.scrollY-y)<6)showPanel()},1440);
+   }
    function showPanel(){
      if(!root.isConnected)return;
      const r=panel.getBoundingClientRect();
@@ -5971,7 +6129,7 @@ setup.Constellation=(function(){
    function select(id){
      current=model.pick(id);info.open=false;history.open=false;
      paint(true);
-     if(T.pairs[current])showPanel();
+     if(T.pairs[current])revealText();
    }
    function explain(){
      panel.replaceChildren();
@@ -6011,6 +6169,7 @@ setup.Constellation=(function(){
      }
    }
    function threads(pulse){
+     cancelFlight();
      if(!root.isConnected)return;
      const region=main.getBoundingClientRect();
      if(!region.width||!region.height)return;
@@ -6030,8 +6189,9 @@ setup.Constellation=(function(){
        const d='M'+sx+' '+sy+' C'+(sx*.7+x*.3)+' '+(sy+bend)+' '+(x+(sx-x)*.35)+' '+(y+bend+Math.sign(sy-y)*14)+' '+x+' '+y+' Q'+((x+ex)/2-dy*split/L)+' '+((y+ey)/2+dx*split/L)+' '+ex+' '+ey;
        const group=shape(web,'g',{class:!real?'ec11-faint':active?'ec11-hot':'ec11-trace',opacity:active?1:s.closed ? .77:.38});
        line(group,d,color,.24,strong ? .8:.55);
-       line(group,d,color,.9,strong?2.1:1.55,strong?'0.2 5.3 0.6 7':'0.2 4.5');
-       if(real&&pulse&&(active||s.closed)){
+       const trace=line(group,d,color,.9,strong?2.1:1.55,strong?'0.2 5.3 0.6 7':'0.2 4.5');
+       if(real&&active)glow(group,trace,color);
+       if(real&&pulse&&s.closed){
          const grain=line(group,d,milk,1,3,'0.5 9');
          grain.setAttribute('class','ec11-grains');
          const head=line(group,d,milk,1,3.8,'0.01 0.99');head.setAttribute('pathLength','1');
@@ -6045,6 +6205,7 @@ setup.Constellation=(function(){
      root.classList.toggle('is-complete',s.closed&&ready);
      synth.classList.toggle('is-ready',!s.closed&&ready);
      synth.textContent=s.closed?'Επανεξέταση':'Σύνθεση';
+     survey.hidden=!s.closed;
      atlas.hidden=hub.hidden=!C.did('a_c1_completed');
      instruction.hidden=notice.hidden=info.hidden=s.closed;
      const focus=s.closed?[]:current.split('-');
@@ -6062,10 +6223,12 @@ setup.Constellation=(function(){
      s.opened.forEach(k=>{
        let [a,p]=k.split('-');
        const link=button(record,'ec11-link',T.nodes[a][0]+' · '+T.principles[p][0],()=>{
-         current=model.pair(k);history.open=false;info.open=false;paint(true);panel.tabIndex=-1;panel.focus({preventScroll:true});showPanel()
+         current=model.pair(k);history.open=false;info.open=false;paint(true);panel.tabIndex=-1;panel.focus({preventScroll:true});revealText()
        });
        press(link,current===k)
      });
+     if(follow)clearTimeout(follow);
+     launch=pulse&&!s.closed&&valid(current)&&motion&&!motion.matches?performance.now():-1;
      explain();threads(pulse);
      if(flash)panel.firstElementChild.classList.add('ec11-unfold');
    }
@@ -6076,17 +6239,31 @@ setup.Constellation=(function(){
      if(typeof ResizeObserver==='undefined')return;
      const resize=new ResizeObserver(()=>threads(false));
      resize.observe(main);resize.observe(disc);resize.observe(rail);
-     jQuery(document).one(':passageinit',()=>resize.disconnect());
+     const refresh=()=>threads(false);
+     const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+       const next=entries[0].isIntersecting;
+       if(next!==visible){visible=next;refresh()}
+     });
+     if(observer)observer.observe(main);
+     if(motion&&motion.addEventListener)motion.addEventListener('change',refresh);
+     if(document.addEventListener)document.addEventListener('visibilitychange',refresh);
+     jQuery(document).one(':passageinit',()=>{
+       resize.disconnect();if(observer)observer.disconnect();
+       if(motion&&motion.removeEventListener)motion.removeEventListener('change',refresh);
+       if(document.removeEventListener)document.removeEventListener('visibilitychange',refresh);
+       cancelFlight();if(follow)clearTimeout(follow)
+     });
    });
    return root
  }
  let prior=null;
- function entry(){
-   const b=h('button','ec11-entry','Ο Αστερισμός της Γνώσης');
+ function entry(modal){
+   const b=h('button','ec11-entry','Σύγχρονη Εφαρμογή · Αστερισμός της Γνώσης');
    b.type='button';
    b.onclick=()=>{
-     const mind=b.closest('.mind-codex');
+     const mind=b.closest(modal?'.ec-mind-shell':'.mind-codex');
      prior=Array.from(mind.querySelectorAll('.ec-syn-choice'),e=>e.getAttribute('aria-pressed')==='true');
+     if(modal)Dialog.close();
      Engine.play('Case1_Modern')
    };
    return b
@@ -6107,7 +6284,133 @@ setup.Constellation=(function(){
  jQuery(document).on(':passagedisplay',after);
  Macro.add('ep11scene',{handler:function(){this.output.appendChild(scene())}});
  Macro.add('ep11entry',{handler:function(){if(allowed())this.output.appendChild(entry())}});
- return {visit,allowed,scene};
+ return {visit,allowed,scene,entry};
+}());
+
+/* DEV-11.2 · Birth of Knowledge over the live synthesis. Detached copies remain inert. */
+setup.GalileoProjection=(function(){
+ 'use strict';
+ const C=setup.Codex,h=setup.UI.h,svg=setup.UI.svg;
+ const live=new Map(),progress=()=>State.variables.codex.cases.case1;
+ const seen=()=>progress().galileoProjectionSeen===true;
+ const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+ function mount(root){
+   if(!root||!root.isConnected||live.has(root)||!C.did('a_c1_completed'))return;
+   const art=root.querySelector('.ec-syn-art'),node=art.querySelector('.ec-syn-node[data-lens="0"]');
+   const core=art.querySelector('.ec-syn-core'),halo=node.querySelector('.ec-node-halo');
+   const ref=core.querySelector('circle'),vb=art.viewBox.baseVal;
+   const pt=e=>['cx','cy'].map(k=>Number(e.getAttribute(k)));
+   const [x,y]=pt(ref),[tx,ty]=pt(halo);
+   const frame=h('div','ep111-frame');
+   art.before(frame);frame.appendChild(art);
+   const center=h('button','ep111-center'),action=h('button','ep111-action');
+   center.type=action.type='button';
+   center.style.left=(x-vb.x)*100/vb.width+'%';center.style.top=(y-vb.y)*100/vb.height+'%';
+   frame.appendChild(center);frame.after(action);
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+   let raf=0,layer=null,canvas=null,running=false,disposed=false;
+   const label='Επανάληψη της οπτικοποίησης';
+   function idle(){
+     root.classList.toggle('ep111-docked',seen());
+     root.classList.toggle('ep111-ready',!seen());
+     action.textContent=seen()?label:'Επίλεξε το κέντρο της Σύνθεσης.';
+     center.setAttribute('aria-label',seen()?label:'Σύνθεση · Αποκάλυψη του Πρίσματος του Γαλιλαίου');
+     center.disabled=false
+   }
+   function clear(){
+     running=false;cancelAnimationFrame(raf);raf=0;
+     if(canvas){canvas.remove();canvas=null}
+     if(layer){layer.remove();layer=null}
+     root.classList.remove('ep111-projecting');
+   }
+   function settle(){
+     clear();
+     if(!root.isConnected||disposed)return;
+     if(!seen()){progress().galileoProjectionSeen=true;setup.persist.sync()}
+     live.forEach(instance=>instance.refresh());
+   }
+   function start(){
+     if(disposed||!root.isConnected||!C.did('a_c1_completed'))return;
+     if(running||reduce.matches){settle();return}
+     canvas=h('canvas','ep112-birth');
+     canvas.setAttribute('aria-hidden','true');
+     if(!canvas.getContext('2d')){settle();return}
+     frame.appendChild(canvas);
+     const scene=setup.Birth.projection(canvas);
+     layer=svg('g',{'aria-hidden':'true','pointer-events':'none',class:'ep111-layer'});
+     art.appendChild(layer);
+     function group(parent,attrs){const g=svg('g',attrs);parent.appendChild(g);return g}
+     const flare=group(layer,{transform:'translate('+tx+' '+ty+')',fill:'none',stroke:'#ffda82'});
+     for(let i=0;i<16;i++){
+       flare.appendChild(svg('path',{d:'M0 -15V-'+(i%4?34:49),transform:'rotate('+i*22.5+')','stroke-width':i%4?1:1.75}))
+     }
+     flare.appendChild(svg('circle',{r:24,fill:'#ffe0a2','fill-opacity':'.38'}));
+     running=true;
+     root.classList.remove('ep111-ready','ep111-docked');
+     root.classList.add('ep111-projecting');
+     action.textContent='Παράλειψη κίνησης';
+     if(document.activeElement===center)action.focus({preventScroll:true});
+     center.disabled=true;
+     const begin=performance.now(),duration=18000;
+     let width,height,formed=false,last=begin,elapsed=0;
+     function draw(now){
+       if(!running)return;
+       if(disposed||!root.isConnected){clear();return}
+       // Pause the sequence when the page is hidden.
+       if(!document.hidden)elapsed+=Math.min(250,now-last);
+       last=now;
+       const t=elapsed-duration;
+       if(reduce.matches||t>=2100){settle();return}
+       const fly=ease(t/1260),touch=clamp((t-1200)/900);
+       const rect=art.getBoundingClientRect();
+       if(rect.width>0&&rect.height>0){
+         const resized=width!==rect.width||height!==rect.height;
+         if(resized){
+           width=rect.width;height=rect.height;
+           scene.resize(rect);
+         }
+         if(resized||t<0||!formed){
+           scene.paint(Math.min(duration,elapsed)/1000);
+           if(t>=0)formed=true;
+         }
+       }
+       const dx=(x+(tx-x)*fly-vb.x)/vb.width-.5,dy=(y+(ty-y)*fly-vb.y)/vb.height-.5;
+       canvas.style.transform='translate('+100*dx+'%,'+100*dy+'%) scale('+(1-.82*fly)+')';
+       canvas.style.opacity=ease(elapsed/480)*(1-ease((touch-.46)/.54));
+       const rise=Math.sin(Math.PI*touch);
+       flare.style.opacity=rise*.96;
+       flare.setAttribute('transform','translate('+tx+' '+ty+') scale('+(.56+touch*.76)+')');
+       raf=requestAnimationFrame(draw)
+     }
+     draw(begin)
+   }
+   function preference(){if(running&&reduce.matches)settle()}
+   center.onclick=action.onclick=start;
+   if(reduce.addEventListener)reduce.addEventListener('change',preference);
+   live.set(root,{
+     refresh(){if(!running)idle()},
+     stop(){clear();idle()},
+     dispose(){
+       disposed=true;clear();
+       if(reduce.removeEventListener)reduce.removeEventListener('change',preference);
+       center.onclick=action.onclick=null;
+       live.delete(root)
+     }
+   });
+   idle();
+ }
+ function remove(dialogOnly){
+   live.forEach((instance,root)=>{
+     if(!dialogOnly||!root.isConnected||root.closest('.ec-mind-shell'))instance.dispose()
+   })
+ }
+ jQuery(document).on(':passageinit',()=>remove(false))
+ .on(':passagedisplay',()=>mount(document.querySelector('#passages .mind-codex .ec-synthesis')))
+ .on(':dialogopened',()=>{
+   live.forEach(instance=>instance.stop());
+   mount(document.querySelector('#ui-dialog-body .ec-mind-shell .ec-synthesis'))
+ }).on(':dialogclosing',()=>remove(true));
+ return {mount}
 }());
 
 /* Increment 6d: local audio, independent of research state. No external streaming. */
@@ -6267,7 +6570,7 @@ setup.persist = (function () {
 &lt;button type=&quot;button&quot; data-cx-panel=&quot;mind&quot;&gt;&lt;span class=&quot;sb-icon sb-prism&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;sb-label&quot;&gt;Νοητικός Codex&lt;/span&gt;&lt;/button&gt;
 &lt;button type=&quot;button&quot; data-cx-panel=&quot;folder&quot;&gt;&lt;span class=&quot;sb-icon sb-file&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;sb-label&quot;&gt;Φάκελος Υπόθεσης&lt;/span&gt;&lt;span class=&quot;sb-count&quot; data-cx-count=&quot;evidence&quot;&gt;&lt;&lt;print setup.Codex.counts().evidence&gt;&gt;&lt;/span&gt;&lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;ec-history-link&quot; data-cx-panel=&quot;log&quot;&gt;&lt;span class=&quot;sb-icon sb-lines&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;sb-label&quot;&gt;Ιστορικό ενεργειών&lt;/span&gt;&lt;/button&gt;
-&lt;/div&gt;&lt;details class=&quot;cx-audio&quot; data-audio-controls&gt;&lt;summary&gt;Ήχος &amp;amp; μουσική&lt;/summary&gt;&lt;button type=&quot;button&quot; data-audio-toggle aria-pressed=&quot;false&quot;&gt;Ενεργοποίηση ήχου&lt;/button&gt;&lt;label&gt;Μουσική &lt;output data-audio-value=&quot;music&quot;&gt;35%&lt;/output&gt;&lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;35&quot; data-audio-volume=&quot;music&quot;&gt;&lt;/label&gt;&lt;label&gt;Περιβάλλον &lt;output data-audio-value=&quot;ambient&quot;&gt;28%&lt;/output&gt;&lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;28&quot; data-audio-volume=&quot;ambient&quot;&gt;&lt;/label&gt;&lt;label&gt;Εφέ &lt;output data-audio-value=&quot;sfx&quot;&gt;50%&lt;/output&gt;&lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;50&quot; data-audio-volume=&quot;sfx&quot;&gt;&lt;/label&gt;&lt;p data-audio-status role=&quot;status&quot;&gt;Ήχος απενεργοποιημένος.&lt;/p&gt;&lt;a href=&quot;audio/CREDITS.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Credits &amp;amp; μουσική&lt;/a&gt;&lt;/details&gt;&lt;p class=&quot;sb-foot&quot;&gt;Ευρήματα · όχι βαθμολογία&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;details class=&quot;cx-audio&quot; data-audio-controls&gt;&lt;summary&gt;Ήχος &amp;amp; μουσική&lt;/summary&gt;&lt;button type=&quot;button&quot; data-audio-toggle aria-pressed=&quot;false&quot;&gt;Ενεργοποίηση ήχου&lt;/button&gt;&lt;label&gt;Μουσική &lt;output data-audio-value=&quot;music&quot;&gt;35%&lt;/output&gt;&lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;35&quot; data-audio-volume=&quot;music&quot;&gt;&lt;/label&gt;&lt;label&gt;Περιβάλλον &lt;output data-audio-value=&quot;ambient&quot;&gt;28%&lt;/output&gt;&lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;28&quot; data-audio-volume=&quot;ambient&quot;&gt;&lt;/label&gt;&lt;label&gt;Εφέ &lt;output data-audio-value=&quot;sfx&quot;&gt;50%&lt;/output&gt;&lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;50&quot; data-audio-volume=&quot;sfx&quot;&gt;&lt;/label&gt;&lt;p data-audio-status role=&quot;status&quot;&gt;Ήχος απενεργοποιημένος.&lt;/p&gt;&lt;a href=&quot;audio/CREDITS.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Credits &amp;amp; μουσική&lt;/a&gt;&lt;/details&gt;&lt;p class=&quot;sb-foot&quot;&gt;Ευρήματα · όχι βαθμολογία&lt;/p&gt;&lt;a class=&quot;ep111-survey&quot; href=&quot;https://docs.google.com/forms/d/e/1FAIpQLScmkYAmChJRAM-GZIBXMMk9WKUkf-d7zWMHYTJR_3552fTcyA/viewform?usp=publish-editor&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Αξιολόγηση εμπειρίας&lt;/a&gt;&lt;/div&gt;
 &lt;&lt;/nobr&gt;&gt;
 </tw-passagedata><tw-passagedata pid="4" name="Hub" tags="" position="825,400" size="100,100">&lt;&lt;nobr&gt;&gt;
 &lt;div class=&quot;codex-title&quot; style=&quot;font-size: 1.8em; margin-bottom: 5px;&quot;&gt;Γραφειο Ερευνητη&lt;/div&gt;

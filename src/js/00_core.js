@@ -608,7 +608,7 @@ setup.Codex = (function () {
     if(focusId){var card=Array.from(root.querySelectorAll('[data-folder-id]')).find(function(x){return x.dataset.folderId===focusId;});if(card){card.classList.add('ec-folder-focus');if(card.tagName==='DETAILS')card.open=true;var p=card.parentElement;while(p&&p!==root){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}card.tabIndex=-1;setTimeout(function(){if(card.isConnected){card.scrollIntoView({block:'nearest'});card.focus({preventScroll:true});}},80);}}
     clearFresh('folder');return root;
   }
-  function panelMind(){var root=h('section','ec-mind-shell');root.appendChild(setup.Motion.synthesis());if(setup.MindKit&&setup.MindKit.mapAvailable())root.appendChild(setup.MindKit.mapPanel({open:true}));if(hasTool('tool_galileo_calibration')){var d=h('details','ec-earned-tools');d.appendChild(h('summary',null,'Κατακτημένο εργαλείο'));d.appendChild(panelTools());root.appendChild(d);}return root;}
+  function panelMind(){var root=h('section','ec-mind-shell');if(setup.Constellation&&setup.Constellation.allowed())root.appendChild(setup.Constellation.entry(true));root.appendChild(setup.Motion.synthesis());if(setup.MindKit&&setup.MindKit.mapAvailable())root.appendChild(setup.MindKit.mapPanel({open:true}));if(hasTool('tool_galileo_calibration')){var d=h('details','ec-earned-tools');d.appendChild(h('summary',null,'Κατακτημένο εργαλείο'));d.appendChild(panelTools());root.appendChild(d);}return root;}
   var PANELS = {
     mind: ['Νοητικός Codex', panelMind],
     folder: ['Φάκελος Υπόθεσης', function(){return panelFolder('evidence');}],

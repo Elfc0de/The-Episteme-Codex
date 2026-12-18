@@ -60,7 +60,7 @@ setup.Motion = (function () {
     function refresh(){var n=on.filter(Boolean).length;nodes.forEach(function(g,i){g.classList.toggle('is-lit',on[i]);buttons[i].setAttribute('aria-pressed',String(on[i]));rows[i].hidden=!on[i];});edges.forEach(function(e){e.el.classList.toggle('is-lit',on[e.i]&&on[e.j]);});light.setAttribute('r',3+n*1.35);center.classList.toggle('is-lit',n>0);hint.textContent=n===0?'Επίλεξε τον Γαλιλαίο για να δεις το ερώτημά του.':n===1?'Μία οπτική: ένα ερευνητικό ερώτημα.':'Πολλαπλές οπτικές: συνδύασε τα ερωτήματα, χωρίς να θεωρείς ότι οι απαντήσεις τους συμφωνούν αναγκαστικά.';}
     refresh();return root;
   }
-  function revelation(kind,autoplay){
+  function revelation(kind,autoplay,geometryOnly){
     var root=h('section','ec-revelation'),tool=kind==='tool';
     root.appendChild(h('p','cognitive-kicker',tool?'PRISMA I · INSTRUMENTUM':'PRISMA I · OBSERVATIO'));
     var art=add(root,'svg',{viewBox:'0 0 440 300',class:'ec-reveal-art',role:'img','aria-label':'Γεωμετρική συναρμολόγηση ενός πρίσματος από τέσσερα επίπεδα'});frame(art,220,150,130);
@@ -79,6 +79,7 @@ setup.Motion = (function () {
     var gleam=add(art,'g',{class:'ec-reveal-gleam',fill:'none',stroke:'#fff1d6'});
     add(gleam,'path',{d:'M220 51L299 150 220 249 141 150Z M220 51L202 169 220 249 M141 150L202 169 299 150',pathLength:'1','stroke-width':'1.8'});
     add(gleam,'circle',{cx:202,cy:169,r:10,fill:'#fff1d6','fill-opacity':'.18','stroke-width':'.6'});
+    if(geometryOnly)return art;
     var heading=h('h3','ec-reveal-title',tool?'Έλεγχος του μέσου':'Η τέχνη της παρατήρησης');root.appendChild(heading);root.appendChild(h('p','ec-reveal-text',tool?'Ένα εργαλείο σκέψης απέκτησε μορφή. Η έρευνά σου συνεχίζεται.':'Το να βλέπεις και το να γνωρίζεις δεν είναι το ίδιο πράγμα. Η έρευνα ολοκληρώθηκε.'));
     button(root,'Επανάληψη της οπτικοποίησης',function(){replay(root);},'motion-button ec-replay');
     button(root,'Παράλειψη κίνησης',function(){finish(root);},'motion-button ec-skip');

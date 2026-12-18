@@ -1,0 +1,27 @@
+<!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' file: data:">
+<title>DEV-11.2 · Οπτικός έλεγχος</title>
+<link rel="stylesheet" href="../src/story.css">
+<style>body{background:#071513;margin:auto;max-width:1160px}#tools{display:flex;flex-wrap:wrap;gap:.45em;padding:.6em;align-items:center}#tools button{background:#15302d;color:ivory;padding:10px;border:1px solid #907a55}#ui-dialog{display:block;position:relative;margin:auto;inset:auto}#ui-dialog-body{background:#0d211d;padding:.5rem}#passages{margin:auto;box-sizing:border-box;width:100%}#qa{max-width:100%;margin:auto}#qa [hidden]{display:none!important}</style>
+<div id="tools">Δοκιμή · <button onclick="view('mind')">Σελίδα</button><button onclick="view('modal')">Παράθυρο</button><button onclick="view('scene')">Αστερισμός</button><button onclick="widthTest(320)">320</button><button onclick="widthTest(390)">390</button><button onclick="widthTest(0)">Πλήρες πλάτος</button><output id="out"></output></div>
+<div id="qa"><div id="passages"></div></div>
+<script>
+const qa=document.getElementById('qa'),host=document.getElementById('passages'),events={};
+const State={variables:{codex:{cases:{case1:{}}}}},setup={Codex:{did:()=>true,logActivity(){}},persist:{sync(){}}},Macro={add(){}},Dialog={close(){}},Engine={play(n){view(n==='Case1_Modern'?'scene':'mind')}};
+function jQuery(){return {on(e,f){(events[e]??=[]).push(f);return this},one(e,f){this.on(e,function once(){f();events[e]=events[e].filter(x=>x!==once)})}}}
+function fire(k){(events[k]||[]).slice().forEach(fn=>fn())}
+function widthTest(w){qa.style.width=w?w+'px':'100%';measure()}
+function measure(){requestAnimationFrame(()=>document.getElementById('out').textContent=qa.clientWidth+' px · υπερχείλιση '+Math.max(0,qa.scrollWidth-qa.clientWidth)+' px')}
+function view(mode){
+ fire(':dialogclosing');fire(':passageinit');host.replaceChildren();
+ let box=setup.UI.h('section',mode==='modal'?'ec-mind-shell':'passage mind-codex');
+ State.passage=mode==='scene'?'Case1_Modern':'Mind_Codex';
+ if(mode==='modal'){let dlg=setup.UI.h('div'),inner=setup.UI.h('div','codex-dialog');dlg.id='ui-dialog';inner.id='ui-dialog-body';host.append(dlg);dlg.append(inner);inner.append(box)}
+ else host.append(box);
+ if(mode==='scene')box.append(setup.Constellation.scene());
+ else box.append(setup.Constellation.entry(mode==='modal'),setup.Motion.synthesis());
+ fire(mode==='modal'?':dialogopened':':passagedisplay');measure()
+}
+</script>
+<script src="../src/js/10_ui.js"></script><script src="../src/js/72_motion.js"></script><script src="../src/js/75_constellation_text.js"></script><script src="../src/js/76_constellation.js"></script><script src="../src/js/73_birth.js"></script><script src="../src/js/77_galileo.js"></script>
+<script>view('mind')</script></html>
