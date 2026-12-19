@@ -302,6 +302,8 @@ setup.Codex = (function () {
     var def = evidenceDef(evId);
     var list = cs(def.caseId).evidence;
     if (list.indexOf(evId) !== -1) { return false; }
+    var ui = st().evidenceUI || (st().evidenceUI = {});
+    if (!(evId in ui)) ui[evId] = !did('got_' + evId);
     list.push(evId);
     return true;
   }
@@ -317,7 +319,8 @@ setup.Codex = (function () {
         c.notes[evId] = String(note);
       }
       logActivity(def.caseId, 'got_' + evId, def.logCategory, logText ? String(logText) : def.logText);
-      notify('Νέο τεκμήριο: ' + def.title, 'evidence');
+      notify('Νέο τεκμήριο: ' + def.title);
+      applyFresh();
     }
     return added;
   }
@@ -327,16 +330,20 @@ setup.Codex = (function () {
   }
 
   /* ---------- Ειδοποιήσεις (toast) και ένδειξη «νέο» στα κουμπιά της sidebar ----------
-     Το toast είναι περιοχή aria-live που δεν παίρνει εστίαση· ό,τι λέει υπάρχει και στα panels. Η ένδειξη «νέο» δεν αποθηκεύεται (UI μόνο). */
+     Το toast είναι περιοχή aria-live που δεν παίρνει εστίαση· ό,τι λέει υπάρχει και στα panels. Οι ενδείξεις των καρτών αποθηκεύονται χωριστά ανά έρευνα. */
   var fresh = {};
   var toastTimer = null;
   function reducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
+  function unreadEvidence() {
+    var s = st(), ui = s && s.evidenceUI;
+    return ui && Object.keys(ui).some(function(id){return ui[id] && catalog.evidence[id] && hasEvidence(id);});
+  }
   function applyFresh() {
     var btns = document.querySelectorAll('[data-cx-panel]');
     for (var i = 0; i < btns.length; i++) {
-      var b = btns[i], on = !!fresh[b.getAttribute('data-cx-panel')];
+      var b = btns[i], panel = b.getAttribute('data-cx-panel'), on = !!fresh[panel] || (panel==='folder' && !!unreadEvidence());
       b.classList.toggle('cx-fresh', on);
       var tag = b.querySelector('.cx-new');
       if (on && !tag) { tag = document.createElement('span'); tag.className = 'cx-new'; tag.textContent = ' · νέο'; b.appendChild(tag); }
@@ -505,7 +512,6 @@ setup.Codex = (function () {
 
   function panelEvidence() {
     var root = h('div', 'cx-panel ec-archive-panel ec-evidence-panel');
-    root.appendChild(h('p', 'cx-muted', 'Καταγραφές, προέλευση και συνθήκες της έρευνας.'));
     var any = false;
     Object.keys(catalog.evidence).forEach(function (evId) {
       if (!hasEvidence(evId)) { return; }
@@ -516,6 +522,21 @@ setup.Codex = (function () {
       head.appendChild(h('strong', null, def.title));
       head.appendChild(h('span', 'cx-tag', def.type));
       card.appendChild(head);
+      var ui=st().evidenceUI;
+      if(ui && ui[evId]){
+        var badge=h('span','ec-unread-label','Νέο');
+        card.classList.add('ec-unread');
+        head.appendChild(badge);
+        // Native details toggle covers keyboard, pointer and direct links.
+        card.addEventListener('toggle',function(){
+          if(!card.open || !card.isConnected || ui!==st().evidenceUI || !ui[evId])return;
+          ui[evId]=false;
+          card.classList.remove('ec-unread');
+          badge.remove();
+          applyFresh();
+          if(setup.persist)setup.persist.sync();
+        });
+      }
       var rows = [['Προέλευση', (evId==='ev_c1_frame'||evId==='ev_c1_predict') ? 'Tabula Motus · επινοημένο όργανο και καταγραφές τεσσάρων νυχτών.' : def.origin], ['Συνθήκες', def.conditions]];
       if (def.question) { rows.push(['Ερώτημα',def.question]); }
       if (def.status) { rows.push(['Κατάσταση',({open:'Ανοιχτό',partial:'Μερικό',closed:'Απαντημένο ως προς το συγκεκριμένο ερώτημα'})[def.status]||def.status]); }
@@ -602,7 +623,7 @@ setup.Codex = (function () {
   function panelFolder(initial, focusId) {
     var root=h('section','ec-folder');
     root.appendChild(h('p','cognitive-kicker','ARCHIVUM · ΦΑΚΕΛΟΣ ΥΠΟΘΕΣΗΣ'));
-    root.appendChild(h('p','cx-muted','Τι γνωρίζω; Διατήρησε χωριστά τις μαρτυρίες, τα ευρήματα και τις δικές σου εκτιμήσεις.'));
+    root.appendChild(h('p','cx-muted','Εδώ συγκεντρώνεις τις καταγραφές και τα τεκμήρια που θα χρησιμοποιήσεις για να απαντήσεις στις ενστάσεις. Άνοιξε μια κάρτα για να δεις τι έδειξε ο έλεγχος και τα όριά του.'));
     var entries=[['journal','Σημειώσεις & εκτιμήσεις',panelJournal],['evidence','Τεκμήρια & όρια',panelEvidence],['log','Ιστορικό ενεργειών',panelLog]];
     entries.forEach(function(e){var section=h('details','ec-folder-section ec-folder-main');section.dataset.folderTab=e[0];section.appendChild(h('summary',null,e[1]));section.appendChild(e[2]());section.open=e[0]===(initial||'evidence');root.appendChild(section);});
     if(focusId){var card=Array.from(root.querySelectorAll('[data-folder-id]')).find(function(x){return x.dataset.folderId===focusId;});if(card){card.classList.add('ec-folder-focus');if(card.tagName==='DETAILS')card.open=true;var p=card.parentElement;while(p&&p!==root){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}card.tabIndex=-1;setTimeout(function(){if(card.isConnected){card.scrollIntoView({block:'nearest'});card.focus({preventScroll:true});}},80);}}

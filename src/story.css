@@ -1264,7 +1264,16 @@ body{background-image:radial-gradient(ellipse at 55% 22%,#241d1480,#0c0b09ed 88%
 .ec11 .ec11-kicker{display:block;color:#ccba8e;letter-spacing:.21em;font:normal .74rem/1.6 Georgia,serif;letter-spacing:.21em}
 .ec11 summary{cursor:pointer;color:var(--sun);padding:.55rem .1em;min-height:44px}
 .ec11 .ec11-info{max-width:76ch;margin:auto}
-.ec11 .ec11-info p{margin:0 auto .8rem;text-align:left;line-height:1.6;font-size:1rem}
+.ec11 .ec11-info p{margin:0 auto .45rem;text-align:left;line-height:1.6;font-size:1rem}
+.ec11 .ec11-source{display:block;text-align:left;margin:0 auto .7rem;font-size:.82rem;color:#c5dfd9}
+.ec11 .ec11-source a{color:inherit;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+/* DEV-11.4 · discoverable next step after the existing laboratory gate */
+.passage button.ep114-next-ready:not(:focus-visible),.pin.ep114-tabula-ready button:not(:focus-visible){outline:2px solid #e6c88b;outline-offset:3px}
+.pin.ep114-tabula-ready .pin-label{opacity:1;left:auto;right:0;transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .passage button.ep114-next-ready,.pin.ep114-tabula-ready button{animation:ep114-next-glow 2.4s ease-in-out infinite}
+}
+@keyframes ep114-next-glow{0%,100%{filter:drop-shadow(0 0 2px #e6c88b77)}50%{filter:drop-shadow(0 0 9px #ffe0a6)}}
 .ec11 .ec11-hint{margin:.25rem auto 0;max-width:68ch;color:#c5dfd9;font-size:.98rem}
 .ec11 .ec11-field{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(0,1fr);align-items:center;gap:3%;position:relative;padding:.6rem 0}
 .ec11 .ec11-disc{position:relative;aspect-ratio:400/388;width:100%;max-width:580px;justify-self:center;container-type:inline-size;background:radial-gradient(circle,#dda65b1f 0,transparent 18%,#203e3919 41%,transparent 68%)}
@@ -1404,3 +1413,8 @@ body{background-image:radial-gradient(ellipse at 55% 22%,#241d1480,#0c0b09ed 88%
 }
 
 .ep111-frame>.ep112-birth{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transform-origin:center;mask-image:radial-gradient(ellipse closest-side,#000 76%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 76%,transparent 100%)}
+
+.ec11 .ec11-copy .ec11-term{display:block;color:var(--sea);font:normal .95rem/1.45 Georgia,serif;margin-top:.25rem}
+#ui-dialog-body.codex-dialog .ec-folder .ec-archive-panel .ec-folder-evidence.ec-unread{border:1px solid #d5af6acc!important}
+.ec-folder .ec-unread-label{color:#f3cf86;font-size:.9rem;margin-inline-start:.5em}
+.ec-folder .ec-folder-evidence>summary{flex-wrap:wrap;overflow-wrap:anywhere}

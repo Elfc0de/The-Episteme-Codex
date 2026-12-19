@@ -33,6 +33,19 @@ const buttons=(s)=>root.querySelectorAll(s),node=id=>buttons('.ec11-node')['ABCD
 const click=s=>root.querySelector('.ec11-'+s).click();
 const current=()=>c1().constellation;
 const saved=()=>{let file={state:{index:0,history:[{}]}};ctx.Config.saves.onSave(file);return JSON.parse(JSON.stringify(file.state.history[0].variables))};
+// DEV-11.4 — visible narrative, attribution, clear D node, single bottom action.
+begin();mount();
+const intro=root.querySelector('.ec11-info'),source=intro.querySelector('a'),action=root.querySelector('.ec11-primary');
+assert.equal(intro.tagName,'DIV');assert(!intro.hidden);assert(fullText(intro).includes('64%'));
+assert.equal(source.href,'https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/greece');
+assert.equal(source.rel,'noopener noreferrer');assert.equal(source.target,'_blank');
+assert.equal(action.parentElement,root.querySelector('.ec11-actions'));assert.equal(buttons('.ec11-primary').length,1);
+assert(fullText(node('D')).includes('Η επαναλαμβανόμενη προβολή'));
+assert(fullText(node('D')).includes('Θέμα Α: 30 · Β: 2'));
+select('D');select('P4');assert(fullText(node('D')).includes('Θέμα Α: 30 · Β: 2 · ?'));
+click('primary');assert(intro.hidden);assert.equal(action.textContent,'Επανεξέταση');
+click('primary');assert(!intro.hidden);assert.equal(action.textContent,'Σύνθεση');
+console.log('PASS DEV-11.4 narrative, D node, source, single bottom synthesis/review');
 const table=['Κ—ΚΣ','ΣΚΣΣ','—ΣΚΚ','Σ—ΣΚ'];
 for(let rev of [false,true]){
  begin();const ev0=JSON.stringify(c1().evidence);mount();

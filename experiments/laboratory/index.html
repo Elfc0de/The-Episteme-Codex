@@ -18,12 +18,24 @@
 <details><summary>Χειρισμός</summary>Σύρε τα στεφάνια ή χρησιμοποίησε τις δύο ράβδους και τα πλήκτρα τους. Η θήκη αλλάζει τον φακό. Ο δεύτερος παρατηρητής καταγράφει την εικόνα με τις ίδιες ρυθμίσεις. Οι εισαγόμενες λήψεις προέρχονται από το Testimonium και επανασχεδιάζονται στο κοινό πλαίσιο του εργαστηρίου.</details></main>
 <section class="view" id="table" hidden>
 <div id="middle">
+<div class="comparison-guide">
+<p>Κάθε καταγραφή κρατά την εικόνα και τις ρυθμίσεις με τις οποίες την είδες. Άλλαζε μία μόνο συνθήκη κάθε φορά. Αν αλλάξεις ταυτόχρονα τον φακό και την περιστροφή του σωλήνα, πώς θα γνωρίζεις ποια αλλαγή επηρέασε την εικόνα;</p>
+<p>Παρατήρησε τόσο τι μεταβάλλεται όσο και τι παραμένει σταθερό.</p>
+<details><summary>Παράδειγμα σύγκρισης</summary>
+<table><caption>Ενδεικτικές τιμές, ανεξάρτητες από τις καταγραφές σου</caption>
+<thead><tr><th scope="col">Καταγραφή Α</th><th scope="col">Καταγραφή Β</th><th scope="col">Καταγραφή Γ</th></tr></thead>
+<tbody><tr><td>Φακός 1</td><td>Φακός 2</td><td>Φακός 2</td></tr>
+<tr><td>Στροφή 20°</td><td>Στροφή 80°</td><td>Στροφή 20°</td></tr></tbody></table>
+<p><b>Α ↔ Β</b> · Δύο αλλαγές — δεν ξέρεις ποια ευθύνεται για μια διαφορά στην εικόνα.</p>
+<p><b>Α ↔ Γ</b> · Μία αλλαγή — μπορείς να εξετάσεις την επίδραση του φακού.</p>
+<p><b>Γ ↔ Β</b> · Μία αλλαγή — μπορείς να εξετάσεις την επίδραση της περιστροφής.</p>
+</details></div>
 <div id="drawer"><select id="filter" aria-label="Φίλτρο στόχου"><option value="">Όλα</option><option value="tower">Φανός</option><option value="sky">Δίας</option></select><div id="strip"></div></div>
 <div class="tools"><button id="a">Α</button><button id="b">Β</button><button id="super">Υπέρθεση</button><input id="mix" type="range" aria-label="Διαφάνεια δεύτερης εικόνας" hidden><button id="swap">Α↔Β</button><button id="clean">Καθαρισμός επιλογών</button><button id="empty">Άδειασμα τραπεζιού</button></div>
-<div id="glassTable"><article></article><article></article></div></div>
+<div id="comparison"></div><div id="glassTable"><article></article><article></article></div></div>
 <div id="dock"><section id="binding" aria-label="Δέσιμο σχέσης">
 <div class="question" id="factorRow">
-<p id="factorTitle">Τι άλλαξε ανάμεσα στα δύο φύλλα;</p>
+<p id="factorTitle">Τι άλλαξε ανάμεσα στις δύο καταγραφές;</p>
 <div id="factor" role="radiogroup" aria-labelledby="factorTitle"></div>
 </div>
 <div class="question" id="relationRow">

@@ -2,6 +2,7 @@
 setup.Constellation=(function(){
  'use strict';
  const T=setup.ConstellationText,C=setup.Codex,h=setup.UI.h,svg=setup.UI.svg;
+ const questions={P1:'Πώς προέκυψε η πληροφορία;',P2:'Υπάρχει ανεξάρτητη επιβεβαίωση;',P3:'Τι μπορώ να συμπεράνω;',P4:'Τι επηρεάζει την αντίληψή μου;'};
  const ids=Object.keys(T.nodes),principles=Object.keys(T.principles);
  const valid=k=>Object.prototype.hasOwnProperty.call(T.pairs,k)&&T.pairs[k][0]!=='—';
  const allowed=()=>C.did('a_c1_completed')||(C.did('a_c1_debate_calibrate')&&setup.Discovery.ready());
@@ -107,8 +108,8 @@ setup.Constellation=(function(){
    if(i===2){line(a,'M14 11H9V37H14M34 11H39V37H34');[17,24,31].forEach(x=>dot(a,x,24,1.7,ice))}
    if(i===3){line(a,'M7 24Q24 1 41 24Q24 47 7 24Z');ring(a,24,24,7,ice,.95);dot(a,24,24,2,ice)}
  }
- const short=['12″ / 48′','12 αναρτήσεις','40.000','30 · 2'];
- const initialData=['12 δευτερόλεπτα από 48 λεπτά','12 αναρτήσεις','40.000 κοινοποιήσεις','Θέμα 1: 30 εμφανίσεις · Θέμα 2: 2 εμφανίσεις (ενδεικτική ροή)'];
+ const short=['12″ / 48′','12 αναρτήσεις','40.000','Θέμα Α: 30 · Β: 2'];
+ const initialData=['12 δευτερόλεπτα από 48 λεπτά','12 αναρτήσεις','40.000 κοινοποιήσεις','Θέμα Α: 30 εμφανίσεις · Θέμα Β: 2 εμφανίσεις (ενδεικτική ροή)'];
  const caption=['Απόσπασμα 12″ · Το υπόλοιπο υλικό παραμένει άγνωστο.','','','Λοιπές πληροφορίες: άγνωστες'];
  function scene(){
    const model=visit(),root=h('section','ec11');root.lang='el';
@@ -120,8 +121,12 @@ setup.Constellation=(function(){
    const header=el(root,'header','ec11-heading');
    el(header,'small','ec11-kicker','ΝΟΗΤΙΚΟΣ CODEX · ΓΑΛΙΛΑΙΟΣ');
    el(header,'h2',null,'Ο Αστερισμός της Γνώσης');
-   const info=el(header,'details','ec11-info');
-   el(info,'summary',null,'Πληροφορίες');el(info,'p',null,T.intro);info.open=!saved()&&!s.closed;
+   const info=el(header,'div','ec11-info');
+   el(info,'p',null,T.intro);
+   const source=el(info,'small','ec11-source');
+   const sourceLink=el(source,'a',null,'Πηγή: Reuters Institute, Digital News Report 2025 — Greece');
+   sourceLink.href='https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/greece';
+   sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';
    const instruction=el(header,'p','ec11-hint',T.instruction);
    const main=el(root,'div','ec11-field');
    const disc=el(main,'div','ec11-disc');
@@ -152,7 +157,7 @@ setup.Constellation=(function(){
    principles.forEach((id,i)=>{
      const btn=button(rail,'ec11-law',null,()=>select(id));
      controls[id]=btn;ports[id]=el(btn,'span','ec11-seal');emblem(ports[id],i);
-     el(btn,'span',null,T.principles[id][0]);
+     el(btn,'span',null,questions[id]);
    });
    const web=shape(main,'svg',{class:'ec11-web','aria-hidden':'true',focusable:'false'});
    const notice=el(root,'p','ec11-note','Οι αριθμοί των διαγραμμάτων είναι ενδεικτικοί.');
@@ -162,9 +167,9 @@ setup.Constellation=(function(){
    el(history,'summary',null,'Επανεξέταση συνδέσεων');
    const record=el(history,'div','ec11-list');
    const foot=el(root,'nav','ec11-actions');
-   const synth=button(top,'ec11-primary','Σύνθεση',()=>{
+   const synth=button(foot,'ec11-primary','Σύνθεση',()=>{
      if(s.closed){model.reopen();current=s.focus}
-     else{model.finish();current='';history.open=false;info.open=false}
+     else{model.finish();current='';history.open=false}
      paint(true);showPanel();
    });
    button(foot,'ec11-back','Επιστροφή στον Νοητικό Codex',()=>Engine.play('Mind_Codex'));
@@ -218,7 +223,7 @@ setup.Constellation=(function(){
      if(r.bottom>window.innerHeight||r.top<0)panel.scrollIntoView({block:'nearest',behavior:'instant'})
    }
    function select(id){
-     current=model.pick(id);info.open=false;history.open=false;
+     current=model.pick(id);history.open=false;
      paint(true);
      if(T.pairs[current])revealText();
    }
@@ -237,7 +242,8 @@ setup.Constellation=(function(){
        if(key==='A')el(fig,'small',null,'Σχηματική απεικόνιση');
      }
      const copy=el(panel,'div','ec11-copy');
-     el(copy,'h3',null,[node&&node[0],pr&&pr[0]].filter(Boolean).join(' · '));
+     el(copy,'h3',null,[node&&node[0],pr&&questions[law]].filter(Boolean).join(' · '));
+     if(pr)el(copy,'small','ec11-term','Αρχή: '+pr[0]);
      if(!pair)el(copy,'p',null,(node||pr)[1]);
      else if(pair[0]==='—')el(copy,'p',null,pair[1]);
      else{
@@ -306,15 +312,15 @@ setup.Constellation=(function(){
        b.classList.toggle('is-lit',lit);
        if(ids.includes(id)){
          ports[id].replaceChildren();diagram(ports[id],id,lit);
-         b.querySelector('small').textContent=lit?['12″ / 48′','12 → 1','40.000 · ?','30 · 2 · ?'][ids.indexOf(id)]:short[ids.indexOf(id)];
+         b.querySelector('small').textContent=lit?['12″ / 48′','12 → 1','40.000 · ?','Θέμα Α: 30 · Β: 2 · ?'][ids.indexOf(id)]:short[ids.indexOf(id)];
        }
      }
      const flash=pulse&&valid(current)&&!s.closed;
      history.hidden=!s.opened.length||s.closed;record.replaceChildren();
      s.opened.forEach(k=>{
        let [a,p]=k.split('-');
-       const link=button(record,'ec11-link',T.nodes[a][0]+' · '+T.principles[p][0],()=>{
-         current=model.pair(k);history.open=false;info.open=false;paint(true);panel.tabIndex=-1;panel.focus({preventScroll:true});revealText()
+       const link=button(record,'ec11-link',T.nodes[a][0]+' · '+questions[p],()=>{
+         current=model.pair(k);history.open=false;paint(true);panel.tabIndex=-1;panel.focus({preventScroll:true});revealText()
        });
        press(link,current===k)
      });

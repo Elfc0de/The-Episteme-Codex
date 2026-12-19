@@ -119,8 +119,25 @@ function picture(host,p,picks=[],large=false){
  if(picks.length)ring(c,p,picks);
  return disc
 }
-function title(p){
- return 'Φύλλο '+p.id+' · '+targets[p.target]+' · '+(p.method==='near'?'Από κοντά':marks[p.lens]+' · Δακτύλιος '+Math.round(p.rotation)+'°')
+function title(p){return 'Καταγραφή '+p.id+' · '+targets[p.target]}
+function caption(host,p,prefix='',other=null){
+ const box=el('span',host,undefined,'plate-data');
+ const v=Store.conditions(p),ref=other&&Store.conditions(other);
+ function row(keys,start=''){
+  const line=el('span',box,start,'plate-line');
+  keys.filter(k=>v[k]).forEach((k,i)=>{
+   if(i)line.append(document.createTextNode(' · '));
+   const changed=ref && v[k]!==ref[k];
+   const value=el('span',line,undefined,changed?'varies':'');
+   if(changed)el('span',value,'Διαφέρει: ','sr-condition');
+   value.append(document.createTextNode(v[k]))
+  })
+ }
+ row(['target'],prefix+'Καταγραφή '+p.id+' · ');
+ if(p.imported||p.method==='near'||other&&(other.imported||other.method!==p.method))row(['origin','method']);
+ if(p.method!=='near')row(['lens','rotation']);
+ row(['observer','sharp']);
+ return box
 }
 function place(id,i,method){
  waiting=null;Store.place(id,i,method);table();
@@ -155,9 +172,8 @@ function drawer(){
   const uses=current().filter(r=>r.plateIds.includes(p.id)).length;
   const where=i<0?'':letters[i]+' · ';
   picture(b,p);
-  const note=el('span',b,where+title(p));
-  el('span',note,p.observer+(p.imported?' · Από το Testimonium':''),'sub');
-  el('span',note,(p.sharp?'Επαρκής':'◌ Ανεπαρκής')+(uses?' · '+uses+' σχέσ'+(uses===1?'η':'εις'):''),'sub');
+  const note=caption(b,p,where);
+  if(uses)el('span',note,uses+' σχέσ'+(uses===1?'η':'εις'),'sub');
   b.setAttribute('aria-label',where+Store.label(p)+(uses?' · '+uses+' σχέσεις':''));
   if(p.method==='scope')compass(b,p);
   if(i>=0)b.classList.add('placed')
@@ -183,13 +199,13 @@ function renderSide(i){
  const host=sides[i],slot=state().slots[i],p=plate(slot.plateId),overlay=state().overlay;
  host.replaceChildren();host.classList.toggle('inactive',overlay.active!==i);
  if(!p){
-  button(host,letters[i]+' · Διάλεξε φύλλο',()=>{
+  button(host,letters[i]+' · Διάλεξε καταγραφή',()=>{
    waiting=waiting===i?null:i;drawer();$('strip').querySelector('button')?.focus()
   },'blank');return
  }
  const head=el('div',host,undefined,'caption');
- const text=el('div',head,letters[i]+': '+title(p));
- el('span',text,p.observer+' · Ευκρίνεια: '+(p.sharp?'επαρκής':'◌ ανεπαρκής')+(p.imported?' · Από το Testimonium':'')+(OPTIONS.showFocus&&p.focus!=null?' · '+p.focus:''),'sub');
+ const text=caption(head,p,letters[i]+': ',plate(state().slots[1-i].plateId));
+ if(OPTIONS.showFocus&&p.focus!=null)el('span',text,'Εστίαση '+p.focus,'sub');
  if(p.method==='scope')compass(head,p);
  const uses=current().filter(r=>r.plateIds.includes(p.id)).length;
  const info=button(head,'ⓘ',()=>el('p',popup(),Store.label(p)+(uses?' · '+uses+' σχέσεις':'')));info.setAttribute('aria-label',letters[i]+': '+Store.label(p));
@@ -224,7 +240,7 @@ function renderSide(i){
  const nums=el('div',host,undefined,'numbers');
  p.points.forEach((pt,j)=>{
   const b=button(nums,j+1,()=>toggle(j));
-  b.setAttribute('aria-label','Θέση '+(j+1)+' στο φύλλο '+p.id+' · οριζόντια '+Math.round(pt.x)+', κατακόρυφα '+Math.round(-pt.y));
+  b.setAttribute('aria-label','Θέση '+(j+1)+' στην καταγραφή '+p.id+' · οριζόντια '+Math.round(pt.x)+', κατακόρυφα '+Math.round(-pt.y));
   b.onfocus=()=>updatePicks(i,j);b.onblur=()=>updatePicks(i)
  });
  updatePicks(i)
@@ -275,7 +291,8 @@ $('logFilter').onchange=journal;
 function feedback(){
  support();
  const s=state();
- $('feedback').textContent=s.feedback;
+ $('feedback').textContent=(s.feedback||'').replace(/Φύλλο (\d+)/g,'Καταγραφή $1');
+ if(window.parent!==window&&EpistemeBoard.isComplete())$('feedback').textContent+=($('feedback').textContent?' · ':'')+'Οι απαραίτητες συσχετίσεις ολοκληρώθηκαν. Συνέχισε από το «Στο Τραπέζι Πειραμάτων» πάνω από το Εργαστήριο (βγες πρώτα από πλήρη οθόνη, αν χρειάζεται).';
  $('summary').dataset.small=s.slots.map((slot,i)=>letters[i]+': '+(plate(slot.plateId)?.sharp?slot.picks.length:'—')).join('\n');
  $('summary').textContent=s.slots.map((slot,i)=>letters[i]+': '+(!plate(slot.plateId)?.sharp?'—':slot.picks.length+(slot.picks.length===1?' σημείο':' σημεία'))).join(' · ');
  for(const [id,word] of [['factor','ετικέτα'],['relation','σφραγίδα'],['glassTable','επιλογή'],['drawer','πλάκα']])
@@ -290,6 +307,11 @@ function feedback(){
 }
 function table(){
  const s=state(),o=s.overlay;
+ const pair=s.slots.map(slot=>plate(slot.plateId)),compare=$('comparison');
+ compare.replaceChildren();
+ $('middle').classList.toggle('paired',pair.every(Boolean));
+ $('middle').classList.toggle('overlay-active',o.on);
+ if(pair.every(Boolean))pair.forEach((p,i)=>caption(compare,p,letters[i]+': ',pair[1-i]));
  drawer();$('glassTable').classList.toggle('stacked',o.on);
  $('super').disabled=!s.slots.every(v=>v.plateId);press($('super'),o.on);
  $('mix').hidden=!o.on;$('mix').value=o.mix;
@@ -321,7 +343,7 @@ function restoreAttempt(r){Store.load(r);show(1);tabs[1].focus()}
 function preview(parent,r){
  const row=el('div',parent,undefined,'pair');
  r.plateIds.forEach((id,i)=>{
-  const cell=el('div',row);picture(cell,plate(id),r.picks[i]);el('span',cell,'Φύλλο '+id)
+  const cell=el('div',row);picture(cell,plate(id),r.picks[i]);caption(cell,plate(id))
  })
 }
 function openThread(r){
@@ -334,15 +356,15 @@ function openThread(r){
 function mapThreads(host,zone){
  const ids=[...new Set(zone.flatMap(r=>r.plateIds))];
  const chart=el('div',host,undefined,'chart');
- const width=Math.max(720,ids.length*116),height=190;
- chart.style.setProperty('--chart',width+'px');
+ const width=Math.max(720,ids.length*220),height=190;
+ chart.style.setProperty('--chart',width+'px');chart.style.setProperty('--columns',ids.length);
  const track=el('div',chart,undefined,'track');
  const ns='http://www.w3.org/2000/svg';
  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('aria-hidden','true');track.append(svg);
- const at=id=>60+ids.indexOf(id)*(width-120)/Math.max(1,ids.length-1);
+ const at=id=>(ids.indexOf(id)+.5)*width/ids.length;
  ids.forEach(id=>{
-  const node=el('div',track,undefined,'node');node.style.left=at(id)+'px';
-  picture(node,plate(id));el('span',node,'Φύλλο '+id)
+  const node=el('div',track,undefined,'node');;
+  picture(node,plate(id));caption(node,plate(id))
  });
  const parallels=new Map();
  for(const r of zone){
@@ -363,7 +385,7 @@ function board(){
  for(const [key,target] of Object.entries(targets)){
   const zone=rows.filter(r=>plate(r.plateIds[0]).target===key);if(!zone.length)continue;
   el('h2',host,target);
-  if(!simple&&new Set(zone.flatMap(r=>r.plateIds)).size*116<host.clientWidth-40&&host.clientWidth>=760)mapThreads(host,zone);
+  if(!simple&&new Set(zone.flatMap(r=>r.plateIds)).size*220<host.clientWidth-40&&host.clientWidth>=760)mapThreads(host,zone);
   const list=el('div',host,undefined,'weave');
   for(const r of zone){
    const item=describe(r);
@@ -371,7 +393,7 @@ function board(){
    if(state().highlight===r.id)b.classList.add('highlight');
    const node=i=>{
     const span=el('span',b);if(!simple)picture(span,plate(r.plateIds[i]),r.picks[i]);
-    el('span',span,'Φύλλο '+r.plateIds[i])
+    caption(span,plate(r.plateIds[i]))
    };
    node(0);
    const thread=el('span',b,undefined,'cord');
@@ -400,12 +422,12 @@ function journal(){
   if(e.type==='attempt'){
    const status=e.duplicate?'ήδη στον πίνακα':e.ok?'στον πίνακα':'δεν τεκμηριώθηκε';
    el('h3',row,'Προσπάθεια · '+status);
-   el('p',row,e.plateIds.map((id,i)=>'Φύλλο '+id+(e.picks[i].length?' ['+e.picks[i].map(j=>j+1).join(', ')+']':'')).join(' / ')+' · '+LABELS.factor[e.factor]+' · '+LABELS.relation[e.relation]);
+   el('p',row,e.plateIds.map((id,i)=>'Καταγραφή '+id+(e.picks[i].length?' ['+e.picks[i].map(j=>j+1).join(', ')+']':'')).join(' / ')+' · '+LABELS.factor[e.factor]+' · '+LABELS.relation[e.relation]);
    el('p',row,e.text);addMeaning(row,e);button(row,'Δοκίμασε ξανά',()=>restoreAttempt(e));continue
   }
   let text=e.text||e.id||'';
   if(e.type==='capture')text=Store.label(plate(e.id))+(Store.teacher?' · Εστίαση '+e.focus:'');
-  if(e.type==='place')text='Φύλλο '+e.plateId+' · '+letters[e.slot];
+  if(e.type==='place')text='Καταγραφή '+e.plateId+' · '+letters[e.slot];
   if(e.type==='lens_change')text=marks[e.from]+' → '+marks[e.to];
   if(e.type==='target_switch')text=targets[e.from]+' → '+targets[e.to];
   el('p',row,names[e.type]+' · '+text)

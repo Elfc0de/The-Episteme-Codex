@@ -21,7 +21,14 @@ setup.EightE=(function(){
  function refresh(){persist();setup.Discovery.refresh();if(typeof cxRefreshCounts==='function')cxRefreshCounts();C.applyFresh();updateNext();}
  function updateNext(){if(!current)return;var b=current.next;if(current.summary)current.summary.hidden=!(labDone()&&C.hasEvidence('ev_c1_jupiter_roll')&&(C.hasEvidence('ev_c1_rotation')||C.hasEvidence('ev_c1_lens'))&&!C.hasEvidence('ev_c1_nights'));
   if(current.summary&&current.frame.closest){var passage=current.frame.closest('.passage'),intro=passage&&passage.querySelector('.ep-arrival');if(intro)intro.hidden=labDone();}
-  b.hidden=current.kind==='testimonium'?!lantern():!labDone();}
+  b.hidden=current.kind==='testimonium'?!lantern():!labDone();
+  if(current.kind==='laboratory')b.classList.toggle('ep114-next-ready',!b.hidden&&!C.hasEvidence('ev_c1_nights'));}
+ function revealLabNext(){
+  if(!current||current.kind!=='laboratory'||current.next.hidden||document.fullscreenElement||C.hasEvidence('ev_c1_nights'))return;
+  var b=current.next;if(!b.getBoundingClientRect||!b.scrollIntoView)return;
+  var r=b.getBoundingClientRect();
+  if(r.top<0||r.bottom>window.innerHeight)b.scrollIntoView({block:'center',behavior:'auto'});
+ }
  function outcome(r){return r.witness.outcome==='agreement'?'ev_c1_terrestrial':r.witness.outcome==='disagreement'?'ev_c1_lantern':'ev_c1_inconclusive';}
  function testUpdate(msg){
   var s=st(),before=s.testimonium,after=msg.snapshot;
@@ -76,6 +83,7 @@ setup.EightE=(function(){
   if(s.complete&&!oldComplete)log('a_c1_lab_complete','Οι σχέσεις των παρατηρήσεων τεκμηριώθηκαν.',true);
   if(!s.complete&&oldComplete)log('a_c1_lab_reopen','Αναθεώρησες την τεκμηρίωση του εργαστηρίου.',true);
   refresh();
+  if(s.complete&&!oldComplete&&msg.event==='attempt')revealLabNext();
  }
  function mount(kind){
   if(C.did&&C.did('a_c1_completed')){

@@ -164,6 +164,9 @@ setup.Disputatio = (function () {
       rows.push({ id: id, cb: cb, roles: roles });
       form.appendChild(row);
     });
+    var count = h('p', 'mk-hint mk-selection-count');
+    count.setAttribute('role', 'status');
+    form.appendChild(count);
     var sl = h('label', 'mk-sentence-label', 'Αν θέλεις, διατύπωσε με δικά σου λόγια τι ισχυρίζεσαι (προαιρετικό).'), ta = document.createElement('textarea');
     ta.id = 'mk-sentence-' + r; ta.maxLength = MAX_SENTENCE; ta.rows = 2; ta.value = (prefill && prefill.sentence) || ''; sl.htmlFor = ta.id;
     form.appendChild(sl); form.appendChild(ta);
@@ -180,6 +183,7 @@ setup.Disputatio = (function () {
           x.roles.parentNode.classList.toggle('ec10-selected', !x.roles.hidden);
           if (x.roles.hidden) { x.roles.querySelectorAll('input').forEach(function (radio) { radio.checked = false; }); }
         } x.cb.disabled = !(x.id in sel) && n >= MAX_CARDS; });
+      count.textContent = 'Επιλεγμένα τεκμήρια: ' + n + '/' + MAX_CARDS + (n >= MAX_CARDS ? ' · Αφαίρεσε ένα τεκμήριο αν θέλεις να επιλέξεις κάποιο άλλο.' : '');
       submit.disabled = !valid();
       status.textContent = !n ? 'Διάλεξε τουλάχιστον ένα τεκμήριο.' : (valid() ? '' : 'Δήλωσε πώς χρησιμοποιείς κάθε τεκμήριο που διάλεξες.');
     }

@@ -82,7 +82,7 @@ function bind(){
  const missing=[!ids.every(Boolean)&&'πλάκα',!slots.some(s=>s.picks.length)&&'επιλογή σημείων',!factor&&'ετικέτα',!relation&&'σφραγίδα'].filter(Boolean);
  clear();
  if(plates.every(p=>p&&p.points.length===0)){
-  state.feedback='Στα δύο φύλλα δεν υπάρχουν σημεία για σύγκριση.';
+  state.feedback='Στις δύο καταγραφές δεν υπάρχουν σημεία για σύγκριση.';
   log('incomplete',{reason:'empty',text:state.feedback});emit('incomplete');return
  }
  if(missing.length){
@@ -136,17 +136,30 @@ function load(r){
  state.factor=r.factor;state.relation=r.relation;state.overlay.on=false;state.overlay.active=0;
  clear();log('load',{id:r.id||r.n,origin:r.id?'board':'journal'});emit('load')
 }
+// Presentation only. All fields describe the frozen plate, never the live instrument.
+function conditions(p){
+ const near=p.method==='near';
+ return {
+   target:targets[p.target],
+   method:near?'Από κοντά':'Μέσω οργάνου',
+   lens:near?'':'Φακός '+marks[p.lens],
+   rotation:near?'':'Στροφή '+Number(p.rotation).toLocaleString('el-GR',{maximumFractionDigits:2})+'°',
+   observer:p.observer,sharp:p.sharp?'Καθαρή εικόνα':'Ανεπαρκής ευκρίνεια',
+   origin:p.imported?'Testimonium':''
+ }
+}
 function label(p){
- return ['Φύλλο '+p.id,targets[p.target],p.method==='near'?'Από κοντά':'Φακός '+marks[p.lens]+' · '+'Δακτύλιος '+Math.round(p.rotation)+'°',p.observer,'Ευκρίνεια: '+(p.sharp?'επαρκής':'ανεπαρκής'),p.imported?'Από το Testimonium':''].filter(Boolean).join(' · ')
+ const v=conditions(p);
+ return ['Καταγραφή '+p.id,v.target,v.method,v.lens,v.rotation,v.observer,v.sharp,v.origin].filter(Boolean).join(' · ')
 }
 function describe(r){
  const [a,b]=r.plateIds,target=plate(a).target;
  const pointCount=new Set(r.pickKeys.flat()).size;
  const part={lens:'διαφορετικό φακό',rotation:'διαφορετική περιστροφή',observer:'διαφορετικό παρατηρητή'}[r.factor];
  const title=targets[target]+': καταγραφές με '+part;
- const visible=(pointCount===1?'φαίνεται':'φαίνονται')+' μόνο στο Φύλλο '+(r.picks[0].length?a:b);
+ const visible=(pointCount===1?'φαίνεται':'φαίνονται')+' μόνο στην Καταγραφή '+(r.picks[0].length?a:b);
  const observation=r.relation==='visibility'?visible:LABELS.relation[r.relation].toLowerCase();
- const sentence=targets[target]+': Φύλλο '+a+' και Φύλλο '+b+'. Διέφερε μόνο: '+LABELS.cond[r.factor]+'. '+pointCount+(pointCount===1?' σημείο: ':' σημεία: ')+observation+'.';
+ const sentence=targets[target]+': Καταγραφή '+a+' και Καταγραφή '+b+'. Διέφερε μόνο: '+LABELS.cond[r.factor]+'. '+pointCount+(pointCount===1?' σημείο: ':' σημεία: ')+observation+'.';
  return {id:'E'+r.order,order:r.order,target,changed:r.factor,relation:r.relation,pointCount,title,sentence}
 }
 function evidence(){
@@ -172,5 +185,5 @@ const api={connect,evidence,flags,isComplete:()=>Engine.complete(current()),snap
  onChange(fn){listeners.add(fn);return ()=>listeners.delete(fn)}};
 if(teacher)api.exportSummary=()=>TeacherView.summarize(state.events,{plates:state.plates});
 window.EpistemeBoard=api;
-return {get state(){return state},requestHelp,opened,setThumb:fn=>thumb=fn,teacher,current,plate,emit,clear,place,capture,change,bind,withdraw,load,describe,label,reset(){state=fresh();emit('restore')}}
+return {get state(){return state},requestHelp,opened,setThumb:fn=>thumb=fn,teacher,current,plate,emit,clear,place,capture,change,bind,withdraw,load,describe,label,conditions,reset(){state=fresh();emit('restore')}}
 })();

@@ -254,7 +254,7 @@ marks.forEach((mark,i)=>{
 
 function take(observer){
  const s=Store.capture(observer);ratchet();
- $('note').textContent='Φύλλο '+s.id+' · '+targets[s.target]+' · '+observer+(Store.state.slots.some(v=>v.plateId===s.id)?'':' · Στο συρτάρι')
+ $('note').textContent='Καταγραφή '+s.id+' · '+targets[s.target]+' · '+observer+(Store.state.slots.some(v=>v.plateId===s.id)?'':' · Στο συρτάρι')
 }
 $('take').onclick=()=>take('Εγώ');$('guest').onclick=()=>take('Δεύτερος παρατηρητής');
 window.EpistemeBoard.onChange(type=>{if(type==='restore'){config=Store.state.config;sync()}});

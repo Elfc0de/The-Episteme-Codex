@@ -27,8 +27,8 @@
     <<button "🌙">><<goto "Case1_Night">><</button>>
   </div><</if>>
 
-  <<if setup.EightE.labDone()>><div @class="'pin' + (setup.EightF.done() ? ' done' : '')" style="top: 45%; left: 82%;">
-    <span class="pin-label">Tabula Motus</span>
+  <<if setup.EightE.labDone()>><div @class="'pin' + (setup.EightF.done() ? ' done' : ' ep114-tabula-ready')" style="top: 45%; left: 82%;">
+    <span class="pin-label">Tabula Motus · Πλάκες</span>
     <<button "🪐">><<goto "Case1_Medici">><</button>>
   </div><</if>>
 
